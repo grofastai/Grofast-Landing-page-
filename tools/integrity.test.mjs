@@ -64,8 +64,19 @@ test('the verified figures are present and exact', () => {
 });
 
 test('every act is present', () => {
-  for (const id of ['act-open', 'act-videos', 'act-arrival', 'act-method', 'act-roster', 'act-ask']) {
+  for (const id of ['act-videos', 'act-arrival', 'act-method', 'act-roster', 'act-ask']) {
     assert.ok(html.includes(`id="${id}"`), `missing act: ${id}`);
+  }
+});
+
+test('the approved hero opens the page', () => {
+  for (const f of servedHtmlFiles) {
+    if (!f.endsWith('index.html')) continue;
+    const html = readFileSync(f, 'utf8');
+    assert.ok(html.includes('gf-hero-frame'), 'hero frame missing');
+    assert.ok(html.includes('gf-band'), 'hero logo band missing');
+    assert.ok(html.indexOf('gf-hero-frame') < html.indexOf('id="act-videos"'),
+      'the hero must come before the scroll narrative');
   }
 });
 

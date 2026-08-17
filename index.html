@@ -9,13 +9,89 @@
 </head>
 <body>
 <main>
+  <div style="position:relative;overflow:hidden;background:#1A0206">
+    <!-- Radii are percentages, not a fixed px radius, so the glow scales with the
+         hero instead of rendering differently per screen size: a fixed 720px
+         circle covered only the bright inner 57% on a phone but finished well
+         inside the edges on a desktop, leaving it mostly black. -->
+    <div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 92% 100% at 58% 46%,#E00000 0%,#B50004 26%,#850409 52%,#55040C 76%,#2E0208 92%,#1A0206 100%)"></div>
+  <section class="gf-hero-sec" style="position:relative;padding:26px 40px 26px;max-width:1440px;margin:0 auto">
+    <div class="gf-hero-frame" style="position:relative;min-height:calc(100vh - 52px);display:flex;flex-direction:column">
+      <div class="gf-band" style="position:relative;width:calc(100vw + 80px);margin-left:calc(50% - 50vw - 40px);flex:none;animation:gfRise .9s .05s ease both">
+        <div class="gf-lines" style="position:absolute;left:0;right:0;top:0;height:400px;pointer-events:none;display:flex;justify-content:space-around;opacity:.14">
+          <div style="width:0;height:100%;border-left:1px dashed rgba(255,255,255,.55)"></div>
+          <div style="width:0;height:100%;border-left:1px dashed rgba(255,255,255,.55)"></div>
+          <div style="width:0;height:100%;border-left:1px dashed rgba(255,255,255,.55)"></div>
+          <div style="width:0;height:100%;border-left:1px dashed rgba(255,255,255,.55)"></div>
+          <div style="width:0;height:100%;border-left:1px dashed rgba(255,255,255,.55)"></div>
+          <div style="width:0;height:100%;border-left:1px dashed rgba(255,255,255,.55)"></div>
+        </div>
+        <div class="gf-row">
+          <div class="gf-col" style="--t:148">
+            <div class="gf-ghost"></div>
+            <div class="gf-card"><img id="hero-01" src="assets/img/client-mahalakshmi-sarees.png" alt="Client 01"></div>
+            <div class="gf-card"><img id="hero-02" src="assets/img/client-adam-details.png" alt="Client 02"></div>
+          </div>
+          <div class="gf-col" style="--t:68">
+            <div class="gf-ghost"></div>
+            <div class="gf-card"><img id="hero-03" src="assets/img/client-manohar-electricals.png" alt="Client 03"></div>
+            <div class="gf-card"><img id="hero-04" src="assets/img/client-pn-construction.png" alt="Client 04"></div>
+          </div>
+          <div class="gf-col" style="--t:156">
+            <div class="gf-ghost"></div>
+            <div class="gf-card"><img id="hero-05" src="assets/img/client-tiny-hearts-preschool.png" alt="Client 05"></div>
+          </div>
+          <div class="gf-col" style="--t:76">
+            <div class="gf-ghost"></div>
+            <div class="gf-card gf-card--dark"><img id="hero-06" src="assets/img/65067c77-246e-4498-b2f7-f744791b0535.webp" alt="Client 06"></div>
+          </div>
+          <div class="gf-col" style="--t:150">
+            <div class="gf-ghost"></div>
+            <div class="gf-card"><img id="hero-07" src="assets/img/48d001d8-6a26-4895-96aa-9a5940eaaf84.webp" alt="Client 07"></div>
+          </div>
+          <div class="gf-col" style="--t:70">
+            <div class="gf-ghost"></div>
+            <div class="gf-card"><img id="hero-08" src="assets/img/client-kb-brand.png" alt="Client 08"></div>
+          </div>
+          <div class="gf-col" style="--t:154">
+            <div class="gf-ghost"></div>
+            <div class="gf-card"><img id="hero-09" src="assets/img/client-bgauss-dealer.png" alt="Client 09"></div>
+          </div>
+          <div class="gf-col" style="--t:74">
+            <div class="gf-ghost"></div>
+            <div class="gf-card"><img id="hero-10" src="assets/img/client-sree-herbal-care.png" alt="Client 10"></div>
+          </div>
+          <div class="gf-col" style="--t:68">
+            <div class="gf-ghost"></div>
+            <div class="gf-card"><img id="hero-11" src="assets/img/client-high-five-festival.png" alt="Client 11"></div>
+            <div class="gf-card"><img id="hero-12" src="assets/img/client-sg-swegass.png" alt="Client 12"></div>
+          </div>
+          <div class="gf-col" style="--t:148">
+            <div class="gf-ghost"></div>
+            <div class="gf-card"><img id="hero-13" src="assets/img/client-ktm-dealer.png" alt="Client 13"></div>
+            <div class="gf-card"><img id="hero-14" src="assets/img/client-mahindra-dealer.png" alt="Client 14"></div>
+          </div>
+        </div>
+      </div>
 
-  <section id="act-open" class="act act--open">
-    <p class="eyebrow">One client. Seven videos.</p>
-    <h1 class="bignum" aria-label="One thousand followers">1,000</h1>
-    <p class="caption">Manohar &amp; Co Electricals · electrical retail · profile dormant</p>
-    <p class="scroll-cue">Scroll</p>
+      <div class="gf-hero-copy" style="position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(16px,2.6vh,28px);margin:0 0 auto;padding:clamp(8px,1vh,14px) 0 clamp(24px,4vh,52px);animation:gfRise .8s .14s ease both">
+        <span style="display:inline-flex;align-items:center;gap:9px;padding:9px 18px;background:rgba(255,255,255,.08);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.22);border-radius:99px;white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.22em;color:#F4D7DA;box-shadow:0 8px 20px rgba(0,0,0,.2)">
+          <span style="width:6px;height:6px;border-radius:50%;background:#E00000"></span>300+ BRANDS GROWN
+        </span>
+        <h1 style="margin:0;max-width:16ch;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(30px,min(4.6vw,7vh),64px);line-height:1.04;letter-spacing:-.03em;text-wrap:balance;color:#FFFFFF">
+          We build attention that builds <span style="color:#E00000">business.</span>
+        </h1>
+        <p style="margin:0;max-width:50ch;font-size:clamp(15px,1.9vh,17px);line-height:1.55;color:#D8D8D8;text-wrap:pretty">
+          No screenshots, no stock testimonials. Every number below is attached to a real client you can open, scroll and verify yourself.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding-top:6px">
+          <a href="#proof" style="display:inline-flex;align-items:center;gap:10px;padding:17px 28px;background:#FFFFFF;color:#D90000;border-radius:99px;white-space:nowrap;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 10px 24px rgba(0,0,0,.28)" style-hover="background:#FFE9EC;color:#A00000;transform:translateY(-2px);box-shadow:0 16px 32px rgba(0,0,0,.34)">Read success stories →</a>
+          <a href="#start" style="display:inline-flex;align-items:center;padding:17px 28px;border:1px solid rgba(255,255,255,.35);color:#FFFFFF;border-radius:99px;white-space:nowrap;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase" style-hover="border-color:#E00000;color:#E00000">Talk to us</a>
+        </div>
+      </div>
+    </div>
   </section>
+  </div>
 
   <section id="act-videos" class="act act--videos">
     <div class="stage">
