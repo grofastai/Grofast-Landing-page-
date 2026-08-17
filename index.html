@@ -361,12 +361,24 @@
     .gf-stack, .gf-stack-sm { grid-template-columns:minmax(0,1fr) !important; }
     .gf-pad { padding-left:20px !important; padding-right:20px !important; }
   }
-  @media (max-width: 520px) {
-    .gf-band { --gf-w:58px; --gf-h:42px; --gf-gap:6px; --gf-r:9px; --gf-k:.32; }
-    .gf-hero-sec { padding:14px 16px 14px !important; }
-    .gf-hero-frame { min-height:calc(100svh - 28px) !important; }
-    .gf-hero-copy { padding:24px 0 28px !important; }
+  /* Below this the single row can no longer hold ten columns at a legible size
+     (a 390px phone showed ~6 of 10, cards only 58px wide), so the band wraps
+     into a grid instead: no bleed, no zigzag, no ghost row, all 14 logos on
+     screen and sized by aspect-ratio so they scale with the viewport. */
+  @media (max-width: 640px) {
+    .gf-band { width:100% !important; margin-left:0 !important; --gf-gap:7px; --gf-r:10px; }
+    .gf-row { flex-wrap:wrap !important; row-gap:7px; }
+    .gf-col { width:calc(20% - 6px) !important; margin-top:0 !important; }
+    .gf-ghost { display:none !important; }
+    .gf-card { height:auto !important; aspect-ratio:5/4; }
+    .gf-lines { display:none !important; }
+    .gf-hero-sec { padding:16px 16px 16px !important; }
+    .gf-hero-frame { min-height:calc(100svh - 32px) !important; }
+    .gf-hero-copy { padding:22px 0 28px !important; }
     .gf-pad { padding-left:16px !important; padding-right:16px !important; }
+  }
+  @media (max-width: 380px) {
+    .gf-col { width:calc(25% - 6px) !important; }
   }
 </style>
 </helmet>
@@ -381,7 +393,7 @@
   <section class="gf-hero-sec" style="position:relative;padding:26px 40px 26px;max-width:1440px;margin:0 auto">
     <div class="gf-hero-frame" style="position:relative;min-height:calc(100vh - 52px);display:flex;flex-direction:column">
       <div class="gf-band" style="position:relative;width:calc(100vw + 80px);margin-left:calc(50% - 50vw - 40px);flex:none;animation:gfRise .9s .05s ease both">
-        <div style="position:absolute;left:0;right:0;top:0;height:400px;pointer-events:none;display:flex;justify-content:space-around;opacity:.14">
+        <div class="gf-lines" style="position:absolute;left:0;right:0;top:0;height:400px;pointer-events:none;display:flex;justify-content:space-around;opacity:.14">
           <div style="width:0;height:100%;border-left:1px dashed rgba(255,255,255,.55)"></div>
           <div style="width:0;height:100%;border-left:1px dashed rgba(255,255,255,.55)"></div>
           <div style="width:0;height:100%;border-left:1px dashed rgba(255,255,255,.55)"></div>
