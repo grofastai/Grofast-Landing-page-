@@ -49,3 +49,13 @@ test('the closing figure is readable without JavaScript', () => {
   assert.equal(counter[1].trim(), '27,000',
     'counter must contain its final value in the HTML so a JS failure still reads correctly');
 });
+
+test('video beats are legible when the script never runs', () => {
+  const css = readFileSync(new URL('../assets/css/app.css', import.meta.url), 'utf8');
+  const base = css.match(/\.beat\s*\{[^}]*\}/);
+  assert.ok(base, '.beat rule not found');
+  assert.equal(/opacity\s*:\s*0?\.\d/.test(base[0]), false,
+    '.beat must not be dimmed by default — a JS failure would hide every beat label');
+  assert.ok(/\.beats\.is-live\s+\.beat\s*\{[^}]*opacity/.test(css),
+    'dimming must be opt-in behind .beats.is-live');
+});
