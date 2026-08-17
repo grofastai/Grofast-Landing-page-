@@ -29,9 +29,14 @@ body {
   background: radial-gradient(ellipse 92% 100% at 50% 46%, #3A0003 0%, #1A0206 55%, var(--ink) 100%); }
 .bignum { font-size: clamp(84px, 22vw, 260px); line-height: .9; margin: 0; letter-spacing: -.05em; }
 
-/* Act 1 — tall container, sticky stage */
-.act--videos { position: relative; height: 420vh; padding-top: 0; padding-bottom: 0; }
-.stage { position: sticky; top: 0; height: 100vh; display: grid; grid-template-rows: auto 1fr; align-content: center; gap: 24px; }
+/* Act 1 — tall container, sticky stage. Only kicks in once app.js has run
+   (documentElement gets the .js class as its first statement); with no JS
+   the act collapses to normal document flow so nothing scrolls past a
+   frozen panel. */
+.act--videos { position: relative; padding-top: 0; padding-bottom: 0; }
+.js .act--videos { height: 420vh; }
+.stage { display: grid; grid-template-rows: auto 1fr; align-content: center; gap: 24px; }
+.js .stage { position: sticky; top: 0; height: 100vh; }
 .stage__count { font-size: clamp(56px, 13vw, 150px); margin: 0; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .stage__label { font-family: var(--mono); font-size: 12px; letter-spacing: .24em; color: var(--muted); margin: 4px 0 0; }
 .stage__arc { width: 100%; height: clamp(120px, 22vh, 200px); display: block; }
@@ -53,14 +58,14 @@ body {
   font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: 13px; text-decoration: none; }
 
 @media (max-width: 640px) {
-  .act--videos { height: 300vh; }
+  .js .act--videos { height: 300vh; }
   .beats { gap: 7px; }
   .beat { padding: 6px 11px; font-size: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .act--videos { height: auto; }
-  .stage { position: static; height: auto; }
+  .act--videos, .js .act--videos { height: auto; }
+  .stage, .js .stage { position: static; height: auto; }
   .beat { opacity: 1; }
   * { animation: none !important; transition: none !important; }
 }
