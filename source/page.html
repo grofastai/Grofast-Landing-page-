@@ -555,7 +555,12 @@
           <div style="height:4px;background:rgba(255,255,255,.22);overflow:hidden">
             <div style="height:100%;width:{{ active.bar }};background:#FFFFFF;transition:width .6s cubic-bezier(.2,.7,.2,1)"></div>
           </div>
-          <a href="{{ active.instagram }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 22px;background:#FFFFFF;color:#0B0B0C;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap" style-hover="background:#120406;color:#FFFFFF">Open the profile <span>↗</span></a>
+          <sc-if value="{{ active.instagram }}">
+            <a href="{{ active.instagram }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 22px;background:#FFFFFF;color:#0B0B0C;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap" style-hover="background:#120406;color:#FFFFFF">Open the profile <span>↗</span></a>
+          </sc-if>
+          <sc-if value="{{ active.noProfile }}">
+            <div style="display:inline-flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 22px;background:rgba(11,11,12,.05);color:#8C8D93;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap">Profile link pending <span>—</span></div>
+          </sc-if>
         </div>
       </div>
 
@@ -616,7 +621,7 @@
       </div>
 
       <div class="gf-stack" style="display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;margin-top:44px;padding-bottom:96px;align-items:stretch">
-        <a href="https://www.instagram.com/" target="_blank" rel="noopener" style="position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(145deg,#D31229 0%,#5E0A13 52%,#0B0304 100%);color:#FFFFFF;padding:44px 40px;display:flex;flex-direction:column;justify-content:space-between;gap:36px;min-height:420px;box-shadow:0 22px 50px rgba(192,20,42,.22)" style-hover="color:#FFFFFF;transform:translateY(-4px);box-shadow:0 30px 64px rgba(192,20,42,.30)">
+        <div style="position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(145deg,#D31229 0%,#5E0A13 52%,#0B0304 100%);color:#FFFFFF;padding:44px 40px;display:flex;flex-direction:column;justify-content:space-between;gap:36px;min-height:420px;box-shadow:0 22px 50px rgba(192,20,42,.22)" style-hover="color:#FFFFFF;transform:translateY(-4px);box-shadow:0 30px 64px rgba(192,20,42,.30)">
           <div style="position:absolute;right:-70px;bottom:-90px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.08)"></div>
           <div style="position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:20px">
             <div>
@@ -636,7 +641,7 @@
               <span style="padding:12px 18px;border-radius:99px;background:#FFFFFF;color:#0B0B0C;font-size:14px;font-weight:800">27× lift</span>
             </div>
           </div>
-        </a>
+        </div>
 
         <div style="display:flex;flex-direction:column;gap:12px">
           <sc-for list="{{ slots }}" as="s" hint-placeholder-count="4">
@@ -869,20 +874,46 @@ class Component extends DCLogic {
   state = { i: 0 };
 
   data() {
+    // `instagram` is deliberately null until we hold the client's real profile
+    // URL. The card only renders the "open the profile" button when it is set,
+    // so the page never promises a verification link it cannot honour.
     return [
       {
         no: "01", short: "Manohar Elec.", name: "Manohar Electricals", industry: "ELECTRICAL RETAIL",
         story: "A local electrical retailer with a dormant profile. Seven scripted videos later the page became the shop's busiest salesperson — and the walk-ins arrived quoting the reels.",
         before: "1,000", after: "27K+", bar: "88%", videos: "7", views: "2.6M", revenue: "₹5L+", multiple: "27×",
-        instagram: "https://www.instagram.com/"
+        instagram: null
       },
-      ...["02", "03", "04", "05"].map((no, k) => ({
-        no, short: "Slot " + no, name: "Case study " + no, industry: "AWAITING CLIENT DATA",
-        story: "This slot is wired to the same card system. Drop in the client name, Instagram URL, before/after metric, video count, views and revenue — the layout builds itself.",
+      {
+        no: "02", short: "Mahalakshmi", name: "Mahalakshmi Sarees", industry: "SAREES & READY-MADE",
+        story: "Client on the roster. Numbers are being pulled from the account and will be published here once verified.",
         before: "—", after: "—", bar: "8%", videos: "—", views: "—", revenue: "—", multiple: "—",
-        instagram: "https://www.instagram.com/",
-        kind: ["VIRAL STORY", "REVENUE STORY", "BRAND STORY", "TRANSFORMATION"][k]
-      }))
+        instagram: null
+      },
+      {
+        no: "03", short: "PN Construction", name: "PN Construction Builders", industry: "CONSTRUCTION",
+        story: "Client on the roster. Numbers are being pulled from the account and will be published here once verified.",
+        before: "—", after: "—", bar: "8%", videos: "—", views: "—", revenue: "—", multiple: "—",
+        instagram: null
+      },
+      {
+        no: "04", short: "Tiny Hearts", name: "Tiny Hearts Preschool", industry: "EARLY EDUCATION",
+        story: "Client on the roster. Numbers are being pulled from the account and will be published here once verified.",
+        before: "—", after: "—", bar: "8%", videos: "—", views: "—", revenue: "—", multiple: "—",
+        instagram: null
+      },
+      {
+        no: "05", short: "Sree Herbal", name: "Sree Herbal Care", industry: "HERBAL & WELLNESS",
+        story: "Client on the roster. Numbers are being pulled from the account and will be published here once verified.",
+        before: "—", after: "—", bar: "8%", videos: "—", views: "—", revenue: "—", multiple: "—",
+        instagram: null
+      },
+      {
+        no: "06", short: "Adam Details", name: "Adam Details", industry: "CAR DETAILING",
+        story: "Client on the roster. Numbers are being pulled from the account and will be published here once verified.",
+        before: "—", after: "—", bar: "8%", videos: "—", views: "—", revenue: "—", multiple: "—",
+        instagram: null
+      }
     ];
   }
 
@@ -992,7 +1023,7 @@ class Component extends DCLogic {
         this.settle(Math.round(this.pos + carried));
       },
       proofTitle: this.props.proofTitle ?? "Proof, not promises",
-      active: all[i],
+      active: { ...all[i], noProfile: !all[i].instagram },
       counter: String(i + 1).padStart(2, "0") + " / 0" + all.length,
       clients: all.map((c, k) => ({
         ...c,
