@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="source/assets/7fc1d084-3049-4aea-bfce-7de66d3273c5.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin">
+<style>/* cyrillic-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("source/assets/fe220bcd-f7b5-447f-b1da-8f31fcede27e.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("source/assets/e1705171-54f6-4ef2-a096-7f477ebbb3b2.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("source/assets/b698b782-232f-4eac-907d-550700eb07b6.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("source/assets/2e119240-d02c-49c8-9939-e77c16d509b7.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("source/assets/8836e357-7752-49f9-acce-ef1021fc4649.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("source/assets/808ad22a-1ad1-45da-bd8a-f0b43e150e50.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("source/assets/316761db-caae-41f4-86ed-a3d1d7de045e.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("source/assets/2b8699b4-39c1-46d5-b958-a55037f3fd42.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("source/assets/723250bc-fc31-47fd-add8-4fe33580d413.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("source/assets/6bad3355-5a7e-4c99-816d-e958d9839f13.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("source/assets/378d8625-becb-4eb0-b254-2231a980186b.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("source/assets/d896cd02-6131-41a6-b0cd-0cb28a01c9e3.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("source/assets/2588953b-abb6-444d-b684-be378d06071e.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("source/assets/38a09b89-4207-4ce5-930a-74e1277af026.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("source/assets/d3b429e5-1e39-403d-a843-7ee5ea2487dc.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("source/assets/ff3bdf11-833f-458f-9cbe-f6d873b26f8b.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("source/assets/cbad0428-c6d9-48e2-877e-8dc1ae0e681f.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("source/assets/bedf491c-98ac-4757-b1be-30c35ce2e645.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("source/assets/d3b429e5-1e39-403d-a843-7ee5ea2487dc.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("source/assets/ff3bdf11-833f-458f-9cbe-f6d873b26f8b.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("source/assets/cbad0428-c6d9-48e2-877e-8dc1ae0e681f.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("source/assets/bedf491c-98ac-4757-b1be-30c35ce2e645.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("source/assets/d3b429e5-1e39-403d-a843-7ee5ea2487dc.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("source/assets/ff3bdf11-833f-458f-9cbe-f6d873b26f8b.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("source/assets/cbad0428-c6d9-48e2-877e-8dc1ae0e681f.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("source/assets/bedf491c-98ac-4757-b1be-30c35ce2e645.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("source/assets/d3b429e5-1e39-403d-a843-7ee5ea2487dc.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("source/assets/ff3bdf11-833f-458f-9cbe-f6d873b26f8b.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("source/assets/cbad0428-c6d9-48e2-877e-8dc1ae0e681f.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("source/assets/bedf491c-98ac-4757-b1be-30c35ce2e645.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("source/assets/d3b429e5-1e39-403d-a843-7ee5ea2487dc.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("source/assets/ff3bdf11-833f-458f-9cbe-f6d873b26f8b.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("source/assets/cbad0428-c6d9-48e2-877e-8dc1ae0e681f.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("source/assets/bedf491c-98ac-4757-b1be-30c35ce2e645.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<script src="source/assets/5e506d48-701d-46e5-9c2b-e421f06dc514.js"></script>
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: #FFFFFF; color: #0B0B0C; -webkit-font-smoothing: antialiased; }
+  a { color: #0B0B0C; text-decoration: none; }
+  a:hover { color: #C0142A; }
+  @keyframes gfRise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+  @keyframes gfTick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  a, button, [style*="border-radius"] { transition: background .28s cubic-bezier(.2,.7,.2,1), color .28s ease, border-color .28s ease, transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease, opacity .28s ease; }
+  :focus-visible { outline: 2px solid #C0142A; outline-offset: 3px; }
+  @keyframes gfReveal { from { opacity: .001; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      section:not(:first-of-type) > div { animation: gfReveal linear both; animation-timeline: view(); animation-range: entry 2% entry 45%; }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; } }
+</style>
+</helmet>
+<div style="background:#FFFFFF;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#0B0B0C;overflow-x:hidden;position:relative">
+
+  <div style="position:fixed;left:0;top:0;right:0;height:3px;z-index:60;background:rgba(11,11,12,.06)">
+    <div ref="{{ setBar }}" style="height:100%;width:0%;background:linear-gradient(90deg,#120406,#7A0A16 45%,#E11530)"></div>
+  </div>
+
+  <section style="position:relative;padding:26px 40px 26px;max-width:1440px;margin:0 auto;background:linear-gradient(135deg,#D31229 0%,#7A0A16 55%,#120406 100%)">
+    <div style="position:relative;height:calc(100vh - 52px);min-height:460px">
+      <div style="position:absolute;inset:0;animation:gfRise .9s .05s ease both">
+        <div style="position:absolute;left:0%;top:20%;width:11%;min-width:104px;height:23%;transform:rotate(-3deg);border-radius:14px;box-shadow:0 18px 38px rgba(11,11,12,.10)"><image-slot id="hero-01" shape="rounded" radius="14" placeholder="Client 01"></image-slot></div>
+        <div style="position:absolute;left:0.5%;top:45%;width:11%;min-width:104px;height:22%;transform:rotate(2deg);border-radius:14px;box-shadow:0 18px 38px rgba(11,11,12,.10)"><image-slot id="hero-02" shape="rounded" radius="14" placeholder="Client 02"></image-slot></div>
+        <div style="position:absolute;left:9%;top:8%;width:11.5%;min-width:108px;height:25%;transform:rotate(1.5deg);border-radius:14px;box-shadow:0 18px 38px rgba(11,11,12,.10)"><image-slot id="hero-03" shape="rounded" radius="14" placeholder="Client 03"></image-slot></div>
+        <div style="position:absolute;left:9.5%;top:35%;width:11.5%;min-width:108px;height:23%;transform:rotate(-2deg);border-radius:14px;box-shadow:0 18px 38px rgba(11,11,12,.10)"><image-slot id="hero-04" shape="rounded" radius="14" placeholder="Client 04"></image-slot></div>
+        <div style="position:absolute;left:19%;top:16%;width:11%;min-width:104px;height:24%;transform:rotate(2deg);border-radius:14px;box-shadow:0 18px 38px rgba(11,11,12,.10)"><image-slot id="hero-05" shape="rounded" radius="14" placeholder="Client 05"></image-slot></div>
+        <div style="position:absolute;left:28.5%;top:5%;width:11.5%;min-width:108px;height:25%;transform:rotate(-1.5deg);border-radius:14px;box-shadow:0 18px 38px rgba(11,11,12,.10)"><image-slot id="hero-06" shape="rounded" radius="14" placeholder="Client 06" src="source/assets/65067c77-246e-4498-b2f7-f744791b0535.webp"></image-slot></div>
+        <div style="position:absolute;left:38.5%;top:12%;width:11%;min-width:104px;height:24%;transform:rotate(1.5deg);border-radius:14px;box-shadow:0 18px 38px rgba(11,11,12,.10)"><image-slot id="hero-07" shape="rounded" radius="14" placeholder="Client 07" src="source/assets/48d001d8-6a26-4895-96aa-9a5940eaaf84.webp"></image-slot></div>
+        <div style="position:absolute;left:48.5%;top:4%;width:11.5%;min-width:108px;height:25%;transform:rotate(-2deg);border-radius:14px;box-shadow:0 18px 38px rgba(11,11,12,.10)"><image-slot id="hero-08" shape="rounded" radius="14" placeholder="Client 08"></image-slot></div>
+        <div style="position:absolute;left:58.5%;top:13%;width:11%;min-width:104px;height:23.5%;transform:rotate(2deg);border-radius:14px;box-shadow:0 18px 38px rgba(11,11,12,.10)"><image-slot id="hero-09" shape="rounded" radius="14" placeholder="Client 09"></image-slot></div>
+        <div style="position:absolute;left:68%;top:6%;width:11.5%;min-width:108px;height:25%;transform:rotate(-1.5deg);border-radius:14px;box-shadow:0 18px 38px rgba(11,11,12,.10)"><image-slot id="hero-10" shape="rounded" radius="14" placeholder="Client 10"></image-slot></div>
+        <div style="position:absolute;left:68.5%;top:34%;width:11.5%;min-width:108px;height:24%;transform:rotate(2deg);border-radius:14px;box-shadow:0 22px 44px rgba(11,11,12,.13)"><image-slot id="hero-11" shape="rounded" radius="14" placeholder="Client 11"></image-slot></div>
+        <div style="position:absolute;left:78%;top:15%;width:11%;min-width:104px;height:24%;transform:rotate(-2deg);border-radius:14px;box-shadow:0 18px 38px rgba(11,11,12,.10)"><image-slot id="hero-12" shape="rounded" radius="14" placeholder="Client 12"></image-slot></div>
+        <div style="position:absolute;left:87.5%;top:8%;width:11.5%;min-width:108px;height:25%;transform:rotate(1.5deg);border-radius:14px;box-shadow:0 18px 38px rgba(11,11,12,.10)"><image-slot id="hero-13" shape="rounded" radius="14" placeholder="Client 13"></image-slot></div>
+        <div style="position:absolute;left:88%;top:35%;width:11.5%;min-width:108px;height:23%;transform:rotate(-2deg);border-radius:14px;box-shadow:0 18px 38px rgba(11,11,12,.10)"><image-slot id="hero-14" shape="rounded" radius="14" placeholder="Client 14"></image-slot></div>
+      </div>
+
+      <div style="position:absolute;left:-40px;right:-40px;top:24%;bottom:0;pointer-events:none;background:linear-gradient(180deg,rgba(18,4,6,0) 0%,rgba(18,4,6,.86) 32%,#120406 50%)"></div>
+
+      <div style="position:absolute;left:0;right:0;bottom:clamp(16px,4vh,52px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(14px,2.2vh,24px);animation:gfRise .8s .14s ease both">
+        <span style="display:inline-flex;align-items:center;gap:9px;padding:9px 18px;background:rgba(255,255,255,.08);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.22);border-radius:99px;white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.22em;color:#F4D7DA;box-shadow:0 8px 20px rgba(0,0,0,.2)">
+          <span style="width:6px;height:6px;border-radius:50%;background:#FF4D6A"></span>300+ BRANDS GROWN
+        </span>
+        <h1 style="margin:0;max-width:16ch;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(30px,min(4.6vw,7vh),64px);line-height:1.04;letter-spacing:-.03em;text-wrap:balance;color:#FFFFFF">
+          We build attention that builds <span style="color:#FF4D6A">business.</span>
+        </h1>
+        <p style="margin:0;max-width:50ch;font-size:clamp(15px,1.9vh,17px);line-height:1.55;color:rgba(255,255,255,.72);text-wrap:pretty">
+          No screenshots, no stock testimonials. Every number below is attached to a real client you can open, scroll and verify yourself.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding-top:6px">
+          <a href="#proof" style="display:inline-flex;align-items:center;gap:10px;padding:17px 28px;background:#FFFFFF;color:#7A0A16;border-radius:99px;white-space:nowrap;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 10px 24px rgba(0,0,0,.28)" style-hover="background:#FFE9EC;color:#5C0710;transform:translateY(-2px);box-shadow:0 16px 32px rgba(0,0,0,.34)">Read success stories →</a>
+          <a href="#start" style="display:inline-flex;align-items:center;padding:17px 28px;border:1px solid rgba(255,255,255,.35);color:#FFFFFF;border-radius:99px;white-space:nowrap;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase" style-hover="border-color:#FF4D6A;color:#FF4D6A">Talk to us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div style="border-block:1px solid rgba(11,11,12,.10);background:#FAFAFA;overflow:hidden">
+    <div style="display:flex;align-items:center;justify-content:center;gap:14px;padding:22px 0 4px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.24em;color:#8C8D93">
+      <span style="width:6px;height:6px;border-radius:50%;background:#C0142A"></span>BRANDS WE'VE GROWN
+    </div>
+    <div style="display:flex;width:max-content;animation:gfTick 38s linear infinite;padding:14px 0 24px">
+      <div style="display:flex;align-items:center;gap:56px;padding-right:56px">
+        <div style="width:150px;height:56px;flex:none;filter:grayscale(1);opacity:.72"><image-slot id="clientlogo-01a" shape="rounded" radius="8" fit="contain" placeholder="Logo 01"></image-slot></div>
+        <div style="width:150px;height:56px;flex:none;filter:grayscale(1);opacity:.72"><image-slot id="clientlogo-02a" shape="rounded" radius="8" fit="contain" placeholder="Logo 02"></image-slot></div>
+        <div style="width:150px;height:56px;flex:none;filter:grayscale(1);opacity:.72"><image-slot id="clientlogo-03a" shape="rounded" radius="8" fit="contain" placeholder="Logo 03"></image-slot></div>
+        <div style="width:150px;height:56px;flex:none;filter:grayscale(1);opacity:.72"><image-slot id="clientlogo-04a" shape="rounded" radius="8" fit="contain" placeholder="Logo 04"></image-slot></div>
+        <div style="width:150px;height:56px;flex:none;filter:grayscale(1);opacity:.72"><image-slot id="clientlogo-05a" shape="rounded" radius="8" fit="contain" placeholder="Logo 05"></image-slot></div>
+        <div style="width:150px;height:56px;flex:none;filter:grayscale(1);opacity:.72"><image-slot id="clientlogo-06a" shape="rounded" radius="8" fit="contain" placeholder="Logo 06"></image-slot></div>
+        <div style="width:150px;height:56px;flex:none;filter:grayscale(1);opacity:.72"><image-slot id="clientlogo-07a" shape="rounded" radius="8" fit="contain" placeholder="Logo 07"></image-slot></div>
+        <div style="width:150px;height:56px;flex:none;filter:grayscale(1);opacity:.72"><image-slot id="clientlogo-08a" shape="rounded" radius="8" fit="contain" placeholder="Logo 08"></image-slot></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:56px;padding-right:56px">
+        <div style="width:150px;height:56px;flex:none;filter:grayscale(1);opacity:.72"><image-slot id="clientlogo-01b" shape="rounded" radius="8" fit="contain" placeholder="Logo 01"></image-slot></div>
+        <div style="width:150px;height:56px;flex:none;filter:grayscale(1);opacity:.72"><image-slot id="clientlogo-02b" shape="rounded" radius="8" fit="contain" placeholder="Logo 02"></image-slot></div>
+        <div style="width:150px;height:56px;flex:none;filter:grayscale(1);opacity:.72"><image-slot id="clientlogo-03b" shape="rounded" radius="8" fit="contain" placeholder="Logo 03"></image-slot></div>
+        <div style="width:150px;height:56px;flex:none;filter:grayscale(1);opacity:.72"><image-slot id="clientlogo-04b" shape="rounded" radius="8" fit="contain" placeholder="Logo 04"></image-slot></div>
+        <div style="width:150px;height:56px;flex:none;filter:grayscale(1);opacity:.72"><image-slot id="clientlogo-05b" shape="rounded" radius="8" fit="contain" placeholder="Logo 05"></image-slot></div>
+        <div style="width:150px;height:56px;flex:none;filter:grayscale(1);opacity:.72"><image-slot id="clientlogo-06b" shape="rounded" radius="8" fit="contain" placeholder="Logo 06"></image-slot></div>
+        <div style="width:150px;height:56px;flex:none;filter:grayscale(1);opacity:.72"><image-slot id="clientlogo-07b" shape="rounded" radius="8" fit="contain" placeholder="Logo 07"></image-slot></div>
+        <div style="width:150px;height:56px;flex:none;filter:grayscale(1);opacity:.72"><image-slot id="clientlogo-08b" shape="rounded" radius="8" fit="contain" placeholder="Logo 08"></image-slot></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="proof" style="padding:56px 40px 90px;max-width:1280px;margin:0 auto">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;border-bottom:1px solid rgba(11,11,12,.11);padding-bottom:26px">
+      <div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.24em;color:#C0142A">01 — THE VERIFICATION LAYER</div>
+        <h2 style="margin:16px 0 0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(28px,3.2vw,44px);letter-spacing:-.025em;line-height:1.05">{{ proofTitle }}</h2>
+        <p style="margin:12px 0 0;font-size:16px;color:#55565B">Every number has a story. Every story has a client.</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:16px">
+        <button type="button" aria-label="Previous client" sc-camel-on-click="{{ prev }}" style="width:52px;height:52px;border:1px solid rgba(11,11,12,.17);background:transparent;color:#0B0B0C;font-size:18px;cursor:pointer" style-hover="border-color:#C0142A;color:#C0142A">←</button>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.18em;color:#55565B;min-width:78px;text-align:center">{{ counter }}</div>
+        <button type="button" aria-label="Next client" sc-camel-on-click="{{ next }}" style="width:52px;height:52px;border:1px solid rgba(11,11,12,.17);background:transparent;color:#0B0B0C;font-size:18px;cursor:pointer" style-hover="border-color:#C0142A;color:#C0142A">→</button>
+      </div>
+    </div>
+
+    <div role="region" aria-label="Client showcase — drag to browse" sc-camel-on-pointer-down="{{ down }}" sc-camel-on-pointer-move="{{ move }}" sc-camel-on-pointer-up="{{ up }}" sc-camel-on-pointer-cancel="{{ up }}" style="perspective:1400px;overflow:hidden;padding:38px 0 24px;cursor:grab;touch-action:pan-y;user-select:none">
+      <div style="position:relative;height:300px;transform-style:preserve-3d">
+        <sc-for list="{{ clients }}" as="c" hint-placeholder-count="5">
+          <div ref="{{ c.setRef }}" sc-camel-on-click="{{ c.select }}" style="position:absolute;left:50%;top:0;width:210px;height:300px;overflow:hidden;background:#FFFFFF;border:1px solid rgba(11,11,12,.13);box-shadow:0 22px 44px rgba(11,11,12,.13);cursor:pointer;will-change:transform">
+            <sc-if value="{{ c.hasLogo }}" hint-placeholder-val="{{ true }}">
+              <img src="source/assets/2671897c-e823-4051-8f67-7e453d5a145b.jpg" alt="Client" draggable="false" style="width:100%;height:70%;object-fit:cover;display:block">
+            </sc-if>
+            <sc-if value="{{ c.isSlot }}">
+              <div style="width:100%;height:70%;background:repeating-linear-gradient(135deg,rgba(11,11,12,.05) 0 8px,transparent 8px 16px);display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.16em;color:#8C8D93">CLIENT IMAGE</div>
+            </sc-if>
+            <div style="padding:12px 14px">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.2em;color:#C0142A">{{ c.no }}</div>
+              <div style="margin-top:8px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:19px;line-height:1.15;letter-spacing:-.01em">{{ c.name }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="text-align:center;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.2em;color:#8C8D93;padding-bottom:34px">DRAG OR TAP A BRAND — ITS STORY OPENS BELOW</div>
+
+    <div style="display:grid;grid-template-columns:minmax(280px,340px) minmax(0,1fr);border:1px solid rgba(11,11,12,.11);background:#FFFFFF">
+      <div style="position:relative;background:linear-gradient(150deg,#C0142A 0%,#5E0A13 48%,#0B0304 100%);color:#FFFFFF;padding:40px 34px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-height:460px;overflow:hidden">
+        <div style="position:absolute;right:-26px;top:-34px;font-size:200px;font-weight:800;line-height:1;letter-spacing:-.06em;color:rgba(255,255,255,.10)">{{ active.no }}</div>
+        <div style="position:relative">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.22em;color:rgba(255,255,255,.68)">{{ active.industry }}</div>
+          <h3 style="margin:18px 0 0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(28px,2.8vw,40px);letter-spacing:-.03em;line-height:1.05">{{ active.name }}</h3>
+        </div>
+        <div style="position:relative;display:flex;flex-direction:column;gap:22px">
+          <div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.22em;color:rgba(255,255,255,.68)">FOLLOWER LIFT</div>
+            <div style="display:flex;align-items:baseline;gap:12px;margin-top:10px">
+              <span style="font-size:20px;font-weight:600;color:rgba(255,255,255,.6)">{{ active.before }}</span>
+              <span style="font-size:16px;color:rgba(255,255,255,.6)">→</span>
+              <span style="font-size:clamp(38px,4vw,54px);font-weight:800;letter-spacing:-.04em;line-height:1">{{ active.after }}</span>
+            </div>
+          </div>
+          <div style="height:4px;background:rgba(255,255,255,.22);overflow:hidden">
+            <div style="height:100%;width:{{ active.bar }};background:#FFFFFF;transition:width .6s cubic-bezier(.2,.7,.2,1)"></div>
+          </div>
+          <a href="{{ active.instagram }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 22px;background:#FFFFFF;color:#0B0B0C;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap" style-hover="background:#120406;color:#FFFFFF">Open the profile <span>↗</span></a>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column">
+        <div style="padding:40px 44px 34px;border-bottom:1px solid rgba(11,11,12,.11)">
+          <p style="margin:0;max-width:62ch;font-size:19px;line-height:1.6;color:#3A3B40;text-wrap:pretty">{{ active.story }}</p>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr">
+          <div style="padding:26px 30px;border-right:1px solid rgba(11,11,12,.08);border-bottom:1px solid rgba(11,11,12,.08);display:flex;flex-direction:column;gap:14px">
+            <div style="font-size:clamp(30px,3.2vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;color:#0B0B0C">{{ active.videos }}</div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="width:16px;height:1px;background:#C0142A"></span>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.2em;color:#8C8D93">VIDEOS SHIPPED</span>
+            </div>
+          </div>
+          <div style="padding:26px 30px;border-right:none;border-bottom:1px solid rgba(11,11,12,.08);display:flex;flex-direction:column;gap:14px">
+            <div style="font-size:clamp(30px,3.2vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;color:#C0142A">{{ active.views }}</div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="width:16px;height:1px;background:#C0142A"></span>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.2em;color:#8C8D93">TOTAL VIEWS</span>
+            </div>
+          </div>
+          <div style="padding:26px 30px;border-right:1px solid rgba(11,11,12,.08);border-bottom:1px solid rgba(11,11,12,.08);display:flex;flex-direction:column;gap:14px">
+            <div style="font-size:clamp(30px,3.2vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;color:#0B0B0C">{{ active.revenue }}</div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="width:16px;height:1px;background:#C0142A"></span>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.2em;color:#8C8D93">BUSINESS GENERATED</span>
+            </div>
+          </div>
+          <div style="padding:26px 30px;border-right:none;border-bottom:1px solid rgba(11,11,12,.08);display:flex;flex-direction:column;gap:14px">
+            <div style="font-size:clamp(30px,3.2vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;color:#0B0B0C">{{ active.multiple }}</div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="width:16px;height:1px;background:#C0142A"></span>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.2em;color:#8C8D93">GROWTH MULTIPLE</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:18px;padding:26px 44px 34px;flex:1;align-items:stretch">
+          <div style="flex:1;min-height:130px;border:1px solid rgba(11,11,12,.13);background:repeating-linear-gradient(135deg,rgba(11,11,12,.05) 0 8px,transparent 8px 16px);display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8C8D93;text-align:center;padding:10px">TOP-PERFORMING<br>REEL FRAME</div>
+          <div style="flex:1;min-height:130px;border:1px solid rgba(11,11,12,.13);background:repeating-linear-gradient(135deg,rgba(11,11,12,.05) 0 8px,transparent 8px 16px);display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8C8D93;text-align:center;padding:10px">PROFILE<br>BEFORE → AFTER</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="position:relative;background:#F7F6F7;padding:74px 0 0;overflow:hidden">
+    <div style="max-width:1280px;margin:0 auto;padding:0 40px">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap">
+        <div>
+          <span style="display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:99px;background:#FFFFFF;border:1px solid rgba(11,11,12,.11);font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.22em;color:#55565B">
+            <span style="width:6px;height:6px;border-radius:50%;background:#C0142A"></span>02 — THE GROWTH WALL
+          </span>
+          <h2 style="margin:20px 0 0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(28px,3.4vw,48px);letter-spacing:-.03em;line-height:1.04;max-width:20ch">Built. Scaled. <span style="color:#C0142A">Proven.</span></h2>
+        </div>
+        <p style="margin:0;max-width:34ch;font-size:16px;line-height:1.6;color:#55565B">One flagship story, four slots waiting for the next one. Each card links to the live profile.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;margin-top:44px;padding-bottom:96px;align-items:stretch">
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" style="position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(145deg,#D31229 0%,#5E0A13 52%,#0B0304 100%);color:#FFFFFF;padding:44px 40px;display:flex;flex-direction:column;justify-content:space-between;gap:36px;min-height:420px;box-shadow:0 22px 50px rgba(192,20,42,.22)" style-hover="color:#FFFFFF;transform:translateY(-4px);box-shadow:0 30px 64px rgba(192,20,42,.30)">
+          <div style="position:absolute;right:-70px;bottom:-90px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.08)"></div>
+          <div style="position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:20px">
+            <div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.22em;color:rgba(255,255,255,.72)">01 — FLAGSHIP GROWTH STORY</div>
+              <div style="margin-top:16px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(28px,3.2vw,44px);letter-spacing:-.03em;line-height:1.04">Manohar Electricals</div>
+            </div>
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;flex:none;border-radius:50%;background:#FFFFFF;color:#0B0B0C;font-size:18px">↗</span>
+          </div>
+          <div style="position:relative;display:flex;flex-direction:column;gap:26px">
+            <div>
+              <div style="font-size:clamp(38px,5vw,66px);font-weight:800;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums">1K <span style="color:rgba(255,255,255,.6)">→</span> 27K+</div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.22em;color:rgba(255,255,255,.72);margin-top:12px">FOLLOWERS IN 7 VIDEOS</div>
+            </div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <span style="padding:12px 18px;border-radius:99px;background:rgba(255,255,255,.14);font-size:14px;font-weight:700">2.6M views</span>
+              <span style="padding:12px 18px;border-radius:99px;background:rgba(255,255,255,.14);font-size:14px;font-weight:700">₹5L+ business</span>
+              <span style="padding:12px 18px;border-radius:99px;background:#FFFFFF;color:#0B0B0C;font-size:14px;font-weight:800">27× lift</span>
+            </div>
+          </div>
+        </a>
+
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <sc-for list="{{ slots }}" as="s" hint-placeholder-count="4">
+            <div style="flex:1;display:flex;align-items:center;gap:20px;padding:22px 26px;background:#FFFFFF;border:1px solid rgba(11,11,12,.11);border-radius:20px;box-shadow:0 1px 2px rgba(11,11,12,.04)" style-hover="border-color:#C0142A;transform:translateY(-3px);box-shadow:0 14px 30px rgba(11,11,12,.09)">
+              <div style="width:56px;height:56px;flex:none;border-radius:16px;border:1px dashed rgba(11,11,12,.22);background:repeating-linear-gradient(135deg,rgba(11,11,12,.05) 0 7px,transparent 7px 14px)"></div>
+              <div style="min-width:0">
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.2em;color:#C0142A">{{ s.no }} — {{ s.kind }}</div>
+                <div style="margin-top:8px;font-size:17px;font-weight:800;letter-spacing:-.01em;color:#A9AAB0">Open slot — your brand here</div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  <div aria-hidden="true" style="line-height:0;transform:none">
+    <svg sc-camel-view-box="0 0 1440 90" sc-camel-preserve-aspect-ratio="none" style="display:block;width:100%;height:clamp(48px,6vw,90px)"><path d="M0,90 C280,10 560,4 720,32 C900,64 1160,80 1440,18 L1440,90 Z" fill="#0B0304"></path></svg>
+  </div>
+  </section>
+
+  <section style="position:relative;background:linear-gradient(160deg,#1A0508 0%,#5E0A13 46%,#C0142A 100%);color:#FFFFFF;padding:16px 0 0;overflow:hidden">
+    <div style="max-width:1280px;margin:0 auto;padding:0 40px 90px">
+      <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px">
+        <span style="display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:99px;background:rgba(255,255,255,.12);font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.22em;color:#FFFFFF">
+          <span style="width:6px;height:6px;border-radius:50%;background:#FFFFFF"></span>03 — WHAT WE RUN
+        </span>
+        <h2 style="margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(28px,3.4vw,48px);letter-spacing:-.03em;line-height:1.04;max-width:22ch">The growth system, end to end.</h2>
+        <p style="margin:0;max-width:52ch;font-size:16px;line-height:1.6;color:rgba(255,255,255,.76)">Four moving parts. We run all of them, or the one you're missing.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:48px">
+        <div style="position:relative;padding:38px 32px 34px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:22px;overflow:hidden" style-hover="transform:translateY(-6px)">
+          <div style="position:absolute;right:18px;top:6px;font-size:86px;font-weight:800;line-height:1;letter-spacing:-.06em;color:rgba(255,255,255,.10)">01</div>
+          <div style="position:relative">
+            <span style="display:inline-flex;padding:7px 14px;border-radius:99px;background:#FFFFFF;color:#0B0B0C;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.2em">S/01</span>
+            <h3 style="margin:20px 0 12px;font-size:21px;font-weight:800;letter-spacing:-.015em;line-height:1.2">Short-form content engine</h3>
+            <p style="margin:0;font-size:15px;line-height:1.65;color:rgba(255,255,255,.72)">Scripting, shoot direction and edits built to be watched to the end — not to look pretty in a feed.</p>
+          </div>
+        </div>
+        <div style="position:relative;padding:38px 32px 34px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:22px;overflow:hidden" style-hover="transform:translateY(-6px)">
+          <div style="position:absolute;right:18px;top:6px;font-size:86px;font-weight:800;line-height:1;letter-spacing:-.06em;color:rgba(255,255,255,.10)">02</div>
+          <div style="position:relative">
+            <span style="display:inline-flex;padding:7px 14px;border-radius:99px;background:#FFFFFF;color:#0B0B0C;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.2em">S/02</span>
+            <h3 style="margin:20px 0 12px;font-size:21px;font-weight:800;letter-spacing:-.015em;line-height:1.2">Profile &amp; brand rebuild</h3>
+            <p style="margin:0;font-size:15px;line-height:1.65;color:rgba(255,255,255,.72)">Positioning, bio, highlights and grid rebuilt so a new visitor understands the business in five seconds.</p>
+          </div>
+        </div>
+        <div style="position:relative;padding:38px 32px 34px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:22px;overflow:hidden" style-hover="transform:translateY(-6px)">
+          <div style="position:absolute;right:18px;top:6px;font-size:86px;font-weight:800;line-height:1;letter-spacing:-.06em;color:rgba(255,255,255,.10)">03</div>
+          <div style="position:relative">
+            <span style="display:inline-flex;padding:7px 14px;border-radius:99px;background:#FFFFFF;color:#0B0B0C;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.2em">S/03</span>
+            <h3 style="margin:20px 0 12px;font-size:21px;font-weight:800;letter-spacing:-.015em;line-height:1.2">Paid amplification</h3>
+            <p style="margin:0;font-size:15px;line-height:1.65;color:rgba(255,255,255,.72)">We put budget behind what already works organically, then hold it to cost-per-enquiry.</p>
+          </div>
+        </div>
+        <div style="position:relative;padding:38px 32px 34px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:22px;overflow:hidden" style-hover="transform:translateY(-6px)">
+          <div style="position:absolute;right:18px;top:6px;font-size:86px;font-weight:800;line-height:1;letter-spacing:-.06em;color:rgba(255,255,255,.10)">04</div>
+          <div style="position:relative">
+            <span style="display:inline-flex;padding:7px 14px;border-radius:99px;background:#FFFFFF;color:#0B0B0C;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.2em">S/04</span>
+            <h3 style="margin:20px 0 12px;font-size:21px;font-weight:800;letter-spacing:-.015em;line-height:1.2">Enquiry to sale</h3>
+            <p style="margin:0;font-size:15px;line-height:1.65;color:rgba(255,255,255,.72)">DM and WhatsApp flows so attention lands in a conversation instead of dying in a notification.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  <div aria-hidden="true" style="line-height:0;transform:none">
+    <svg sc-camel-view-box="0 0 1440 90" sc-camel-preserve-aspect-ratio="none" style="display:block;width:100%;height:clamp(48px,6vw,90px)"><path d="M0,90 C280,10 560,4 720,32 C900,64 1160,80 1440,18 L1440,90 Z" fill="#FFFFFF"></path></svg>
+  </div>
+  </section>
+
+  <section style="background:#FFFFFF;padding:70px 0 90px">
+    <div style="max-width:1280px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:52px;align-items:center">
+      <div>
+        <span style="display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:99px;border:1px solid rgba(11,11,12,.11);font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.22em;color:#55565B">
+          <span style="width:6px;height:6px;border-radius:50%;background:#C0142A"></span>04 — WHY GROFAST
+        </span>
+        <h2 style="margin:20px 0 18px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(28px,3.4vw,48px);letter-spacing:-.03em;line-height:1.04;max-width:18ch">We don't promise followers.</h2>
+        <p style="margin:0;font-size:20px;line-height:1.5;color:#55565B;max-width:30ch">We build systems that turn attention into <span style="color:#C0142A;font-weight:700">business</span>.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;gap:20px;align-items:flex-start;padding:26px 28px;border-radius:20px;background:#F7F6F7" style-hover="background:#FFFFFF;box-shadow:0 12px 28px rgba(11,11,12,.08)">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:none;border-radius:50%;background:linear-gradient(135deg,#D31229,#7A0A16 60%,#120406);color:#FFFFFF;font-family:'IBM Plex Mono',monospace;font-size:11px">01</span>
+          <div>
+            <div style="font-size:18px;font-weight:800;letter-spacing:-.01em">Claims you can open in a new tab</div>
+            <p style="margin:8px 0 0;font-size:15px;line-height:1.6;color:#55565B">Every case study links straight to the client's live profile.</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:20px;align-items:flex-start;padding:26px 28px;border-radius:20px;background:#F7F6F7" style-hover="background:#FFFFFF;box-shadow:0 12px 28px rgba(11,11,12,.08)">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:none;border-radius:50%;background:linear-gradient(135deg,#D31229,#7A0A16 60%,#120406);color:#FFFFFF;font-family:'IBM Plex Mono',monospace;font-size:11px">02</span>
+          <div>
+            <div style="font-size:18px;font-weight:800;letter-spacing:-.01em">Small volume, high hit rate</div>
+            <p style="margin:8px 0 0;font-size:15px;line-height:1.6;color:#55565B">Seven videos took one retailer from 1K to 27K+. We ship less and aim harder.</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:20px;align-items:flex-start;padding:26px 28px;border-radius:20px;background:#F7F6F7" style-hover="background:#FFFFFF;box-shadow:0 12px 28px rgba(11,11,12,.08)">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:none;border-radius:50%;background:linear-gradient(135deg,#D31229,#7A0A16 60%,#120406);color:#FFFFFF;font-family:'IBM Plex Mono',monospace;font-size:11px">03</span>
+          <div>
+            <div style="font-size:18px;font-weight:800;letter-spacing:-.01em">Reported in rupees</div>
+            <p style="margin:8px 0 0;font-size:15px;line-height:1.6;color:#55565B">Reach is the input. Enquiries and closed business are the report.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="start" style="padding:0 40px 40px;max-width:1280px;margin:0 auto">
+    <div style="background:linear-gradient(120deg,#C0142A 0%,#5E0A13 46%,#0B0304 100%);color:#FFFFFF;border-radius:32px;padding:clamp(40px,6vw,84px);display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));align-items:end;gap:44px">
+      <div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.24em;color:rgba(255,255,255,.74)">05 — NEXT</div>
+        <h2 style="margin:18px 0 0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(34px,4.6vw,72px);letter-spacing:-.03em;line-height:1.06;max-width:14ch">Your business<br>could be next.</h2>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px;align-items:flex-start">
+        <p style="margin:0;max-width:34ch;font-size:17px;line-height:1.6;color:#C6BDBE">Tell us the business, the city and what a good month looks like. We'll come back with a plan and the numbers we'd hold ourselves to.</p>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" style="padding:19px 30px;background:#FFFFFF;color:#0B0B0C;font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase" style-hover="background:#120406;color:#fff">Get your growth plan →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer style="padding:32px 40px 44px;max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;border-top:1px solid rgba(11,11,12,.11);font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;color:#8C8D93">
+    <div style="display:flex;align-items:center;gap:12px">
+      <img src="source/assets/2671897c-e823-4051-8f67-7e453d5a145b.jpg" alt="Grofast Digital" style="width:26px;height:26px;border-radius:50%;display:block">
+      GROFAST DIGITAL © 2026
+    </div>
+    <div style="display:flex;gap:26px">
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener" style="color:#8C8D93">INSTAGRAM</a>
+      <a href="#proof" style="color:#8C8D93">PROOF</a>
+      <a href="#start" style="color:#8C8D93">ENQUIRE</a>
+    </div>
+  </footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;proofTitle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Proof, not promises&quot;,&quot;The growth wall&quot;,&quot;Clients we've moved&quot;,&quot;The results room&quot;,&quot;Real brands. Real growth.&quot;],&quot;default&quot;:&quot;Proof, not promises&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;showSlots&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Growth wall&quot;}}">
+class Component extends DCLogic {
+  state = { i: 0 };
+
+  data() {
+    return [
+      {
+        no: "01", short: "Manohar Elec.", name: "Manohar Electricals", industry: "ELECTRICAL RETAIL",
+        story: "A local electrical retailer with a dormant profile. Seven scripted videos later the page became the shop's busiest salesperson — and the walk-ins arrived quoting the reels.",
+        before: "1,000", after: "27K+", bar: "88%", videos: "7", views: "2.6M", revenue: "₹5L+", multiple: "27×",
+        instagram: "https://www.instagram.com/"
+      },
+      ...["02", "03", "04", "05"].map((no, k) => ({
+        no, short: "Slot " + no, name: "Case study " + no, industry: "AWAITING CLIENT DATA",
+        story: "This slot is wired to the same card system. Drop in the client name, Instagram URL, before/after metric, video count, views and revenue — the layout builds itself.",
+        before: "—", after: "—", bar: "8%", videos: "—", views: "—", revenue: "—", multiple: "—",
+        instagram: "https://www.instagram.com/",
+        kind: ["VIRAL STORY", "REVENUE STORY", "BRAND STORY", "TRANSFORMATION"][k]
+      }))
+    ];
+  }
+
+  cards = [];
+  pos = 0;
+  target = 0;
+  raf = null;
+  drag = null;
+
+  componentDidMount() {
+    this.paint();
+    window.addEventListener("resize", this.paint);
+    this.trackScroll();
+    window.addEventListener("scroll", this.trackScroll, { passive: true });
+  }
+
+  trackScroll = () => {
+    const bar = this.bar;
+    if (!bar) return;
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? Math.min(1, window.scrollY / h) * 100 : 0) + "%";
+  };
+
+  componentDidUpdate() {
+    if (this.raf === null) this.paint();
+  }
+  componentWillUnmount() {
+    window.removeEventListener("resize", this.paint);
+    window.removeEventListener("scroll", this.trackScroll);
+    if (this.raf) cancelAnimationFrame(this.raf);
+  }
+
+  paint = () => {
+    const n = this.cards.length || 1;
+    const w = (this.cards[0] && this.cards[0].offsetWidth) || 210;
+    const pitch = w * 0.92;
+    this.cards.forEach((card, k) => {
+      if (!card) return;
+      let off = ((k - this.pos) % n + n) % n;
+      if (off > n / 2) off -= n;
+      const d = Math.abs(off);
+      const ramp = Math.pow(d, 0.56);
+      const tilt = Math.min(30 * ramp, 58) * Math.sign(off);
+      const scale = Math.max(0.72, 1 - 0.13 * ramp);
+      card.style.transform = "translateX(calc(-50% + " + off * pitch + "px)) translateZ(" + -0.5 * w * ramp + "px) rotateY(" + -tilt + "deg) scale(" + scale + ")";
+      const edge = Math.min(1, Math.max(0, n / 2 - d));
+      card.style.opacity = String(Math.max(0, 1 - 0.12 * d) * edge);
+      card.style.zIndex = String(100 - Math.round(d));
+    });
+  };
+
+  settle(target) {
+    const n = this.cards.length || 1;
+    if (this.raf) cancelAnimationFrame(this.raf);
+    this.target = target;
+    const idx = ((Math.round(target) % n) + n) % n;
+    if (idx !== this.state.i) this.setState({ i: idx });
+    const step = () => {
+      const rem = target - this.pos;
+      if (Math.abs(rem) < 0.0005) {
+        this.pos = target;
+        this.paint();
+        this.raf = null;
+        return;
+      }
+      this.pos += rem * 0.16;
+      this.paint();
+      this.raf = requestAnimationFrame(step);
+    };
+    this.raf = requestAnimationFrame(step);
+  }
+
+  goTo(k) {
+    const n = this.cards.length || 1;
+    this.settle(k + Math.round((this.target - k) / n) * n);
+  }
+
+  renderVals() {
+    const all = this.data();
+    const i = this.state.i;
+    const pitch = ((this.cards[0] && this.cards[0].offsetWidth) || 210) * 0.92;
+    return {
+      setBar: node => { this.bar = node; },
+      down: e => {
+        if (this.raf) { cancelAnimationFrame(this.raf); this.raf = null; }
+        e.currentTarget.setPointerCapture(e.pointerId);
+        this.target = this.pos;
+        this.drag = { id: e.pointerId, x: e.clientX, pos: this.pos, v: 0, t: performance.now(), moved: false };
+      },
+      move: e => {
+        const d = this.drag;
+        if (!d || d.id !== e.pointerId) return;
+        const now = performance.now();
+        const prev = this.pos;
+        this.pos = d.pos - (e.clientX - d.x) / pitch;
+        if (Math.abs(e.clientX - d.x) > 4) d.moved = true;
+        d.v = ((this.pos - prev) / Math.max(now - d.t, 1)) * 1000;
+        d.t = now;
+        this.paint();
+      },
+      up: e => {
+        const d = this.drag;
+        if (!d || d.id !== e.pointerId) return;
+        this.drag = null;
+        if (!d.moved) return;
+        const carried = Math.max(-2, Math.min(2, d.v * 0.18));
+        this.settle(Math.round(this.pos + carried));
+      },
+      proofTitle: this.props.proofTitle ?? "Proof, not promises",
+      active: all[i],
+      counter: String(i + 1).padStart(2, "0") + " / 0" + all.length,
+      clients: all.map((c, k) => ({
+        ...c,
+        hasLogo: k === 0,
+        isSlot: k !== 0,
+        setRef: node => { this.cards[k] = node; if (node && k === all.length - 1) this.paint(); },
+        select: () => this.goTo(k)
+      })),
+      slots: (this.props.showSlots ?? true) ? all.slice(1) : [],
+      prev: () => this.settle(Math.round(this.target) - 1),
+      next: () => this.settle(Math.round(this.target) + 1)
+    };
+  }
+}
+</script>
+
+
+</body></html>
