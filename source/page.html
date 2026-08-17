@@ -389,8 +389,12 @@
     <div ref="{{ setBar }}" style="height:100%;width:0%;background:linear-gradient(90deg,#120406,#7A0A16 45%,#E11530)"></div>
   </div>
 
-  <div style="position:relative;overflow:hidden;background:#000000">
-    <div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 720px at 58% 46%,#C41620 0%,#9E0F19 15%,#741018 30%,#4A0810 45%,#280408 60%,#120103 75%,#030000 90%,#000000 100%)"></div>
+  <div style="position:relative;overflow:hidden;background:#1A0206">
+    <!-- Radii are percentages, not a fixed px radius, so the glow scales with the
+         hero instead of rendering differently per screen size: a fixed 720px
+         circle covered only the bright inner 57% on a phone but finished well
+         inside the edges on a desktop, leaving it mostly black. -->
+    <div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 92% 100% at 58% 46%,#C41620 0%,#9E0F19 26%,#741018 52%,#4A0810 76%,#280408 92%,#1A0206 100%)"></div>
   <section class="gf-hero-sec" style="position:relative;padding:26px 40px 26px;max-width:1440px;margin:0 auto">
     <div class="gf-hero-frame" style="position:relative;min-height:calc(100vh - 52px);display:flex;flex-direction:column">
       <div class="gf-band" style="position:relative;width:calc(100vw + 80px);margin-left:calc(50% - 50vw - 40px);flex:none;animation:gfRise .9s .05s ease both">
