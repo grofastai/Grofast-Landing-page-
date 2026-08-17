@@ -1,23 +1,59 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { join, relative } from 'node:path';
 
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const SKIP_DIRS = new Set(['.git', 'node_modules', 'docs', 'tools', '.superpowers']);
+
+/** Every .html file that a static deploy would serve from the repo root. */
+function findServedHtmlFiles(dir) {
+  const out = [];
+  for (const entry of readdirSync(dir)) {
+    const full = join(dir, entry);
+    const stat = statSync(full);
+    if (stat.isDirectory()) {
+      if (SKIP_DIRS.has(entry)) continue;
+      out.push(...findServedHtmlFiles(full));
+    } else if (entry.toLowerCase().endsWith('.html')) {
+      out.push(full);
+    }
+  }
+  return out;
+}
+
+const servedHtmlFiles = findServedHtmlFiles(ROOT);
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 
-test('no unrendered template syntax ships', () => {
-  assert.equal(/\{\{|\}\}/.test(html), false,
-    'found {{ }} in index.html — the page must not depend on a template runtime');
+test('at least index.html is among the served files', () => {
+  assert.ok(servedHtmlFiles.some((f) => relative(ROOT, f) === 'index.html'),
+    'index.html was not found by the served-file walk');
 });
 
-test('no element claims to link to a client profile', () => {
-  assert.equal(/instagram\.com/i.test(html), false,
-    'no verified client profile URL exists yet, so no link may claim one');
+test('no unrendered template syntax ships in any served HTML', () => {
+  for (const file of servedHtmlFiles) {
+    const content = readFileSync(file, 'utf8');
+    assert.equal(/\{\{|\}\}/.test(content), false,
+      `found {{ }} in ${relative(ROOT, file)} — the page must not depend on a template runtime`);
+  }
 });
 
-test('roster carries no numbers next to client names', () => {
-  for (const brand of ['KTM', 'Mahindra', 'BGauss']) {
-    assert.equal(html.includes(brand), false,
-      `${brand} is a parent brand, not the dealership's real name`);
+test('no served HTML links to a client profile', () => {
+  for (const file of servedHtmlFiles) {
+    const content = readFileSync(file, 'utf8');
+    assert.equal(/instagram\.com/i.test(content), false,
+      `no verified client profile URL exists yet, so no link may claim one (${relative(ROOT, file)})`);
+  }
+});
+
+test('no served HTML carries excluded brand names next to client names', () => {
+  for (const file of servedHtmlFiles) {
+    const content = readFileSync(file, 'utf8');
+    for (const brand of ['KTM', 'Mahindra', 'BGauss']) {
+      assert.equal(content.includes(brand), false,
+        `${brand} is a parent brand, not the dealership's real name (${relative(ROOT, file)})`);
+    }
   }
 });
 
