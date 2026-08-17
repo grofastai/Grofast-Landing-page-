@@ -353,26 +353,30 @@
   @media (max-width: 1100px) {
     .gf-band { --gf-w:clamp(80px,10.2vw,150px); --gf-h:clamp(56px,6.6vw,98px); --gf-r:13px; --gf-k:.34; }
   }
-  /* At and below this width ten columns can no longer sit in one row without
-     hiding logos off both edges, so the band becomes a wrapped grid: full
-     width, no zigzag, no ghost row, cards sized by aspect-ratio. The hero also
-     drops its forced full-screen height here, otherwise the leftover space
+  /* Below this width ten columns cannot sit in one row without hiding logos off
+     both edges. The band becomes an even grid instead: `display:contents` on the
+     columns promotes every card to a direct flex item, so the two-card columns
+     stop forming their own short rows, and the cards flow uniformly. The hero
+     also drops its forced full-screen height here, otherwise the leftover space
      collects as dead area under the buttons. */
   @media (max-width: 820px) {
-    .gf-band { width:100% !important; margin-left:0 !important; --gf-gap:8px; --gf-r:12px; }
-    .gf-row { flex-wrap:wrap !important; row-gap:8px; }
-    .gf-col { width:calc(20% - 7px) !important; margin-top:0 !important; }
+    .gf-band { width:100% !important; margin-left:0 !important; --gf-r:12px; }
+    .gf-row { flex-wrap:wrap !important; justify-content:center !important; gap:8px !important; }
+    .gf-col { display:contents !important; }
     .gf-ghost { display:none !important; }
-    .gf-card { height:auto !important; aspect-ratio:5/4; }
     .gf-lines { display:none !important; }
+    .gf-card { width:calc(14.2857% - 7px) !important; height:auto !important; aspect-ratio:5/4; flex:none; }
     .gf-hero-sec { padding:18px 18px 18px !important; }
     .gf-hero-frame { min-height:auto !important; }
     .gf-hero-copy { margin:0 !important; padding:26px 0 14px !important; }
     .gf-stack, .gf-stack-sm { grid-template-columns:minmax(0,1fr) !important; }
     .gf-pad { padding-left:18px !important; padding-right:18px !important; }
   }
+  @media (max-width: 640px) {
+    .gf-card { width:calc(20% - 7px) !important; }
+  }
   @media (max-width: 380px) {
-    .gf-col { width:calc(25% - 6px) !important; }
+    .gf-card { width:calc(25% - 6px) !important; }
     .gf-hero-sec { padding:14px 14px 14px !important; }
     .gf-hero-copy { padding:22px 0 12px !important; }
     .gf-pad { padding-left:14px !important; padding-right:14px !important; }
