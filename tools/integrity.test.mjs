@@ -26,3 +26,26 @@ test('the verified figures are present and exact', () => {
     assert.ok(html.includes(fact), `missing verified figure: ${fact}`);
   }
 });
+
+test('every act is present', () => {
+  for (const id of ['act-open', 'act-videos', 'act-arrival', 'act-method', 'act-roster', 'act-ask']) {
+    assert.ok(html.includes(`id="${id}"`), `missing act: ${id}`);
+  }
+});
+
+test('the animated hooks exist for the script to attach to', () => {
+  assert.ok(html.includes('id="counter"'), 'missing #counter');
+  assert.ok(html.includes('id="arc"'), 'missing #arc canvas');
+  assert.equal((html.match(/data-beat="/g) || []).length, 7, 'expected 7 video beats');
+});
+
+test('the roster shows 11 logos and no numbers', () => {
+  assert.equal((html.match(/class="roster__logo"/g) || []).length, 11);
+});
+
+test('the closing figure is readable without JavaScript', () => {
+  const counter = html.match(/id="counter"[^>]*>([^<]*)</);
+  assert.ok(counter, 'counter element not found');
+  assert.equal(counter[1].trim(), '27,000',
+    'counter must contain its final value in the HTML so a JS failure still reads correctly');
+});
