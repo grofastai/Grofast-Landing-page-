@@ -25,7 +25,7 @@ was derived from the account name and handle; correct any that are wrong.
 | 16 | TVS Chinnasammy | Two-wheeler dealership. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated, instagram link |
 | 17 | BGauss Dealership | Electric two-wheeler dealership. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated, instagram link |
 | 18 | Mahindra Dealership | Mahindra vehicle dealership. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated, instagram link |
-| 19 | Swegass | Retail brand. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated, instagram link |
+| 19 | Swegass | Makeup and beauty parlour. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated, instagram link |
 | 20 | Mugil Foundation | Charitable foundation. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated, instagram link |
 
 ## Fastest way to fill this in

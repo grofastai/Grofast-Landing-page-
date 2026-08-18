@@ -121,10 +121,13 @@ test('links carry no tracking parameters', () => {
   }
 });
 
-test('the index lists every brand and each link resolves to a real page', () => {
+test('the index lists every case study and each link resolves to a real page', () => {
+  // The carousel covers personal-branding clients only; ads and promotion
+  // clients appear in the logo strip instead of getting a page.
+  const studies = brands.filter((b) => b.personalBranding);
   const hrefs = [...indexHtml.matchAll(/href="(brands\/[^"]+\.html)"/g)].map((m) => m[1]);
-  assert.equal(hrefs.length, brands.length,
-    `expected ${brands.length} brand links, found ${hrefs.length}`);
+  assert.equal(hrefs.length, studies.length,
+    `expected ${studies.length} case-study links, found ${hrefs.length}`);
   for (const href of hrefs) {
     assert.ok(servedHtmlFiles.some((f) => relative(ROOT, f).split(sep).join('/') === href),
       `brand link points at a page that does not exist: ${href}`);
@@ -159,8 +162,8 @@ test('a client with no logo file falls back to a monogram, never another brand m
   }
 });
 
-test('no brand page exists for a client that is not on the roster', () => {
-  const wanted = new Set(brands.map((b) => b.slug + '.html'));
+test('no brand page exists for a client without a published case study', () => {
+  const wanted = new Set(brands.filter((b) => b.personalBranding).map((b) => b.slug + '.html'));
   for (const file of brandFiles) {
     const name = relative(ROOT, file).split(sep).pop();
     assert.ok(wanted.has(name), `stale page still served: brands/${name}`);

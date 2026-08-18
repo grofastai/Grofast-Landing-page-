@@ -1,7 +1,13 @@
 // Generates brands/<slug>.html from tools/brands.mjs and rewrites the brand grid
 // in index.html. Run: node tools/build-brands.mjs
 import { readFileSync, writeFileSync, readdirSync, unlinkSync } from 'node:fs';
-import { brands } from './brands.mjs';
+import { brands as allBrands } from './brands.mjs';
+
+// Case-study pages and the carousel cover the personal-branding clients only —
+// the ones you sent with an Instagram ID. Ads and promotion clients are real
+// clients and appear in the logo strip and hero, but they have no story to tell
+// on a page of their own.
+const brands = allBrands.filter((b) => b.personalBranding);
 import { tear } from './tear.mjs';
 
 const NL = '\n';

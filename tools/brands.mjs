@@ -33,7 +33,7 @@ const roster = [
   { slug: 'tvs-chinnasammy',  name: 'TVS Chinnasammy',     industry: 'Two-wheeler dealer',          about: "Two-wheeler dealership.",          aliases: ['TVS Chinnasammy'], profile: null },
   { slug: 'bgauss-dealer',    name: 'BGauss Dealership',   industry: 'Electric two-wheeler dealer', about: "Electric two-wheeler dealership.", aliases: ['BGauss'], profile: null },
   { slug: 'mahindra-dealer',  name: 'Mahindra Dealership', industry: 'Automotive dealer',           about: "Mahindra vehicle dealership.",     aliases: ['Mahendra','Mahindra'], profile: null },
-  { slug: 'swegass',          name: 'Swegass',             industry: 'Retail',                      about: "Retail brand.",                    aliases: ['Swegass'], profile: null },
+  { slug: 'swegass',          name: 'Swegass',             industry: 'Makeup & beauty',             about: "Makeup and beauty parlour.",                    aliases: ['Swegass'], profile: null },
   { slug: 'mugil-foundation', name: 'Mugil Foundation',    industry: 'Foundation',                  about: "Charitable foundation.",           aliases: ['Mugil Foundation'], profile: null },
 ];
 
@@ -54,6 +54,7 @@ export const brands = roster.map((b) => ({
   metrics: { startFollowers: null, nowFollowers: null, highestViews: null, totalViews: null, revenue: null },
   ...b,
   logo: logoFor(...(b.aliases || [b.name])) || LEGACY[b.slug] || null,
+  personalBranding: Boolean(b.profile),
   monogram: monogram(b.name),
 })).map((b) => ({
   ...b,
