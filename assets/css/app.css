@@ -471,3 +471,88 @@ body {
   .brandgrid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
   .brandcard { padding: 12px; }
 }
+
+/* ---------- editorial brand wall ---------- */
+.act--brands { padding-top: clamp(56px, 10vh, 110px); }
+.kicker { font-family: var(--mono); font-size: 10px; letter-spacing: .26em;
+  text-transform: uppercase; color: var(--red); margin: 0 0 14px; }
+
+.brandgrid { list-style: none; padding: 0; margin: 40px 0 0;
+  display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; }
+.brandcard-wrap { grid-column: span 3; }
+.brandcard-wrap--feature { grid-column: span 6; }
+
+.brandcard { position: relative; display: flex; flex-direction: column; gap: 12px;
+  height: 100%; padding: 20px; text-decoration: none; color: inherit;
+  border: 1px solid var(--line); border-radius: 18px;
+  background: linear-gradient(160deg, rgba(255,255,255,.05), rgba(255,255,255,.015));
+  transition: border-color .3s ease, transform .3s cubic-bezier(.2,.7,.2,1),
+              background .3s ease, opacity .3s ease; }
+.brandcard__no { font-family: var(--mono); font-size: 10px; letter-spacing: .24em; color: var(--red); }
+.brandcard__art { display: block; background: var(--paper); border-radius: 12px; padding: 14px;
+  transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+.brandcard__art img { width: 100%; height: auto; aspect-ratio: 5/4; object-fit: contain; display: block; }
+.brandcard-wrap--feature .brandcard__art { padding: 26px; }
+.brandcard__name { font-weight: 800; font-size: clamp(15px, 1.5vw, 21px); letter-spacing: -.02em; margin-top: auto; }
+.brandcard__meta { font-family: var(--mono); font-size: 9px; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--muted); }
+.brandcard__go { font-family: var(--mono); font-size: 10px; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--paper); opacity: 0; transform: translateY(6px);
+  transition: opacity .3s ease, transform .3s ease; }
+.brandcard__go em { font-style: normal; display: inline-block; transition: transform .3s ease; }
+
+/* Hovering one tile recedes the others, so attention lands on a single brand. */
+@media (hover: hover) {
+  .brandgrid:hover .brandcard { opacity: .45; }
+  .brandgrid .brandcard:hover, .brandgrid .brandcard:focus-visible { opacity: 1; }
+  .brandcard:hover, .brandcard:focus-visible { border-color: var(--red); transform: translateY(-5px); }
+  .brandcard:hover .brandcard__art { transform: scale(1.04); }
+  .brandcard:hover .brandcard__go, .brandcard:focus-visible .brandcard__go { opacity: 1; transform: none; }
+  .brandcard:hover .brandcard__go em { transform: translateX(5px); }
+}
+
+/* ---------- brand page ---------- */
+.spine { position: fixed; left: 0; top: 0; width: 3px; height: 100vh; z-index: 50;
+  background: rgba(255,255,255,.07); }
+.spine__fill { display: block; width: 100%; height: 100%; transform-origin: top; transform: scaleY(0);
+  background: linear-gradient(180deg, var(--red), #7A0A16); }
+.brandhero { display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+  min-height: 68vh; justify-content: center; }
+.brandhero__no { font-family: var(--mono); font-size: 12px; letter-spacing: .3em; color: var(--red); margin: 0; }
+.brandhero__name { margin: 0; font-size: clamp(38px, 8vw, 108px); line-height: .95;
+  letter-spacing: -.045em; max-width: 14ch; }
+.brandhero__meta { font-family: var(--mono); font-size: 11px; letter-spacing: .22em;
+  text-transform: uppercase; color: var(--muted); margin: 0; }
+.brandhero__logo { width: 140px; height: auto; aspect-ratio: 5/4; object-fit: contain;
+  background: var(--paper); border-radius: 14px; padding: 12px; margin-top: 18px; }
+.brandstory .story { max-width: 24ch; font-size: clamp(24px, 3.6vw, 46px); line-height: 1.15;
+  letter-spacing: -.03em; color: var(--paper); }
+.back { color: var(--muted); text-decoration: none; }
+.back:hover { color: var(--paper); }
+.pending { font-family: var(--mono); font-size: 11px; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--muted); margin-top: 22px; }
+.sample-band { font-family: var(--mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase;
+  align-self: stretch; margin: 0 0 10px; padding: 10px 14px; border-radius: 10px;
+  color: #FFD9D9; background: rgba(224,0,0,.16); border: 1px solid rgba(224,0,0,.4); }
+.figure dd { font-variant-numeric: tabular-nums; }
+
+/* Reveal: only hidden once the script is running, so no-JS shows everything. */
+.js .reveal { opacity: 0; transform: translateY(18px); }
+.js .reveal.is-in { opacity: 1; transform: none;
+  transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+
+@media (max-width: 900px) {
+  .brandcard-wrap { grid-column: span 4; }
+  .brandcard-wrap--feature { grid-column: span 8; }
+}
+@media (max-width: 640px) {
+  .brandgrid { gap: 10px; }
+  .brandcard-wrap, .brandcard-wrap--feature { grid-column: span 6; }
+  .brandcard { padding: 13px; border-radius: 14px; }
+  .brandcard__art { padding: 9px; }
+  .spine { width: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal, .js .reveal.is-in { opacity: 1; transform: none; transition: none; }
+  .spine__fill { transform: scaleY(1); }
+}
