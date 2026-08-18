@@ -162,3 +162,18 @@ test('no brand page exists for a client that is not on the roster', () => {
     assert.ok(wanted.has(name), `stale page still served: brands/${name}`);
   }
 });
+
+test('the marquee duplicates its set exactly, so the loop has no gap', () => {
+  // The animation translates by -50%; that only lands seamlessly if the two
+  // sets hold identical content.
+  const sets = [...indexHtml.matchAll(/<ul class="marquee__set"[^>]*>([\s\S]*?)<\/ul>/g)]
+    .map((m) => m[1].trim());
+  assert.equal(sets.length, 2, 'expected exactly two marquee sets');
+  assert.equal(sets[0], sets[1], 'the two marquee sets differ, so the loop will jump');
+});
+
+test('the duplicated marquee set is hidden from assistive tech', () => {
+  const second = indexHtml.split('<ul class="marquee__set"')[2] || '';
+  assert.ok(second.startsWith(' aria-hidden="true"'),
+    'the second copy must be aria-hidden so logos are not announced twice');
+});

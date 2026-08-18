@@ -689,3 +689,47 @@ body {
 .brandhero__logo--mono { display: grid; place-items: center; width: 140px; height: 112px;
   margin: 18px 0 0; padding: 0; background: var(--paper); border-radius: 14px;
   font-family: var(--mono); font-size: 34px; color: var(--band-ink); }
+
+/* ---------- auto-scrolling client strip ---------- */
+.marquee-sec { padding: clamp(30px, 5vh, 54px) 0 clamp(14px, 2vh, 26px); }
+.marquee__label { margin: 0 0 20px; text-align: center;
+  font-family: var(--mono); font-size: 10px; letter-spacing: .26em;
+  text-transform: uppercase; color: var(--muted); }
+.marquee {
+  overflow: hidden;
+  /* Fades the strip into the page edges so logos enter and leave rather than
+     being chopped off at the viewport. */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+.marquee__row { display: flex; width: max-content; }
+.marquee__set { display: flex; align-items: center; gap: clamp(26px, 4vw, 64px);
+  list-style: none; margin: 0; padding: 0 clamp(13px, 2vw, 32px); }
+.marquee__item { flex: 0 0 auto; }
+.marquee__item img {
+  width: clamp(74px, 8vw, 128px); height: auto; display: block;
+  /* Logos come in wildly different colours; desaturating settles them into one
+     strip, and colour returns on hover. */
+  filter: grayscale(1) brightness(1.9) contrast(.85); opacity: .62;
+  transition: filter .3s ease, opacity .3s ease;
+}
+@media (hover: hover) {
+  .marquee__item img:hover { filter: none; opacity: 1; }
+  .marquee:hover .marquee__row { animation-play-state: paused; }
+}
+/* Only animates once the script confirms it; with no JS the strip is a static
+   row of logos rather than a frozen half-empty duplicate. */
+.js .marquee__row { animation: marquee-slide 64s linear infinite; }
+@keyframes marquee-slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+@media (max-width: 640px) {
+  .marquee__set { gap: 22px; padding: 0 11px; }
+  .js .marquee__row { animation-duration: 42s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .marquee__row { animation: none; }
+  .marquee { -webkit-mask-image: none; mask-image: none; }
+  .marquee__set:nth-child(2) { display: none; }
+  .marquee__set { flex-wrap: wrap; justify-content: center; gap: 20px; }
+  .marquee { overflow: visible; }
+}
