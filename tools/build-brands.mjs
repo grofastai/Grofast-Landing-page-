@@ -7,7 +7,7 @@ import { tear } from './tear.mjs';
 const NL = '\n';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-const sampleBand = NL + '      <p class="sample-band">Sample — awaiting real content</p>';
+const sampleBand = NL + '      <p class="sample-band">Results not published yet</p>';
 
 const beats = Array.from({ length: 7 }, (_, i) =>
   '            <li class="beat" data-beat="' + (i + 1) + '"><span class="beat__no">Video 0' + (i + 1) + '</span></li>'
@@ -68,8 +68,12 @@ function page(b, i) {
     '  <div class="band band--paper">',
     '    ' + tear('down'),
     '  <section class="act brandstory">',
-    '    <p class="kicker reveal">The story</p>',
-    '    <p class="pullquote reveal">' + esc(b.story) + '</p>',
+    '    <p class="kicker reveal">About</p>',
+    '    <p class="pullquote reveal">' + esc(b.about) + '</p>',
+    (b.story
+      ? '    <p class="kicker reveal" style="margin-top:34px">What we did</p>' + NL +
+        '    <p class="pullquote reveal">' + esc(b.story) + '</p>'
+      : '    <p class="story-pending reveal">Results story to follow.</p>'),
     '  </section>',
     '    ' + tear('up'),
     '  </div>',

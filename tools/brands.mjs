@@ -8,24 +8,24 @@
 // `sample: true` means the story text is placeholder and the card carries a
 // visible SAMPLE band. Replace `story` and flip the flag — no layout work.
 const roster = [
-  { slug: 'crave-house',        name: 'Crave House',            industry: 'Food & beverage',   logo: null, profile: 'https://www.instagram.com/crave_house24' },
-  { slug: 'manohar-electricals', name: 'Manohar & Co',          industry: 'Electrical retail', logo: 'client-manohar-electricals.png', profile: 'https://www.instagram.com/manohar_electricals_shop',
+  { slug: 'crave-house', about: "Food and beverage brand.",        name: 'Crave House',            industry: 'Food & beverage',   logo: null, profile: 'https://www.instagram.com/crave_house24' },
+  { slug: 'manohar-electricals', about: "Electrical goods retailer.", name: 'Manohar & Co',          industry: 'Electrical retail', logo: 'client-manohar-electricals.png', profile: 'https://www.instagram.com/manohar_electricals_shop',
     sample: false, counter: true,
     story: 'A local electrical retailer with a dormant profile. Seven scripted videos later the page became the shop’s busiest salesperson — and the walk-ins arrived quoting the reels.',
     metrics: { startFollowers: '1,000', nowFollowers: '27,000+', highestViews: null, totalViews: '2.6M', revenue: '₹5L+' } },
-  { slug: 'evan-styles',        name: 'Evan Styles & Makeover', industry: 'Salon & makeover',  logo: null, profile: 'https://www.instagram.com/evan_styles_makeover' },
-  { slug: 'aasife-biriyani',    name: 'Aasife Biriyani',        industry: 'Restaurant',        logo: null, profile: 'https://www.instagram.com/aasifebiriyanikrishnagiri' },
-  { slug: 'netra-eye-care',     name: 'Sri Netra Eye Care',     industry: 'Eye care & opticals', logo: null, profile: 'https://www.instagram.com/sri_netra_eyecare_opticals' },
-  { slug: 'parthiban-tvk',      name: 'Dr. Parthivision TVK',   industry: 'Public figure',     logo: null, profile: 'https://www.instagram.com/dr.parthivision_tvk' },
-  { slug: 'tiny-hearts-preschool', name: 'Tiny Hearts Preschool', industry: 'Early education', logo: 'client-tiny-hearts-preschool.png', profile: 'https://www.instagram.com/tiny_hearts_preschool' },
-  { slug: 'pn-construction',    name: 'PN Construction Builders', industry: 'Construction',    logo: 'client-pn-construction.png', profile: 'https://www.instagram.com/pn_construction_builders' },
-  { slug: 'skb-silks',          name: 'SKB Silks & Readymades', industry: 'Silks & readymade', logo: 'client-kb-brand.png', profile: 'https://www.instagram.com/skb_silks_readymades' },
-  { slug: 'adam-details',       name: 'Adam Details',           industry: 'Car detailing',     logo: 'client-adam-details.png', profile: 'https://www.instagram.com/adamdetails_5k_pochampalli' },
-  { slug: 'grandslam-school',   name: 'Grandslam School',       industry: 'Education',         logo: null, profile: 'https://www.instagram.com/grandslam_krishnagiri' },
-  { slug: 'akashkrish-ktm',     name: 'Akashkrish KTM',         industry: 'Motorcycle dealer', logo: 'client-ktm-dealer.png', profile: 'https://www.instagram.com/ktm_akashkrish' },
-  { slug: 'akashkrish-bajaj',   name: 'Akashkrish Bajaj',       industry: 'Two-wheeler dealer', logo: null, profile: 'https://www.instagram.com/akash_bajajhosur' },
-  { slug: 'renault-prabha',     name: 'Renault Prabha Cars',    industry: 'Car dealer',        logo: null, profile: 'https://www.instagram.com/renault_akashkrish' },
-  { slug: 'akashkrish-toyota',  name: 'Akashkrish Toyota Hosur', industry: 'Car dealer',       logo: null, profile: 'https://www.instagram.com/akashkrish_toyotahosur' },
+  { slug: 'evan-styles', about: "Salon offering styling and makeover services.",        name: 'Evan Styles & Makeover', industry: 'Salon & makeover',  logo: null, profile: 'https://www.instagram.com/evan_styles_makeover' },
+  { slug: 'aasife-biriyani', about: "Biriyani restaurant in Krishnagiri.",    name: 'Aasife Biriyani',        industry: 'Restaurant',        logo: null, profile: 'https://www.instagram.com/aasifebiriyanikrishnagiri' },
+  { slug: 'netra-eye-care', about: "Eye care clinic and opticals.",     name: 'Sri Netra Eye Care',     industry: 'Eye care & opticals', logo: null, profile: 'https://www.instagram.com/sri_netra_eyecare_opticals' },
+  { slug: 'parthiban-tvk', about: "Public figure profile.",      name: 'Dr. Parthivision TVK',   industry: 'Public figure',     logo: null, profile: 'https://www.instagram.com/dr.parthivision_tvk' },
+  { slug: 'tiny-hearts-preschool', about: "Preschool and early years education.", name: 'Tiny Hearts Preschool', industry: 'Early education', logo: 'client-tiny-hearts-preschool.png', profile: 'https://www.instagram.com/tiny_hearts_preschool' },
+  { slug: 'pn-construction', about: "Construction and building contractor.",    name: 'PN Construction Builders', industry: 'Construction',    logo: 'client-pn-construction.png', profile: 'https://www.instagram.com/pn_construction_builders' },
+  { slug: 'skb-silks', about: "Silk sarees and readymade clothing retailer.",          name: 'SKB Silks & Readymades', industry: 'Silks & readymade', logo: 'client-kb-brand.png', profile: 'https://www.instagram.com/skb_silks_readymades' },
+  { slug: 'adam-details', about: "Car detailing studio in Pochampalli.",       name: 'Adam Details',           industry: 'Car detailing',     logo: 'client-adam-details.png', profile: 'https://www.instagram.com/adamdetails_5k_pochampalli' },
+  { slug: 'grandslam-school', about: "Education provider in Krishnagiri.",   name: 'Grandslam School',       industry: 'Education',         logo: null, profile: 'https://www.instagram.com/grandslam_krishnagiri' },
+  { slug: 'akashkrish-ktm', about: "KTM motorcycle dealership.",     name: 'Akashkrish KTM',         industry: 'Motorcycle dealer', logo: 'client-ktm-dealer.png', profile: 'https://www.instagram.com/ktm_akashkrish' },
+  { slug: 'akashkrish-bajaj', about: "Bajaj two-wheeler dealership in Hosur.",   name: 'Akashkrish Bajaj',       industry: 'Two-wheeler dealer', logo: null, profile: 'https://www.instagram.com/akash_bajajhosur' },
+  { slug: 'renault-prabha', about: "Renault car dealership.",     name: 'Renault Prabha Cars',    industry: 'Car dealer',        logo: null, profile: 'https://www.instagram.com/renault_akashkrish' },
+  { slug: 'akashkrish-toyota', about: "Toyota car dealership in Hosur.",  name: 'Akashkrish Toyota Hosur', industry: 'Car dealer',       logo: null, profile: 'https://www.instagram.com/akashkrish_toyotahosur' },
 ];
 
 /** Initials used when we hold no logo file for a client. */
@@ -37,7 +37,8 @@ function monogram(name) {
 export const brands = roster.map((b) => ({
   sample: true,
   counter: false,
-  story: 'Sample text. This client’s real story has not been supplied yet — what the profile looked like before, what was shot, and what changed as a result.',
+  about: '',
+  story: null,   // what we did for them — only the client can supply this
   metrics: { startFollowers: null, nowFollowers: null, highestViews: null, totalViews: null, revenue: null },
   ...b,
   monogram: monogram(b.name),

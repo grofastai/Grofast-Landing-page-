@@ -93,7 +93,7 @@ test('every page whose content is not real says so', () => {
     const page = readFileSync(file, 'utf8');
     const isFlagship = relative(ROOT, file).includes('manohar');
     if (isFlagship) continue;
-    assert.ok(page.includes('Sample — awaiting real content'),
+    assert.ok(page.includes('Results not published yet'),
       `${relative(ROOT, file)} carries placeholder content without the sample band`);
   }
 });
