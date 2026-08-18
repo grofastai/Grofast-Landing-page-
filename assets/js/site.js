@@ -67,3 +67,28 @@ function runCountUp(el) {
   };
   requestAnimationFrame(step);
 }
+
+// Carousel arrows scroll by one card width. The track is a plain overflow
+// container, so touch, trackpad and keyboard all work without this — the arrows
+// are an addition, which is why CSS keeps them hidden until the script runs.
+const track = document.getElementById('brandtrack');
+if (track) {
+  const prev = document.querySelector('.carousel__nav--prev');
+  const next = document.querySelector('.carousel__nav--next');
+  const cardWidth = () => {
+    const card = track.querySelector('.bcard');
+    if (!card) return track.clientWidth;
+    const gap = parseFloat(getComputedStyle(track).columnGap || '18') || 18;
+    return card.getBoundingClientRect().width + gap;
+  };
+  const syncArrows = () => {
+    const max = track.scrollWidth - track.clientWidth;
+    if (prev) prev.disabled = track.scrollLeft <= 2;
+    if (next) next.disabled = track.scrollLeft >= max - 2;
+  };
+  prev?.addEventListener('click', () => track.scrollBy({ left: -cardWidth() }));
+  next?.addEventListener('click', () => track.scrollBy({ left: cardWidth() }));
+  track.addEventListener('scroll', syncArrows, { passive: true });
+  window.addEventListener('resize', syncArrows, { passive: true });
+  syncArrows();
+}

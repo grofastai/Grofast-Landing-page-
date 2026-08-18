@@ -617,3 +617,67 @@ body {
 .pullquote em { color: var(--red-on-paper); }
 .bigfigure dd .unit { color: var(--red-on-ink); }
 .band--paper .bigfigure dd .unit { color: var(--red-on-paper); }
+
+/* ---------- brand carousel ---------- */
+.carousel { position: relative; margin-top: 40px; }
+.carousel__track {
+  list-style: none; margin: 0; padding: 4px 4px 18px;
+  display: flex; gap: 18px;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.carousel__track::-webkit-scrollbar { display: none; }
+.bcard { flex: 0 0 auto; width: clamp(210px, 22vw, 268px); scroll-snap-align: start; }
+
+.bcard__link {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  height: 100%; padding: 22px 18px 24px; text-align: center; text-decoration: none; color: inherit;
+  background: #141414; border: 1px solid rgba(255,255,255,.08); border-radius: 18px;
+  transition: transform .3s cubic-bezier(.2,.7,.2,1), border-color .3s ease, background .3s ease;
+}
+.bcard__label { font-family: var(--mono); font-size: 10px; letter-spacing: .26em;
+  text-transform: uppercase; color: var(--red-on-ink); }
+/* Logos are drawn for white, so they keep a light chip inside the dark card. */
+.bcard__art { display: grid; place-items: center; width: 100%; padding: 14px;
+  background: #FFFFFF; border-radius: 12px; }
+.bcard__art img { width: 100%; height: auto; aspect-ratio: 5/4; object-fit: contain; display: block; }
+.bcard__name { font-weight: 800; font-size: 17px; letter-spacing: -.02em; margin-top: 4px; }
+.bcard__desc { font-size: 13px; line-height: 1.5; color: var(--muted); }
+.bcard__cta { margin-top: auto; padding: 10px 18px; border-radius: 99px;
+  background: var(--red); color: #FFFFFF; font-family: var(--mono);
+  font-size: 10px; letter-spacing: .16em; text-transform: uppercase;
+  transition: background .25s ease, transform .25s ease; }
+
+@media (hover: hover) {
+  .bcard__link:hover, .bcard__link:focus-visible {
+    transform: translateY(-6px); border-color: rgba(255,255,255,.22); background: #191919; }
+  .bcard__link:hover .bcard__cta { background: #FF2D2D; }
+}
+
+.carousel__nav {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+  width: 44px; height: 44px; display: grid; place-items: center;
+  border-radius: 50%; cursor: pointer; color: var(--paper);
+  background: rgba(20,20,20,.9); border: 1px solid rgba(255,255,255,.18);
+  transition: background .25s ease, border-color .25s ease, opacity .25s ease;
+}
+.carousel__nav svg { width: 20px; height: 20px; }
+.carousel__nav--prev { left: -8px; }
+.carousel__nav--next { right: -8px; }
+.carousel__nav:hover { background: var(--red); border-color: var(--red); }
+.carousel__nav[disabled] { opacity: .3; cursor: default; }
+.carousel__nav[disabled]:hover { background: rgba(20,20,20,.9); border-color: rgba(255,255,255,.18); }
+/* Without the script the arrows cannot scroll anything, so they never appear —
+   the track is still swipeable and keyboard-scrollable on its own. */
+.carousel__nav { display: none; }
+.js .carousel__nav { display: grid; }
+
+@media (max-width: 640px) {
+  .carousel__track { gap: 12px; }
+  .bcard { width: 74vw; max-width: 260px; }
+  .carousel__nav { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carousel__track { scroll-behavior: auto; }
+}

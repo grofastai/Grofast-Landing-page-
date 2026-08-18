@@ -96,22 +96,37 @@ function page(b, i) {
 
 brands.forEach((b, i) => writeFileSync('brands/' + b.slug + '.html', page(b, i), 'utf8'));
 
-const cards = brands.map((b, i) => {
-  const no = String(i + 1).padStart(2, '0');
-  const feature = b.sample ? '' : ' brandcard-wrap--feature';
+const cards = brands.map((b) => {
+  const label = b.sample ? 'Coming soon' : esc(b.industry);
   return [
-    '        <li class="brandcard-wrap' + feature + '"><a class="brandcard reveal" href="brands/' + b.slug + '.html">',
-    '          <span class="brandcard__no">' + no + '</span>',
-    '          <span class="brandcard__art"><img src="assets/img/' + esc(b.logo) + '" alt="" loading="lazy" width="140" height="112"></span>',
-    '          <span class="brandcard__name">' + esc(b.name) + '</span>',
-    '          <span class="brandcard__meta">' + (b.sample ? 'Story coming soon' : esc(b.industry)) + '</span>',
-    '          <span class="brandcard__go">View' + (b.sample ? '' : ' the story') + ' <em>→</em></span>',
-    '        </a></li>',
+    '          <li class="bcard">',
+    '            <a class="bcard__link" href="brands/' + b.slug + '.html">',
+    '              <span class="bcard__label">' + label + '</span>',
+    '              <span class="bcard__art"><img src="assets/img/' + esc(b.logo) + '" alt="" loading="lazy" width="150" height="120"></span>',
+    '              <span class="bcard__name">' + esc(b.name) + '</span>',
+    '              <span class="bcard__desc">' + (b.sample ? 'Story being written.' : esc(b.industry) + ' — the full story.') + '</span>',
+    '              <span class="bcard__cta">View the story</span>',
+    '            </a>',
+    '          </li>',
   ].join(NL);
 }).join(NL);
 
 const idx = readFileSync('index.html', 'utf8');
-const grid = '$1' + NL + '      <ul class="brandgrid">' + NL + cards + NL + '      </ul>' + NL + '      $2';
+const grid = [
+  '$1',
+  '      <div class="carousel">',
+  '        <button type="button" class="carousel__nav carousel__nav--prev" aria-label="Scroll to previous brands">',
+  '          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  '        </button>',
+  '        <ul class="carousel__track" id="brandtrack">',
+  cards,
+  '        </ul>',
+  '        <button type="button" class="carousel__nav carousel__nav--next" aria-label="Scroll to more brands">',
+  '          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  '        </button>',
+  '      </div>',
+  '      $2',
+].join(NL);
 writeFileSync('index.html',
   idx.replace(/(<!-- BRANDS:START -->)[\s\S]*?(<!-- BRANDS:END -->)/, grid), 'utf8');
 
