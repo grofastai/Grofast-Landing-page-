@@ -438,3 +438,36 @@ body {
   .beat { opacity: 1; }
   * { animation: none !important; transition: none !important; }
 }
+
+/* ---------- brand grid + brand pages ---------- */
+.act--brands { padding-top: clamp(56px, 10vh, 110px); }
+.brandgrid { list-style: none; padding: 0; margin: 36px 0 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+.brandcard { display: flex; flex-direction: column; gap: 10px; padding: 18px;
+  border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.03);
+  text-decoration: none; color: inherit;
+  transition: border-color .25s ease, transform .25s ease, background .25s ease; }
+.brandcard:hover, .brandcard:focus-visible { border-color: var(--red); transform: translateY(-3px);
+  background: rgba(255,255,255,.06); }
+.brandcard__logo { width: 100%; height: auto; aspect-ratio: 5/4; object-fit: contain;
+  background: var(--paper); border-radius: 10px; display: block; }
+.brandcard__name { font-weight: 800; font-size: 15px; letter-spacing: -.01em; }
+.brandcard__meta { font-family: var(--mono); font-size: 10px; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--muted); }
+
+.act--brand { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.brand__logo { width: 120px; height: auto; aspect-ratio: 5/4; object-fit: contain;
+  background: var(--paper); border-radius: 12px; display: block; }
+.back { color: var(--muted); text-decoration: none; }
+.back:hover { color: var(--paper); }
+.story { max-width: 60ch; font-size: clamp(16px, 2vw, 19px); }
+.pending, .sample-band { font-family: var(--mono); font-size: 11px; letter-spacing: .18em;
+  text-transform: uppercase; }
+.pending { color: var(--muted); margin-top: 22px; }
+.sample-band { align-self: stretch; margin: 0; padding: 10px 14px; border-radius: 10px;
+  color: #FFD9D9; background: rgba(224,0,0,.16); border: 1px solid rgba(224,0,0,.4); }
+
+@media (max-width: 640px) {
+  .brandgrid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+  .brandcard { padding: 12px; }
+}
