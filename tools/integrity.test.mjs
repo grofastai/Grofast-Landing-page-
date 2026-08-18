@@ -227,3 +227,28 @@ test('every hero column opens with a ghost card', () => {
     assert.ok(c[1].includes('gf-ghost'), `hero column ${i + 1} has no ghost card`);
   }
 });
+
+test('every @font-face resolves and no font file is unreferenced', () => {
+  // Both halves matter. A missing file silently falls back to system-ui, which
+  // looks nearly right on the machine that has Poppins installed; an orphan is
+  // dead weight shipped on every visit. Two weight steps were dropped when the
+  // headings lightened, and only a check like this catches the other half.
+  const css = readFileSync(join(ROOT, 'assets', 'css', 'app.css'), 'utf8');
+  const referenced = new Set([...css.matchAll(/url\("(assets\/fonts\/[^"]+)"\)/g)].map((m) => m[1]));
+  assert.ok(referenced.size > 0, 'no @font-face rules found');
+  for (const ref of referenced) {
+    assert.ok(existsSync(join(ROOT, ref)), `app.css references a missing font: ${ref}`);
+  }
+  for (const f of readdirSync(join(ROOT, 'assets', 'fonts'))) {
+    assert.ok(referenced.has('assets/fonts/' + f), `unreferenced font file: ${f}`);
+  }
+});
+
+test('the marquee gives every logo a light chip', () => {
+  // Eighteen of the thirty-eight marks are dark artwork. Without the chip they
+  // vanish into the black strip, which is what made the loop look broken.
+  const css = readFileSync(join(ROOT, 'assets', 'css', 'app.css'), 'utf8');
+  const rule = css.match(/\.marquee__item \{[\s\S]*?\}/);
+  assert.ok(rule, '.marquee__item rule is missing');
+  assert.match(rule[0], /background: #FFFFFF/, 'marquee chips must stay light');
+});

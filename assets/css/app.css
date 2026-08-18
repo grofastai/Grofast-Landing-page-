@@ -65,22 +65,6 @@
   src: url("assets/fonts/poppins-700-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-@font-face {
-  font-family: 'Poppins';
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  src: url("assets/fonts/poppins-800-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Poppins';
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  src: url("assets/fonts/poppins-800-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
 
 /* ---------------------------------------------------------------
    Webfonts and hero styles carried over from the previous site.
@@ -301,12 +285,13 @@ body {
   font-family: var(--sans);
   -webkit-font-smoothing: antialiased;
 }
+h1, h2, h3, h4 { font-weight: 600; }
 
 .act { padding: clamp(64px, 12vh, 140px) clamp(16px, 5vw, 64px); max-width: 1180px; margin: 0 auto; }
 .eyebrow, .caption, .scroll-cue, .beat__no, .figure dt {
   font-family: var(--mono); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted);
 }
-.h2 { font-size: clamp(28px, 4vw, 52px); line-height: 1.05; letter-spacing: -.03em; margin: 0 0 24px; }
+.h2 { font-weight: 600; font-size: clamp(28px, 4vw, 52px); line-height: 1.05; letter-spacing: -.03em; margin: 0 0 24px; }
 .note { color: var(--muted); max-width: 54ch; line-height: 1.6; }
 
 /* Act 0 */
@@ -340,7 +325,7 @@ body {
 .roster { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 12px; margin-top: 32px; }
 .roster__logo { width: 100%; aspect-ratio: 5/4; object-fit: contain; background: var(--paper); border-radius: 12px; display: block; }
 .cta { display: inline-block; margin-top: 28px; padding: 17px 28px; border-radius: 99px; background: var(--paper); color: var(--red);
-  font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: 13px; text-decoration: none; }
+  font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: 13px; text-decoration: none; }
 
 @media (max-width: 640px) {
   .js .act--videos { height: 300vh; }
@@ -356,7 +341,7 @@ body {
 }
 
 /* ---------- brand grid + brand pages ---------- */
-.act--brands { padding-top: clamp(56px, 10vh, 110px); }
+.act--brands { padding-top: clamp(38px, 6vh, 74px); }
 .brandgrid { list-style: none; padding: 0; margin: 36px 0 0;
   display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
 .brandcard { display: flex; flex-direction: column; gap: 10px; padding: 18px;
@@ -367,7 +352,7 @@ body {
   background: rgba(255,255,255,.06); }
 .brandcard__logo { width: 100%; height: auto; aspect-ratio: 5/4; object-fit: contain;
   background: var(--paper); border-radius: 10px; display: block; }
-.brandcard__name { font-weight: 800; font-size: 15px; letter-spacing: -.01em; }
+.brandcard__name { font-weight: 600; font-size: 15px; letter-spacing: -.01em; }
 .brandcard__meta { font-family: var(--mono); font-size: 10px; letter-spacing: .18em;
   text-transform: uppercase; color: var(--muted); }
 
@@ -389,7 +374,7 @@ body {
 }
 
 /* ---------- editorial brand wall ---------- */
-.act--brands { padding-top: clamp(56px, 10vh, 110px); }
+.act--brands { padding-top: clamp(38px, 6vh, 74px); }
 .kicker { font-family: var(--mono); font-size: 10px; letter-spacing: .26em;
   text-transform: uppercase; color: var(--red); margin: 0 0 14px; }
 
@@ -409,7 +394,7 @@ body {
   transition: transform .4s cubic-bezier(.2,.7,.2,1); }
 .brandcard__art img { width: 100%; height: auto; aspect-ratio: 5/4; object-fit: contain; display: block; }
 .brandcard-wrap--feature .brandcard__art { padding: 26px; }
-.brandcard__name { font-weight: 800; font-size: clamp(15px, 1.5vw, 21px); letter-spacing: -.02em; margin-top: auto; }
+.brandcard__name { font-weight: 600; font-size: clamp(15px, 1.5vw, 21px); letter-spacing: -.02em; margin-top: auto; }
 .brandcard__meta { font-family: var(--mono); font-size: 9px; letter-spacing: .2em;
   text-transform: uppercase; color: var(--muted); }
 .brandcard__go { font-family: var(--mono); font-size: 10px; letter-spacing: .18em;
@@ -436,7 +421,7 @@ body {
 .brandhero { display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
   min-height: 68vh; justify-content: center; }
 .brandhero__no { font-family: var(--mono); font-size: 12px; letter-spacing: .3em; color: var(--red); margin: 0; }
-.brandhero__name { margin: 0; font-size: clamp(30px, 5vw, 62px); line-height: 1.0;
+.brandhero__name { margin: 0; font-weight: 600; font-size: clamp(30px, 5vw, 62px); line-height: 1.0;
   letter-spacing: -.035em; max-width: 18ch; }
 .brandhero__meta { font-family: var(--mono); font-size: 11px; letter-spacing: .22em;
   text-transform: uppercase; color: var(--muted); margin: 0; }
@@ -557,7 +542,7 @@ body {
 .bcard__art { display: grid; place-items: center; width: 100%; padding: 14px;
   background: #FFFFFF; border-radius: 12px; }
 .bcard__art img { width: 100%; height: auto; aspect-ratio: 5/4; object-fit: contain; display: block; }
-.bcard__name { font-weight: 800; font-size: 17px; letter-spacing: -.02em; margin-top: 4px; }
+.bcard__name { font-weight: 600; font-size: 17px; letter-spacing: -.02em; margin-top: 4px; }
 .bcard__desc { font-size: 13px; line-height: 1.5; color: var(--muted); }
 .bcard__cta { margin-top: auto; padding: 10px 18px; border-radius: 99px;
   background: var(--red); color: #FFFFFF; font-family: var(--mono);
@@ -618,26 +603,37 @@ body {
           mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
 }
 .marquee__row { display: flex; width: max-content; }
-.marquee__set { display: flex; align-items: center; gap: clamp(20px, 3vw, 46px);
-  list-style: none; margin: 0; padding: 0 clamp(13px, 2vw, 32px); }
-.marquee__item { flex: 0 0 auto; }
-.marquee__item img {
-  width: clamp(52px, 5.4vw, 88px); height: auto; display: block;
+.marquee__set { display: flex; align-items: center; gap: clamp(12px, 1.4vw, 22px);
+  list-style: none; margin: 0; padding: 0 clamp(6px, .7vw, 11px); }
+/* Every mark sits on a white chip. Eighteen of the thirty-eight logos are dark
+   artwork, so on the black strip they were invisible — the row looked
+   half-empty and, with only a few marks showing, looked stationary too. The
+   chip also gives the loop a steady rhythm of equal-width tiles. */
+.marquee__item {
+  flex: 0 0 auto; display: grid; place-items: center;
+  width: clamp(84px, 8.4vw, 122px); height: clamp(60px, 6vw, 84px);
+  padding: clamp(9px, 1vw, 14px);
+  background: #FFFFFF; border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.35);
   transform-origin: center;
-  transition: transform .25s ease-out;
+  transition: transform .25s ease-out, box-shadow .25s ease-out;
+}
+.marquee__item img {
+  max-width: 100%; max-height: 100%; width: auto; height: auto; display: block;
 }
 @media (hover: hover) {
   .marquee:hover .marquee__row { animation-play-state: paused; }
-  .marquee__item img:hover { transform: scale(1.08); }
+  .marquee__item:hover { transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 22px rgba(0,0,0,.45); }
 }
 /* Only animates once the script confirms it; with no JS the strip is a static
    row of logos rather than a frozen half-empty duplicate. */
-.marquee__row { animation: marquee-slide 64s linear infinite; }
+.marquee__row { animation: marquee-slide 52s linear infinite; }
 @keyframes marquee-slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 @media (max-width: 640px) {
-  .marquee__set { gap: 20px; padding: 0 11px; }
-  .marquee__row { animation-duration: 42s; }
+  .marquee__set { gap: 11px; padding: 0 6px; }
+  .marquee__row { animation-duration: 36s; }
 }
 @media (prefers-reduced-motion: reduce) {
   .marquee__row { animation: none; }
@@ -655,6 +651,44 @@ body {
   margin-top: calc(-1 * clamp(34px, 4.4vw, 64px)); position: relative; z-index: 1; }
 .cloud path { fill: var(--band-paper); }
 .band--cloud .act { position: relative; z-index: 2; }
+
+/* ---------- signal mesh: the light band's backdrop ----------
+   Three layers doing three jobs. A dot matrix reads as data; a network of
+   nodes and links reads as reach being wired up; a red wash pulls the eye to
+   where the heading starts. All of it is ink and red at low alpha, so it
+   never competes with the cards below.
+
+   It lives in its own clipped box rather than on the band, because the band
+   cannot take overflow: hidden — the cloud edge above it is drawn with a
+   negative margin and would be cut off. */
+.meshfield {
+  /* Starts one cloud-height down, so nothing shows through the transparent
+     part of the cloud into the black section above. */
+  position: absolute; inset: clamp(34px, 4.4vw, 64px) 0 auto; z-index: 0;
+  pointer-events: none;
+  height: clamp(300px, 44vw, 560px); overflow: hidden;
+  /* Fades out downward so the mesh never reaches the cards. */
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 44%, transparent 96%);
+          mask-image: linear-gradient(180deg, #000 0%, #000 44%, transparent 96%);
+}
+.meshfield::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: radial-gradient(circle at center, rgba(10,3,4,.13) 1.2px, transparent 1.3px);
+  background-size: 26px 26px;
+}
+.meshfield::after {
+  content: ''; position: absolute; inset: -20% -10% auto; height: 130%;
+  background: radial-gradient(ellipse 46% 62% at 74% 22%, rgba(224,0,0,.16), transparent 68%),
+              radial-gradient(ellipse 40% 54% at 12% 6%, rgba(224,0,0,.09), transparent 70%);
+}
+.mesh { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mesh__links { stroke: var(--band-ink); stroke-width: 1; opacity: .34; }
+.mesh__nodes { fill: var(--band-ink); opacity: .3; }
+.mesh__hot { fill: var(--red-on-paper); opacity: .85; animation: meshPulse 3.8s ease-in-out infinite; }
+@keyframes meshPulse { 0%, 100% { opacity: .28; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .mesh__hot { animation: none; opacity: .7; }
+}
 .band--cloud .h2, .band--cloud .kicker { color: var(--band-ink); }
 .band--cloud .kicker { color: var(--red-on-paper); }
 .band--cloud .note { color: var(--paper-muted); }
