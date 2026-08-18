@@ -497,17 +497,18 @@ body {
 .brandcard__meta { font-family: var(--mono); font-size: 9px; letter-spacing: .2em;
   text-transform: uppercase; color: var(--muted); }
 .brandcard__go { font-family: var(--mono); font-size: 10px; letter-spacing: .18em;
-  text-transform: uppercase; color: var(--paper); opacity: 0; transform: translateY(6px);
-  transition: opacity .3s ease, transform .3s ease; }
+  text-transform: uppercase; color: var(--muted);
+  transition: opacity .3s ease, transform .3s ease, color .3s ease; }
 .brandcard__go em { font-style: normal; display: inline-block; transition: transform .3s ease; }
 
 /* Hovering one tile recedes the others, so attention lands on a single brand. */
 @media (hover: hover) {
+  .brandcard__go { opacity: 0; transform: translateY(6px); }
   .brandgrid:hover .brandcard { opacity: .45; }
   .brandgrid .brandcard:hover, .brandgrid .brandcard:focus-visible { opacity: 1; }
   .brandcard:hover, .brandcard:focus-visible { border-color: var(--red); transform: translateY(-5px); }
   .brandcard:hover .brandcard__art { transform: scale(1.04); }
-  .brandcard:hover .brandcard__go, .brandcard:focus-visible .brandcard__go { opacity: 1; transform: none; }
+  .brandcard:hover .brandcard__go, .brandcard:focus-visible .brandcard__go { opacity: 1; transform: none; color: var(--paper); }
   .brandcard:hover .brandcard__go em { transform: translateX(5px); }
 }
 

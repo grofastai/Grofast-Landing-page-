@@ -1,7 +1,7 @@
 // Site-wide motion: staggered reveals, figures that count up on view, and the
 // scroll spine on brand pages. Everything here is enhancement only — all content
 // is already in the HTML, so a failure here leaves a complete, readable page.
-import { countAt, formatCount } from './lib/counter.js';
+import { figureAt } from './lib/figure.js';
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -55,22 +55,13 @@ if (!reduced) {
 /** Animate a figure from zero to the number it already displays. */
 function runCountUp(el) {
   const raw = el.dataset.countup;
-  const match = raw.match(/^([^\d]*)([\d,]+(?:\.\d+)?)(.*)$/);
-  if (!match) return;
-  const [, prefix, digits, suffix] = match;
-  const target = Number(digits.replace(/,/g, ''));
-  if (!Number.isFinite(target) || target <= 0) return;
-  const decimals = (digits.split('.')[1] || '').length;
   const started = performance.now();
   const DURATION = 900;
 
   const step = (now) => {
     const t = Math.min(1, (now - started) / DURATION);
     const eased = 1 - Math.pow(1 - t, 3);
-    const value = countAt(eased, 0, target);
-    el.textContent = prefix + (decimals
-      ? (value / 10 ** decimals * 1).toFixed(decimals)
-      : formatCount(value)) + suffix;
+    el.textContent = figureAt(raw, eased);
     if (t < 1) requestAnimationFrame(step);
     else el.textContent = raw;
   };
