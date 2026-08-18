@@ -244,11 +244,13 @@ test('every @font-face resolves and no font file is unreferenced', () => {
   }
 });
 
-test('the marquee gives every logo a light chip', () => {
-  // Eighteen of the thirty-eight marks are dark artwork. Without the chip they
-  // vanish into the black strip, which is what made the loop look broken.
-  const css = readFileSync(join(ROOT, 'assets', 'css', 'app.css'), 'utf8');
-  const rule = css.match(/\.marquee__item \{[\s\S]*?\}/);
-  assert.ok(rule, '.marquee__item rule is missing');
-  assert.match(rule[0], /background: #FFFFFF/, 'marquee chips must stay light');
+test('the marquee sits inside the light band', () => {
+  // Eighteen of the thirty-eight marks are dark artwork and disappeared when
+  // this strip ran on black. Drawing a plate behind each logo fixed the
+  // symptom and looked like boxes; the surface underneath is the real fix, so
+  // the strip must stay inside the band rather than drift back out of it.
+  const band = indexHtml.match(/<div class="band band--cloud">[\s\S]*?<!-- MESH:START -->/);
+  assert.ok(band, 'the light band opening is missing');
+  assert.match(band[0], /<!-- MARQUEE:START -->/,
+    'the client strip must sit inside the light band, not on the dark page');
 });

@@ -591,10 +591,11 @@ h1, h2, h3, h4 { font-weight: 600; }
   font-family: var(--mono); font-size: 34px; color: var(--band-ink); }
 
 /* ---------- auto-scrolling client strip ---------- */
-.marquee-sec { padding: clamp(30px, 5vh, 54px) 0 calc(clamp(34px, 4.4vw, 64px) + 18px); }
-.marquee__label { margin: 0 0 20px; text-align: center;
+.marquee-sec { position: relative; z-index: 2;
+  padding: clamp(22px, 3.6vh, 40px) 0 clamp(6px, 1.4vh, 16px); }
+.marquee__label { margin: 0 0 18px; text-align: center;
   font-family: var(--mono); font-size: 10px; letter-spacing: .26em;
-  text-transform: uppercase; color: var(--muted); }
+  text-transform: uppercase; color: var(--paper-muted); }
 .marquee {
   overflow: hidden;
   /* Fades the strip into the page edges so logos enter and leave rather than
@@ -605,26 +606,22 @@ h1, h2, h3, h4 { font-weight: 600; }
 .marquee__row { display: flex; width: max-content; }
 .marquee__set { display: flex; align-items: center; gap: clamp(12px, 1.4vw, 22px);
   list-style: none; margin: 0; padding: 0 clamp(6px, .7vw, 11px); }
-/* Every mark sits on a white chip. Eighteen of the thirty-eight logos are dark
-   artwork, so on the black strip they were invisible — the row looked
-   half-empty and, with only a few marks showing, looked stationary too. The
-   chip also gives the loop a steady rhythm of equal-width tiles. */
+/* No plate behind the marks. Eighteen of the thirty-eight logos are dark
+   artwork and vanished when this strip sat on black; the fix is the strip's
+   own surface, not a box drawn around each logo. The strip now opens the
+   light band, so every mark reads on paper as it was drawn. */
 .marquee__item {
   flex: 0 0 auto; display: grid; place-items: center;
-  width: clamp(84px, 8.4vw, 122px); height: clamp(60px, 6vw, 84px);
-  padding: clamp(9px, 1vw, 14px);
-  background: #FFFFFF; border-radius: 14px;
-  box-shadow: 0 2px 10px rgba(0,0,0,.35);
+  width: clamp(72px, 7.2vw, 104px); height: clamp(50px, 5vw, 70px);
   transform-origin: center;
-  transition: transform .25s ease-out, box-shadow .25s ease-out;
+  transition: transform .25s ease-out;
 }
 .marquee__item img {
   max-width: 100%; max-height: 100%; width: auto; height: auto; display: block;
 }
 @media (hover: hover) {
   .marquee:hover .marquee__row { animation-play-state: paused; }
-  .marquee__item:hover { transform: translateY(-3px) scale(1.05);
-    box-shadow: 0 8px 22px rgba(0,0,0,.45); }
+  .marquee__item:hover { transform: scale(1.08); }
 }
 /* Only animates once the script confirms it; with no JS the strip is a static
    row of logos rather than a frozen half-empty duplicate. */
@@ -632,7 +629,7 @@ h1, h2, h3, h4 { font-weight: 600; }
 @keyframes marquee-slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 @media (max-width: 640px) {
-  .marquee__set { gap: 11px; padding: 0 6px; }
+  .marquee__set { gap: 14px; padding: 0 7px; }
   .marquee__row { animation-duration: 36s; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -650,6 +647,7 @@ h1, h2, h3, h4 { font-weight: 600; }
 .cloud { display: block; width: 100%; height: clamp(34px, 4.4vw, 64px);
   margin-top: calc(-1 * clamp(34px, 4.4vw, 64px)); position: relative; z-index: 1; }
 .cloud path { fill: var(--band-paper); }
+.wallzone { position: relative; }
 .band--cloud .act { position: relative; z-index: 2; }
 
 /* ---------- signal mesh: the light band's backdrop ----------
@@ -662,10 +660,7 @@ h1, h2, h3, h4 { font-weight: 600; }
    cannot take overflow: hidden — the cloud edge above it is drawn with a
    negative margin and would be cut off. */
 .meshfield {
-  /* Starts one cloud-height down, so nothing shows through the transparent
-     part of the cloud into the black section above. */
-  position: absolute; inset: clamp(34px, 4.4vw, 64px) 0 auto; z-index: 0;
-  pointer-events: none;
+  position: absolute; inset: 0 0 auto; z-index: 0; pointer-events: none;
   height: clamp(300px, 44vw, 560px); overflow: hidden;
   /* Fades out downward so the mesh never reaches the cards. */
   -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 44%, transparent 96%);
@@ -673,21 +668,21 @@ h1, h2, h3, h4 { font-weight: 600; }
 }
 .meshfield::before {
   content: ''; position: absolute; inset: 0;
-  background-image: radial-gradient(circle at center, rgba(10,3,4,.13) 1.2px, transparent 1.3px);
+  background-image: radial-gradient(circle at center, rgba(10,3,4,.085) 1.1px, transparent 1.3px);
   background-size: 26px 26px;
 }
 .meshfield::after {
   content: ''; position: absolute; inset: -20% -10% auto; height: 130%;
-  background: radial-gradient(ellipse 46% 62% at 74% 22%, rgba(224,0,0,.16), transparent 68%),
-              radial-gradient(ellipse 40% 54% at 12% 6%, rgba(224,0,0,.09), transparent 70%);
+  background: radial-gradient(ellipse 46% 62% at 74% 22%, rgba(224,0,0,.055), transparent 68%),
+              radial-gradient(ellipse 40% 54% at 12% 6%, rgba(224,0,0,.035), transparent 70%);
 }
 .mesh { position: absolute; inset: 0; width: 100%; height: 100%; }
-.mesh__links { stroke: var(--band-ink); stroke-width: 1; opacity: .34; }
-.mesh__nodes { fill: var(--band-ink); opacity: .3; }
-.mesh__hot { fill: var(--red-on-paper); opacity: .85; animation: meshPulse 3.8s ease-in-out infinite; }
-@keyframes meshPulse { 0%, 100% { opacity: .28; } 50% { opacity: 1; } }
+.mesh__links { stroke: var(--band-ink); stroke-width: 1; opacity: .17; }
+.mesh__nodes { fill: var(--band-ink); opacity: .17; }
+.mesh__hot { fill: var(--red-on-paper); opacity: .5; animation: meshPulse 3.8s ease-in-out infinite; }
+@keyframes meshPulse { 0%, 100% { opacity: .18; } 50% { opacity: .62; } }
 @media (prefers-reduced-motion: reduce) {
-  .mesh__hot { animation: none; opacity: .7; }
+  .mesh__hot { animation: none; opacity: .42; }
 }
 .band--cloud .h2, .band--cloud .kicker { color: var(--band-ink); }
 .band--cloud .kicker { color: var(--red-on-paper); }
