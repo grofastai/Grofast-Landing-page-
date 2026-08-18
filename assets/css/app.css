@@ -681,3 +681,11 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .carousel__track { scroll-behavior: auto; }
 }
+
+/* A client with no logo file on hand gets a monogram, never another brand's mark. */
+.monogram { display: grid; place-items: center; width: 100%; aspect-ratio: 5/4;
+  font-family: var(--mono); font-weight: 500; font-size: clamp(26px, 4vw, 40px);
+  letter-spacing: .06em; color: #141414; }
+.brandhero__logo--mono { display: grid; place-items: center; width: 140px; height: 112px;
+  margin: 18px 0 0; padding: 0; background: var(--paper); border-radius: 14px;
+  font-family: var(--mono); font-size: 34px; color: var(--band-ink); }

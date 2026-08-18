@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { brands } from './brands.mjs';
 import { fileURLToPath } from 'node:url';
 import { join, relative, sep } from 'node:path';
 
@@ -39,13 +40,6 @@ test('no unrendered template syntax ships in any served HTML', () => {
   }
 });
 
-test('no served HTML links to a client profile', () => {
-  for (const file of servedHtmlFiles) {
-    const content = readFileSync(file, 'utf8');
-    assert.equal(/instagram\.com/i.test(content), false,
-      `no verified client profile URL exists yet, so no link may claim one (${relative(ROOT, file)})`);
-  }
-});
 
 
 
@@ -76,14 +70,6 @@ test('the approved hero still opens the index', () => {
     'the hero must come before the brand grid');
 });
 
-test('the index lists every brand and each link resolves to a real page', () => {
-  const hrefs = [...indexHtml.matchAll(/href="(brands\/[^"]+\.html)"/g)].map((m) => m[1]);
-  assert.equal(hrefs.length, 14, `expected 14 brand links, found ${hrefs.length}`);
-  for (const href of hrefs) {
-    assert.ok(servedHtmlFiles.some((f) => relative(ROOT, f).split(sep).join('/') === href),
-      `brand link points at a page that does not exist: ${href}`);
-  }
-});
 
 test('the flagship page carries the verified figures exactly', () => {
   const manohar = readFileSync(join(ROOT, 'brands', 'manohar-electricals.html'), 'utf8');
@@ -112,15 +98,67 @@ test('every page whose content is not real says so', () => {
   }
 });
 
-test('dealerships are never presented as the parent brand itself', () => {
+/* ---------- profile links ---------- */
+
+test('every profile link points at an actual profile, never the bare homepage', () => {
+  // The earlier rule was "no instagram links at all", because we held none.
+  // Now that real URLs exist the risk inverts: a link that goes to
+  // instagram.com's front page would still be a false promise of verification.
   for (const file of servedHtmlFiles) {
     const page = readFileSync(file, 'utf8');
-    for (const brand of ['KTM', 'Mahindra', 'BGauss']) {
-      const hits = [...page.matchAll(new RegExp(brand + '[^<]*', 'g'))].map((m) => m[0]);
-      for (const hit of hits) {
-        assert.ok(/dealership/i.test(hit),
-          `${relative(ROOT, file)}: "${hit.trim()}" names a parent brand without saying dealership`);
-      }
+    for (const [, href] of page.matchAll(/href="(https?:\/\/[^"]*instagram\.com[^"]*)"/g)) {
+      const path = href.replace(/^https?:\/\/(www\.)?instagram\.com/, '');
+      assert.ok(/^\/[A-Za-z0-9._]+\/?$/.test(path),
+        `${relative(ROOT, file)}: "${href}" is not a profile URL`);
     }
+  }
+});
+
+test('links carry no tracking parameters', () => {
+  for (const b of brands) {
+    if (!b.profile) continue;
+    assert.ok(!b.profile.includes('igsh='), `${b.name} still carries an igsh tracking param`);
+  }
+});
+
+test('the index lists every brand and each link resolves to a real page', () => {
+  const hrefs = [...indexHtml.matchAll(/href="(brands\/[^"]+\.html)"/g)].map((m) => m[1]);
+  assert.equal(hrefs.length, brands.length,
+    `expected ${brands.length} brand links, found ${hrefs.length}`);
+  for (const href of hrefs) {
+    assert.ok(servedHtmlFiles.some((f) => relative(ROOT, f).split(sep).join('/') === href),
+      `brand link points at a page that does not exist: ${href}`);
+  }
+});
+
+test('newest client is listed first', () => {
+  assert.equal(brands[0].slug, 'crave-house');
+  assert.equal(brands[brands.length - 1].slug, 'akashkrish-toyota');
+});
+
+test('no client is captioned as a bare manufacturer name', () => {
+  // "Akashkrish KTM" is the dealership's real name and fine. A client called
+  // simply "KTM" would claim to be the manufacturer.
+  for (const b of brands) {
+    for (const marque of ['KTM', 'Mahindra', 'BGauss', 'Toyota', 'Renault', 'Bajaj', 'TVS']) {
+      assert.notEqual(b.name.trim().toLowerCase(), marque.toLowerCase(),
+        `${b.slug} is captioned as the bare manufacturer "${marque}"`);
+    }
+  }
+});
+
+test('a client with no logo file falls back to a monogram, never another brand mark', () => {
+  const logos = brands.filter((b) => b.logo).map((b) => b.logo);
+  assert.equal(new Set(logos).size, logos.length, 'a logo file is reused across two clients');
+  for (const b of brands.filter((x) => !x.logo)) {
+    assert.ok(b.monogram && b.monogram.length >= 1, `${b.slug} has no monogram fallback`);
+  }
+});
+
+test('no brand page exists for a client that is not on the roster', () => {
+  const wanted = new Set(brands.map((b) => b.slug + '.html'));
+  for (const file of brandFiles) {
+    const name = relative(ROOT, file).split(sep).pop();
+    assert.ok(wanted.has(name), `stale page still served: brands/${name}`);
   }
 });

@@ -1,6 +1,6 @@
 // Generates brands/<slug>.html from tools/brands.mjs and rewrites the brand grid
 // in index.html. Run: node tools/build-brands.mjs
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, unlinkSync } from 'node:fs';
 import { brands } from './brands.mjs';
 import { tear } from './tear.mjs';
 
@@ -60,7 +60,9 @@ function page(b, i) {
     '    <p class="brandhero__no">' + no + '</p>',
     '    <h1 class="brandhero__name">' + esc(b.name) + '</h1>',
     '    <p class="brandhero__meta">' + esc(b.industry) + '</p>',
-    '    <img class="brandhero__logo reveal" src="../assets/img/' + esc(b.logo) + '" alt="" width="140" height="112">',
+    (b.logo
+      ? '    <img class="brandhero__logo reveal" src="../assets/img/' + esc(b.logo) + '" alt="" width="140" height="112">'
+      : '    <p class="brandhero__logo brandhero__logo--mono reveal">' + esc(b.monogram) + '</p>'),
     '  </section>',
     '',
     '  <div class="band band--paper">',
@@ -96,13 +98,25 @@ function page(b, i) {
 
 brands.forEach((b, i) => writeFileSync('brands/' + b.slug + '.html', page(b, i), 'utf8'));
 
+// Remove pages for clients no longer on the roster — a static host serves
+// whatever is in the directory, so a dropped client would otherwise stay live.
+const wanted = new Set(brands.map((b) => b.slug + '.html'));
+for (const file of readdirSync('brands')) {
+  if (!wanted.has(file)) {
+    unlinkSync('brands/' + file);
+    console.log('removed stale page: ' + file);
+  }
+}
+
 const cards = brands.map((b) => {
   const label = b.sample ? 'Coming soon' : esc(b.industry);
   return [
     '          <li class="bcard">',
     '            <a class="bcard__link" href="brands/' + b.slug + '.html">',
     '              <span class="bcard__label">' + label + '</span>',
-    '              <span class="bcard__art"><img src="assets/img/' + esc(b.logo) + '" alt="" loading="lazy" width="150" height="120"></span>',
+    '              <span class="bcard__art">' + (b.logo
+      ? '<img src="assets/img/' + esc(b.logo) + '" alt="" loading="lazy" width="150" height="120">'
+      : '<span class="monogram">' + esc(b.monogram) + '</span>') + '</span>',
     '              <span class="bcard__name">' + esc(b.name) + '</span>',
     '              <span class="bcard__desc">' + (b.sample ? 'Story being written.' : esc(b.industry) + ' — the full story.') + '</span>',
     '              <span class="bcard__cta">View the story</span>',
