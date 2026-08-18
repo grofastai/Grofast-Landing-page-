@@ -100,13 +100,20 @@ if (track) {
 // the animation changes every frame. Reads are batched before any write so the
 // loop never forces a second layout, and values are quantised so most frames
 // touch no styles at all.
+//
+// The loop is gated on visibility: measuring 74 images every frame while the
+// strip is scrolled off-screen, or while the tab is in the background, is pure
+// battery drain for something nobody can see.
 const marqueeRow = document.querySelector('.marquee__row');
 if (marqueeRow && !reduced) {
   const items = [...marqueeRow.querySelectorAll('.marquee__item img')];
   const state = new WeakMap();
   const BAND = 0.17;            // half-width of the colour zone, as a share of the viewport
+  let onScreen = false;
+  let running = false;
 
   const paint = () => {
+    if (!onScreen || document.hidden) { running = false; return; }
     const mid = window.innerWidth / 2;
     const reach = window.innerWidth * BAND;
     const measured = items.map((el) => {
@@ -125,6 +132,22 @@ if (marqueeRow && !reduced) {
     }
     requestAnimationFrame(paint);
   };
-  requestAnimationFrame(paint);
+
+  const start = () => {
+    if (running || !onScreen || document.hidden) return;
+    running = true;
+    requestAnimationFrame(paint);
+  };
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      onScreen = entries[0].isIntersecting;
+      start();
+    }, { rootMargin: '120px 0px' }).observe(marqueeRow);
+  } else {
+    onScreen = true;                                    // no observer: just run
+  }
+  document.addEventListener('visibilitychange', start);
+  start();
   marqueeRow.classList.add('is-spotlit');
 }
