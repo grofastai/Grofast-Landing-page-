@@ -274,3 +274,17 @@ test('marquee logos are letterboxed, not cropped', () => {
   const img = css.match(/\.marquee__item img \{[\s\S]*?\}/)[0];
   assert.match(img, /object-fit: contain/);
 });
+
+test('every in-page anchor points at an element that exists', () => {
+  // Both hero buttons were dead. They linked to #proof and #start, ids that
+  // were never in the markup — the page's sections are act-brands and act-ask.
+  // The primary calls to action did nothing at all, on every visit.
+  for (const file of servedHtmlFiles) {
+    const html = readFileSync(file, 'utf8');
+    const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+    for (const [, target] of html.matchAll(/href="#([^"]+)"/g)) {
+      assert.ok(ids.has(target),
+        `${relative(ROOT, file)} links to #${target}, which is not an id on that page`);
+    }
+  }
+});

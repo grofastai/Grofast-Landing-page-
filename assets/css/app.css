@@ -319,7 +319,12 @@ h1, h2, h3, h4 { font-weight: 600; }
 /* Acts 2-5 */
 .figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin: 0 0 24px; }
 .figure dd { font-size: clamp(24px, 3.4vw, 40px); margin: 6px 0 0; letter-spacing: -.02em; }
-.method { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; padding: 0; list-style: none; counter-reset: m; }
+.method { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px 34px; padding: 0; list-style: none; counter-reset: m; }
+/* Four items, so two columns. auto-fit gave three across and left the fourth
+   stranded alone on a second row with a wide empty gap beside it — and it did
+   so at every desktop width, because the act caps at 1180px and four 260px
+   columns never fit inside it. */
+@media (min-width: 760px) { .method { grid-template-columns: repeat(2, 1fr); } }
 .method h3 { font-size: 17px; margin: 0 0 8px; }
 .method p { color: var(--muted); line-height: 1.6; margin: 0; }
 .roster { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 12px; margin-top: 32px; }
