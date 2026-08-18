@@ -111,7 +111,7 @@ const marqueeRow = document.querySelector('.marquee__row');
 if (marqueeRow && !reduced) {
   const items = [...marqueeRow.querySelectorAll('.marquee__item img')];
   const state = new WeakMap();
-  const BAND = 0.17;            // half-width of the colour zone, as a share of the viewport
+  const BAND = 0.24;            // half-width of the colour zone, as a share of the viewport
   let onScreen = false;
   let running = false;
 
@@ -131,7 +131,8 @@ if (marqueeRow && !reduced) {
       if (state.get(m.el) === step) continue;
       state.set(m.el, step);
       m.el.style.filter = `grayscale(${(1 - step).toFixed(2)}) brightness(${(1 + 0.9 * (1 - step)).toFixed(2)}) contrast(${(1 - 0.15 * (1 - step)).toFixed(2)})`;
-      m.el.style.opacity = (0.62 + 0.38 * step).toFixed(2);
+      m.el.style.opacity = (0.55 + 0.45 * step).toFixed(2);
+      m.el.style.transform = `scale(${(1 + 0.16 * step).toFixed(3)})`;
     }
     requestAnimationFrame(paint);
   };

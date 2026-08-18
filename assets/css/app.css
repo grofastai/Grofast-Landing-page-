@@ -710,8 +710,11 @@ body {
   width: clamp(74px, 8vw, 128px); height: auto; display: block;
   /* Logos come in wildly different colours; desaturating settles them into one
      strip, and colour returns on hover. */
-  filter: grayscale(1) brightness(1.9) contrast(.85); opacity: .62;
-  transition: filter .3s ease, opacity .3s ease;
+  filter: grayscale(1) brightness(1.9) contrast(.85); opacity: .55;
+  transform-origin: center;
+  /* Short transition smooths the quantised steps the script writes, so the
+     colour and lift ease in rather than stepping. */
+  transition: filter .25s linear, opacity .25s linear, transform .25s ease-out;
 }
 @media (hover: hover) {
   .marquee:hover .marquee__row { animation-play-state: paused; }
@@ -724,7 +727,7 @@ body {
 @keyframes marquee-slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 @media (max-width: 640px) {
-  .marquee__set { gap: 22px; padding: 0 11px; }
+  .marquee__set { gap: 26px; padding: 0 11px; }
   .marquee__row { animation-duration: 42s; }
 }
 @media (prefers-reduced-motion: reduce) {
