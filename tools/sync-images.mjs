@@ -20,7 +20,7 @@ const normalise = (name) => {
     .replace(/[^A-Za-z0-9-]/g, '').toLowerCase() + ext;
 };
 
-let written = 0, skipped = 0;
+let written = 0;
 
 for (const { from, to } of PAIRS) {
   if (!existsSync(from)) { console.log('  (no folder ' + from + ' — skipped)'); continue; }
@@ -31,9 +31,10 @@ for (const { from, to } of PAIRS) {
     want.add(target);
     const src = join(from, file);
     const dst = join(to, target);
-    // Rebuild only when the source has changed since the copy was made, so an
-    // untouched folder costs nothing.
-    if (existsSync(dst) && statSync(dst).mtimeMs >= statSync(src).mtimeMs) { skipped++; continue; }
+    // Always rebuild. Skipping on mtime looked like a cheap win, but git does
+    // not preserve modification times — after a checkout the copy can look
+    // newer than a source that actually changed, and a stale logo would ship.
+    // Fifty-odd images cost about two seconds; correctness is worth more.
     await sharp(src)
       .resize({ width: MAX_W, withoutEnlargement: true })
       .png({ compressionLevel: 9, palette: true })
@@ -47,4 +48,4 @@ for (const { from, to } of PAIRS) {
   }
 }
 
-console.log('resized ' + written + ', unchanged ' + skipped);
+console.log('resized ' + written + ' image(s)');
