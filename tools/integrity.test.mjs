@@ -132,8 +132,12 @@ test('the index lists every brand and each link resolves to a real page', () => 
 });
 
 test('newest client is listed first', () => {
-  assert.equal(brands[0].slug, 'crave-house');
-  assert.equal(brands[brands.length - 1].slug, 'akashkrish-toyota');
+  // The supplied list ran oldest-first and is reversed here. Clients added from
+  // logo files alone have no known date, so they sit after the dated ones.
+  assert.equal(brands[0].slug, 'crave-house', 'the newest client must lead');
+  const dated = brands.filter((b) => b.profile).map((b) => b.slug);
+  assert.equal(dated[dated.length - 1], 'akashkrish-toyota',
+    'the oldest client with a known link must close the dated run');
 });
 
 test('no client is captioned as a bare manufacturer name', () => {

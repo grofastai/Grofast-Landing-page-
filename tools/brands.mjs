@@ -28,6 +28,13 @@ const roster = [
   { slug: 'akashkrish-bajaj', about: "Bajaj two-wheeler dealership in Hosur.",   name: 'Akashkrish Bajaj',       industry: 'Two-wheeler dealer', aliases: ['Akashkrish Bajaj', 'bajaj'], profile: 'https://www.instagram.com/akash_bajajhosur' },
   { slug: 'renault-prabha', about: "Renault car dealership.",     name: 'Renault Prabha Cars',    industry: 'Car dealer',        aliases: ['Renault Prabha Cars'], profile: 'https://www.instagram.com/renault_akashkrish' },
   { slug: 'akashkrish-toyota', about: "Toyota car dealership in Hosur.",  name: 'Akashkrish Toyota Hosur', industry: 'Car dealer',       aliases: ['Akashkrish Toyota Hosur', 'toyota'], profile: 'https://www.instagram.com/akashkrish_toyotahosur' },
+  // Logos present in IMAGES/MAIN BRANDS with no client of their own. Named so a
+  // dealer is never captioned as the bare manufacturer.
+  { slug: 'tvs-chinnasammy',  name: 'TVS Chinnasammy',     industry: 'Two-wheeler dealer',          about: "Two-wheeler dealership.",          aliases: ['TVS Chinnasammy'], profile: null },
+  { slug: 'bgauss-dealer',    name: 'BGauss Dealership',   industry: 'Electric two-wheeler dealer', about: "Electric two-wheeler dealership.", aliases: ['BGauss'], profile: null },
+  { slug: 'mahindra-dealer',  name: 'Mahindra Dealership', industry: 'Automotive dealer',           about: "Mahindra vehicle dealership.",     aliases: ['Mahendra','Mahindra'], profile: null },
+  { slug: 'swegass',          name: 'Swegass',             industry: 'Retail',                      about: "Retail brand.",                    aliases: ['Swegass'], profile: null },
+  { slug: 'mugil-foundation', name: 'Mugil Foundation',    industry: 'Foundation',                  about: "Charitable foundation.",           aliases: ['Mugil Foundation'], profile: null },
 ];
 
 // Held over from before the named-folder convention existed.

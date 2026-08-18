@@ -22,6 +22,11 @@ was derived from the account name and handle; correct any that are wrong.
 | 13 | Akashkrish Bajaj | Bajaj two-wheeler dealership in Hosur. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
 | 14 | Renault Prabha Cars | Renault car dealership. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
 | 15 | Akashkrish Toyota Hosur | Toyota car dealership in Hosur. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
+| 16 | TVS Chinnasammy | Two-wheeler dealership. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated, instagram link |
+| 17 | BGauss Dealership | Electric two-wheeler dealership. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated, instagram link |
+| 18 | Mahindra Dealership | Mahindra vehicle dealership. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated, instagram link |
+| 19 | Swegass | Retail brand. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated, instagram link |
+| 20 | Mugil Foundation | Charitable foundation. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated, instagram link |
 
 ## Fastest way to fill this in
 
@@ -35,7 +40,7 @@ Then it is an edit to `tools/brands.mjs` plus `node tools/build-brands.mjs`.
 
 ## Totals
 
-- Brands: 15
+- Brands: 20
 - Complete: 0
 - Missing a logo: 2
-- Missing results story: 14
+- Missing results story: 19
