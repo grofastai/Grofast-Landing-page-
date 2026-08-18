@@ -5,7 +5,6 @@
 import { readdirSync, mkdirSync, existsSync, statSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { dekey, dekeyInset } from './dekey.mjs';
 import { lightenForDark } from './on-dark.mjs';
 
 const PAIRS = [
@@ -26,7 +25,6 @@ const normalise = (name) => {
 };
 
 let written = 0;
-const keyed = [];
 const lightened = [];
 
 for (const { from, to, onDark } of PAIRS) {
@@ -46,11 +44,9 @@ for (const { from, to, onDark } of PAIRS) {
       .resize({ width: MAX_W, withoutEnlargement: true })
       .ensureAlpha()
       .raw().toBuffer({ resolveWithObject: true });
-    // Logos that ship as a mark on a solid rectangle get that rectangle
-    // removed, so nothing draws a box around the logo on the page.
-    let share = dekey(data, info.width, info.height);
-    if (share === null) share = dekeyInset(data, info.width, info.height);
-    if (share !== null) keyed.push(target + ' (' + Math.round(share * 100) + '% plate)');
+    // A logo supplied with a background plate keeps it. We used to strip
+    // those; the client's files are the client's files, and a plate is a
+    // deliberate part of how some of these marks are drawn.
     if (onDark && lightenForDark(data, info.width, info.height)) lightened.push(target);
     await sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } })
       .png({ compressionLevel: 9, palette: true })
@@ -64,8 +60,6 @@ for (const { from, to, onDark } of PAIRS) {
   }
 }
 
-console.log('resized ' + written + ' image(s)'
-  + (keyed.length ? '; removed a background plate from ' + keyed.length : ''));
-for (const k of keyed) console.log('    keyed out ' + k);
+console.log('resized ' + written + ' image(s)');
 if (lightened.length) console.log('  lightened ' + lightened.length
   + ' greyscale mark(s) for the black strip: ' + lightened.join(', '));
