@@ -201,3 +201,18 @@ test('the hero band and the roster draw from the same logo folder', () => {
     assert.ok(existsSync(join(ROOT, src)), `hero logo missing on disk: ${src}`);
   }
 });
+
+test('every image on every page resolves to a file that exists', () => {
+  // 28 images shipped broken because a generator prepended a path prefix to a
+  // value that already contained it. Nothing was checking, so nothing failed.
+  for (const file of servedHtmlFiles) {
+    const dir = relative(ROOT, file).includes(sep) ? join(ROOT, 'brands') : ROOT;
+    const html = readFileSync(file, 'utf8');
+    for (const [, src] of html.matchAll(/<img[^>]+src="([^"]+)"/g)) {
+      if (/^(https?:)?\/\//.test(src) || src.startsWith('data:')) continue;
+      const resolved = src.startsWith('../') ? join(ROOT, src.slice(3)) : join(dir, src);
+      assert.ok(existsSync(resolved),
+        `${relative(ROOT, file)} references a missing image: ${src}`);
+    }
+  }
+});

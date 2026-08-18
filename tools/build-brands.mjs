@@ -67,7 +67,7 @@ function page(b, i) {
     '    <h1 class="brandhero__name">' + esc(b.name) + '</h1>',
     '    <p class="brandhero__meta">' + esc(b.industry) + '</p>',
     (b.logo
-      ? '    <img class="brandhero__logo reveal" src="../assets/img/' + esc(b.logo) + '" alt="" width="140" height="112">'
+      ? '    <img class="brandhero__logo reveal" src="../' + esc(b.logo) + '" alt="" width="140" height="112">'
       : '    <p class="brandhero__logo brandhero__logo--mono reveal">' + esc(b.monogram) + '</p>'),
     '  </section>',
     '',
@@ -125,7 +125,7 @@ const cards = brands.map((b) => {
     '            <a class="bcard__link" href="brands/' + b.slug + '.html">',
     '              <span class="bcard__label">' + label + '</span>',
     '              <span class="bcard__art">' + (b.logo
-      ? '<img src="assets/img/' + esc(b.logo) + '" alt="" loading="lazy" width="150" height="120">'
+      ? '<img src="' + esc(b.logo) + '" alt="" loading="lazy" width="150" height="120">'
       : '<span class="monogram">' + esc(b.monogram) + '</span>') + '</span>',
     '              <span class="bcard__name">' + esc(b.name) + '</span>',
     '              <span class="bcard__desc">' + (b.sample ? 'Story being written.' : esc(b.industry) + ' — the full story.') + '</span>',
