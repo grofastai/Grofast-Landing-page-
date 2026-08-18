@@ -66,3 +66,17 @@ test('band tokens do not collide with the page palette', () => {
     }
   }
 });
+
+test('the hero accent word reads against the hero gradient', () => {
+  // It did not. "business." was set in the brand red on a red ground and
+  // measured 1.11:1 — the key word of the headline was invisible, and stayed
+  // that way through every screenshot until the page was rendered and sampled.
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const accent = html.match(/builds <span style="color:(#[0-9A-Fa-f]{6})">/);
+  assert.ok(accent, 'the hero accent span is missing');
+  // The gradient behind the word runs about #BE0002 to #E40000.
+  for (const ground of ['#BE0002', '#D20001', '#E40000']) {
+    const ratio = contrast(accent[1], ground);
+    assert.ok(ratio >= 3, `accent ${accent[1]} on ${ground} is ${ratio.toFixed(2)}, needs 3 for large text`);
+  }
+});
