@@ -92,3 +92,39 @@ if (track) {
   window.addEventListener('resize', syncArrows, { passive: true });
   syncArrows();
 }
+
+// Marquee spotlight: a logo returns to full colour as it crosses the middle of
+// the screen and desaturates again on the way out.
+//
+// This cannot be done in CSS — it depends on each logo's live position, which
+// the animation changes every frame. Reads are batched before any write so the
+// loop never forces a second layout, and values are quantised so most frames
+// touch no styles at all.
+const marqueeRow = document.querySelector('.marquee__row');
+if (marqueeRow && !reduced) {
+  const items = [...marqueeRow.querySelectorAll('.marquee__item img')];
+  const state = new WeakMap();
+  const BAND = 0.17;            // half-width of the colour zone, as a share of the viewport
+
+  const paint = () => {
+    const mid = window.innerWidth / 2;
+    const reach = window.innerWidth * BAND;
+    const measured = items.map((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.right < -80 || r.left > window.innerWidth + 80) return null;   // off-screen
+      return { el, d: Math.abs(r.left + r.width / 2 - mid) };
+    });
+    for (const m of measured) {
+      if (!m) continue;
+      const t = Math.max(0, 1 - m.d / reach);          // 1 dead centre, 0 outside the band
+      const step = Math.round(t * 12) / 12;            // quantised: skip no-op writes
+      if (state.get(m.el) === step) continue;
+      state.set(m.el, step);
+      m.el.style.filter = `grayscale(${(1 - step).toFixed(2)}) brightness(${(1 + 0.9 * (1 - step)).toFixed(2)}) contrast(${(1 - 0.15 * (1 - step)).toFixed(2)})`;
+      m.el.style.opacity = (0.62 + 0.38 * step).toFixed(2);
+    }
+    requestAnimationFrame(paint);
+  };
+  requestAnimationFrame(paint);
+  marqueeRow.classList.add('is-spotlit');
+}
