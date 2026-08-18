@@ -648,8 +648,12 @@ h1, h2, h3, h4 { font-weight: 600; }
 @keyframes marquee-slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 @media (max-width: 640px) {
-  .marquee { --gap: 16px; }
-  .marquee__row { animation-duration: 38s; }
+  /* Smaller boxes on a phone. At the desktop size only three and a bit logos
+     fit across 390px, which reads as a nearly empty strip rather than a busy
+     one — the point of the strip is that there are a lot of them. */
+  .marquee { --gap: 12px; }
+  .marquee__item { width: 64px; height: 46px; }
+  .marquee__row { animation-duration: 30s; }
 }
 @media (prefers-reduced-motion: reduce) {
   .marquee__row { animation: none; }
