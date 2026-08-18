@@ -31,6 +31,29 @@ than no logo.
 `IMAGES/ALL BRANDS LOGO/` feeds the auto-scrolling strip. Its heading counts the
 files, so it stays correct as the folder grows.
 
+### One thing the build does to your logos
+
+Logos are copied through as drawn. A mark supplied on a white or coloured plate
+keeps its plate — that is how the file was given to us, and it is not ours to
+change.
+
+The single exception is the scrolling strip, which runs on black. A logo drawn
+in black on a transparent background is not dim there, it is invisible, and
+four of them were. Those are inverted so they show up. The rule is narrow on
+purpose: it only fires when the mark is **effectively greyscale**, so there is
+no brand colour to lose — black becomes white, a silver gradient becomes a
+light one. A dark red or gold logo reads on black and is left exactly as drawn.
+
+It applies to the strip set only. The same marks appear on the white hero cards
+and brand cards, where they stay dark. The build prints which files it touched:
+
+```
+  lightened 4 greyscale mark(s) for the black strip: 11.png, 2.png, 22.png, 26.png
+```
+
+If you would rather a particular mark were not inverted, supply it on a plate —
+a logo with a background is never a candidate. The logic is `tools/on-dark.mjs`.
+
 ## Filling in a client
 
 Open `tools/brands.mjs`. Each client looks like this:
@@ -65,7 +88,7 @@ generated, so it can never disagree with the data.
 ```bash
 npm install            # once, for the image resizer
 npm run build          # regenerate everything
-npm test               # 45 checks
+npm test               # 59 checks
 ```
 
 `npm run build` is also Vercel's build command, so a push is enough. Run it
@@ -84,6 +107,9 @@ These exist because each one has already caught a real mistake:
 - No page is served for a client who has been removed from the roster.
 - Text clears WCAG contrast on both the dark and light grounds.
 - The page stays complete and readable with JavaScript disabled.
+- Every `@font-face` resolves, and no font file ships unreferenced.
+- The logo strip stays above the light band, and never pauses on hover.
+- Strip logos are letterboxed rather than cropped to their box.
 
 ## Layout
 
