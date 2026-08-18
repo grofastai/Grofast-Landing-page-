@@ -5,6 +5,7 @@
 import { readdirSync, mkdirSync, existsSync, statSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
+import { dekey } from './dekey.mjs';
 
 const PAIRS = [
   { from: 'IMAGES/MAIN BRANDS', to: 'assets/img/main' },
@@ -21,6 +22,7 @@ const normalise = (name) => {
 };
 
 let written = 0;
+const keyed = [];
 
 for (const { from, to } of PAIRS) {
   if (!existsSync(from)) { console.log('  (no folder ' + from + ' — skipped)'); continue; }
@@ -35,8 +37,15 @@ for (const { from, to } of PAIRS) {
     // not preserve modification times — after a checkout the copy can look
     // newer than a source that actually changed, and a stale logo would ship.
     // Fifty-odd images cost about two seconds; correctness is worth more.
-    await sharp(src)
+    const { data, info } = await sharp(src)
       .resize({ width: MAX_W, withoutEnlargement: true })
+      .ensureAlpha()
+      .raw().toBuffer({ resolveWithObject: true });
+    // Logos that ship as a mark on a solid rectangle get that rectangle
+    // removed, so nothing draws a box around the logo on the page.
+    const share = dekey(data, info.width, info.height);
+    if (share !== null) keyed.push(target + ' (' + Math.round(share * 100) + '% plate)');
+    await sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } })
       .png({ compressionLevel: 9, palette: true })
       .toFile(dst);
     written++;
@@ -48,4 +57,6 @@ for (const { from, to } of PAIRS) {
   }
 }
 
-console.log('resized ' + written + ' image(s)');
+console.log('resized ' + written + ' image(s)'
+  + (keyed.length ? '; removed a background plate from ' + keyed.length : ''));
+for (const k of keyed) console.log('    keyed out ' + k);
