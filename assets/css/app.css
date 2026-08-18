@@ -520,14 +520,14 @@ body {
 .brandhero { display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
   min-height: 68vh; justify-content: center; }
 .brandhero__no { font-family: var(--mono); font-size: 12px; letter-spacing: .3em; color: var(--red); margin: 0; }
-.brandhero__name { margin: 0; font-size: clamp(38px, 8vw, 108px); line-height: .95;
-  letter-spacing: -.045em; max-width: 14ch; }
+.brandhero__name { margin: 0; font-size: clamp(30px, 5vw, 62px); line-height: 1.0;
+  letter-spacing: -.035em; max-width: 18ch; }
 .brandhero__meta { font-family: var(--mono); font-size: 11px; letter-spacing: .22em;
   text-transform: uppercase; color: var(--muted); margin: 0; }
 .brandhero__logo { width: 140px; height: auto; aspect-ratio: 5/4; object-fit: contain;
   background: var(--paper); border-radius: 14px; padding: 12px; margin-top: 18px; }
-.brandstory .story { max-width: 24ch; font-size: clamp(24px, 3.6vw, 46px); line-height: 1.15;
-  letter-spacing: -.03em; color: var(--paper); }
+.brandstory .story { max-width: 34ch; font-size: clamp(17px, 2vw, 24px); line-height: 1.5;
+  letter-spacing: -.01em; }
 .back { color: var(--muted); text-decoration: none; }
 .back:hover { color: var(--paper); }
 .pending { font-family: var(--mono); font-size: 11px; letter-spacing: .18em;
@@ -604,8 +604,8 @@ body {
 .bigfigure dd .unit { font-size: .42em; letter-spacing: -.01em; color: var(--red); }
 .band--paper .bigfigure dt { color: var(--paper-muted); }
 
-.pullquote { max-width: 18ch; font-size: clamp(30px, 5.4vw, 68px); line-height: 1.02;
-  letter-spacing: -.04em; margin: 0; }
+.pullquote { max-width: 40ch; font-size: clamp(16px, 1.9vw, 21px); line-height: 1.6;
+  letter-spacing: 0; margin: 0; }
 .pullquote em { font-style: normal; color: var(--red); }
 
 
@@ -749,3 +749,13 @@ body {
 /* Cards stay dark so they lift off the light ground, as in the reference. */
 .band--cloud .carousel__nav { background: rgba(20,20,20,.92); color: #FFFFFF;
   border-color: rgba(0,0,0,.18); }
+
+
+/* Metrics carry the brand page, so they are set larger than the name. */
+.bigfigure dd { font-size: clamp(30px, 4.6vw, 62px); }
+.brandhero__meta { font-size: 12px; }
+.profile-cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px;
+  padding: 15px 26px; border-radius: 99px; background: var(--red); color: #FFFFFF;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
+  text-decoration: none; transition: background .25s ease, transform .25s ease; }
+.profile-cta:hover { background: #FF2D2D; transform: translateY(-2px); }

@@ -39,7 +39,7 @@ function page(b, i) {
   }).join(NL);
 
   const link = b.profile
-    ? '      <a class="cta" href="' + esc(b.profile) + '" target="_blank" rel="noopener">Open the profile ↗</a>'
+    ? '      <a class="profile-cta" href="' + esc(b.profile) + '" target="_blank" rel="noopener">Open their Instagram ↗</a>'
     : '      <p class="pending">Profile link pending — published once we hold the real URL.</p>';
 
   return [

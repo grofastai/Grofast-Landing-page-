@@ -8,11 +8,11 @@
 // `sample: true` means the story text is placeholder and the card carries a
 // visible SAMPLE band. Replace `story` and flip the flag — no layout work.
 const roster = [
-  { slug: 'crave-house',        name: 'Crave House',            industry: 'Food & beverage',   logo: null, profile: null },
-  { slug: 'manohar-electricals', name: 'Manohar & Co',          industry: 'Electrical retail', logo: 'client-manohar-electricals.png', profile: null,
+  { slug: 'crave-house',        name: 'Crave House',            industry: 'Food & beverage',   logo: null, profile: 'https://www.instagram.com/crave_house24' },
+  { slug: 'manohar-electricals', name: 'Manohar & Co',          industry: 'Electrical retail', logo: 'client-manohar-electricals.png', profile: 'https://www.instagram.com/manohar_electricals_shop',
     sample: false, counter: true,
     story: 'A local electrical retailer with a dormant profile. Seven scripted videos later the page became the shop’s busiest salesperson — and the walk-ins arrived quoting the reels.',
-    figures: [['Followers', '1,000 → 27,000'], ['Views', '2.6M'], ['Videos', '7'], ['Business generated', '₹5L+']] },
+    metrics: { startFollowers: '1,000', nowFollowers: '27,000+', highestViews: null, totalViews: '2.6M', revenue: '₹5L+' } },
   { slug: 'evan-styles',        name: 'Evan Styles & Makeover', industry: 'Salon & makeover',  logo: null, profile: 'https://www.instagram.com/evan_styles_makeover' },
   { slug: 'aasife-biriyani',    name: 'Aasife Biriyani',        industry: 'Restaurant',        logo: null, profile: 'https://www.instagram.com/aasifebiriyanikrishnagiri' },
   { slug: 'netra-eye-care',     name: 'Sri Netra Eye Care',     industry: 'Eye care & opticals', logo: null, profile: 'https://www.instagram.com/sri_netra_eyecare_opticals' },
@@ -38,7 +38,18 @@ export const brands = roster.map((b) => ({
   sample: true,
   counter: false,
   story: 'Sample text. This client’s real story has not been supplied yet — what the profile looked like before, what was shot, and what changed as a result.',
-  figures: [['Followers', '—'], ['Views', '—'], ['Videos', '—'], ['Business generated', '—']],
+  metrics: { startFollowers: null, nowFollowers: null, highestViews: null, totalViews: null, revenue: null },
   ...b,
   monogram: monogram(b.name),
+})).map((b) => ({
+  ...b,
+  figures: [
+    ['Followers at start', b.metrics.startFollowers],
+    ['Followers now', b.metrics.nowFollowers],
+    ['Highest views', b.metrics.highestViews],
+    // Kept distinct from "highest": 2.6M is Manohar's total across seven videos,
+    // and calling a total a peak would overstate it.
+    ['Total views', b.metrics.totalViews],
+    ['Revenue generated', b.metrics.revenue],
+  ].map(([label, value]) => [label, value ?? '—']),
 }));
