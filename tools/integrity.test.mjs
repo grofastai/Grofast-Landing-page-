@@ -216,3 +216,14 @@ test('every image on every page resolves to a file that exists', () => {
     }
   }
 });
+
+test('every hero column opens with a ghost card', () => {
+  // The column margin subtracts a ghost's height, so a missing ghost lifts the
+  // column and flattens the stagger. This regressed once when the hero became
+  // generated and the ghost was left out of the template.
+  const cols = [...indexHtml.matchAll(/<div class="gf-col"[^>]*>([\s\S]*?)<\/div>\s*(?=<div class="gf-col"|<!-- HEROBAND:END)/g)];
+  assert.ok(cols.length >= 8, `expected the hero columns, found ${cols.length}`);
+  for (const [i, c] of cols.entries()) {
+    assert.ok(c[1].includes('gf-ghost'), `hero column ${i + 1} has no ghost card`);
+  }
+});

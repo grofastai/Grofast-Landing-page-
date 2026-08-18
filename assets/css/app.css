@@ -779,3 +779,8 @@ body {
 }
 @media (max-width: 640px) { .gf-card { width: calc(20% - 7px) !important; } }
 @media (max-width: 380px) { .gf-card { width: calc(25% - 6px) !important; } }
+
+/* Ghost card: the clipped card at the top of each hero column. Carries no image
+   and is hidden from assistive tech. */
+.gf-card.gf-ghost { background: rgba(255,255,255,.045); box-shadow: none; }
+@media (max-width: 820px) { .gf-card.gf-ghost { display: none; } }
