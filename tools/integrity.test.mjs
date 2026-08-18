@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { brands } from './brands.mjs';
 import { fileURLToPath } from 'node:url';
 import { join, relative, sep } from 'node:path';
@@ -176,4 +176,21 @@ test('the duplicated marquee set is hidden from assistive tech', () => {
   const second = indexHtml.split('<ul class="marquee__set"')[2] || '';
   assert.ok(second.startsWith(' aria-hidden="true"'),
     'the second copy must be aria-hidden so logos are not announced twice');
+});
+
+test('every client logo resolves to a file that exists', () => {
+  for (const b of brands) {
+    if (!b.logo) continue;
+    assert.ok(existsSync(join(ROOT, b.logo)), `${b.slug} points at a missing logo: ${b.logo}`);
+  }
+});
+
+test('the hero band and the roster draw from the same logo folder', () => {
+  const heroSrcs = [...indexHtml.matchAll(/id="hero-\d+" src="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(heroSrcs.length > 0, 'hero band has no logos');
+  for (const src of heroSrcs) {
+    assert.ok(src.startsWith('assets/img/main/'),
+      `hero logo ${src} is not from the managed folder, so updating it would not reflect`);
+    assert.ok(existsSync(join(ROOT, src)), `hero logo missing on disk: ${src}`);
+  }
 });

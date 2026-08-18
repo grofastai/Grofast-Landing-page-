@@ -9,19 +9,19 @@ was derived from the account name and handle; correct any that are wrong.
 |---|-------|-------------|--------------|
 | 1 | Crave House | Food and beverage brand. | logo file, what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
 | 2 | Manohar & Co | Electrical goods retailer. | highest video views |
-| 3 | Evan Styles & Makeover | Salon offering styling and makeover services. | logo file, what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
-| 4 | Aasife Biriyani | Biriyani restaurant in Krishnagiri. | logo file, what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
-| 5 | Sri Netra Eye Care | Eye care clinic and opticals. | logo file, what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
+| 3 | Evan Styles & Makeover | Salon offering styling and makeover services. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
+| 4 | Aasife Biriyani | Biriyani restaurant in Krishnagiri. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
+| 5 | Sri Netra Eye Care | Eye care clinic and opticals. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
 | 6 | Dr. Parthivision TVK | Public figure focused on helping others. | logo file, what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
 | 7 | Tiny Hearts Preschool | Preschool and early years education. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
 | 8 | PN Construction Builders | Construction and building contractor. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
 | 9 | SKB Silks & Readymades | Silk sarees and readymade clothing retailer. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
 | 10 | Adam Details | Car detailing studio in Pochampalli. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
-| 11 | Grandslam School | Preschool in Krishnagiri. | logo file, what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
+| 11 | Grandslam School | Preschool in Krishnagiri. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
 | 12 | Akashkrish KTM | KTM motorcycle dealership. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
-| 13 | Akashkrish Bajaj | Bajaj two-wheeler dealership in Hosur. | logo file, what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
-| 14 | Renault Prabha Cars | Renault car dealership. | logo file, what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
-| 15 | Akashkrish Toyota Hosur | Toyota car dealership in Hosur. | logo file, what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
+| 13 | Akashkrish Bajaj | Bajaj two-wheeler dealership in Hosur. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
+| 14 | Renault Prabha Cars | Renault car dealership. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
+| 15 | Akashkrish Toyota Hosur | Toyota car dealership in Hosur. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
 
 ## Fastest way to fill this in
 
@@ -37,5 +37,5 @@ Then it is an edit to `tools/brands.mjs` plus `node tools/build-brands.mjs`.
 
 - Brands: 15
 - Complete: 0
-- Missing a logo: 9
+- Missing a logo: 2
 - Missing results story: 14
