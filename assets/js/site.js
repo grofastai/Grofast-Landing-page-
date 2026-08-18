@@ -11,6 +11,9 @@ if (!reduced) {
   // Reveal on entry, staggered by position within the section.
   const revealables = [...document.querySelectorAll('.reveal')];
   if (revealables.length && 'IntersectionObserver' in window) {
+    // Only now is it safe for CSS to hide them: something is guaranteed to
+    // bring them back.
+    document.documentElement.classList.add('js-reveal');
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
         if (!e.isIntersecting) continue;

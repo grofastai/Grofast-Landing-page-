@@ -538,8 +538,8 @@ body {
 .figure dd { font-variant-numeric: tabular-nums; }
 
 /* Reveal: only hidden once the script is running, so no-JS shows everything. */
-.js .reveal { opacity: 0; transform: translateY(18px); }
-.js .reveal.is-in { opacity: 1; transform: none;
+.js-reveal .reveal { opacity: 0; transform: translateY(18px); }
+.js-reveal .reveal.is-in { opacity: 1; transform: none;
   transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
 
 @media (max-width: 900px) {
@@ -554,7 +554,7 @@ body {
   .spine { width: 2px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .js .reveal, .js .reveal.is-in { opacity: 1; transform: none; transition: none; }
+  .js .reveal, .js-reveal .reveal.is-in { opacity: 1; transform: none; transition: none; }
   .spine__fill { transform: scaleY(1); }
 }
 
@@ -691,7 +691,7 @@ body {
   font-family: var(--mono); font-size: 34px; color: var(--band-ink); }
 
 /* ---------- auto-scrolling client strip ---------- */
-.marquee-sec { padding: clamp(30px, 5vh, 54px) 0 clamp(14px, 2vh, 26px); }
+.marquee-sec { padding: clamp(30px, 5vh, 54px) 0 calc(clamp(34px, 4.4vw, 64px) + 18px); }
 .marquee__label { margin: 0 0 20px; text-align: center;
   font-family: var(--mono); font-size: 10px; letter-spacing: .26em;
   text-transform: uppercase; color: var(--muted); }
@@ -720,15 +720,15 @@ body {
 }
 /* Only animates once the script confirms it; with no JS the strip is a static
    row of logos rather than a frozen half-empty duplicate. */
-.js .marquee__row { animation: marquee-slide 64s linear infinite; }
+.marquee__row { animation: marquee-slide 64s linear infinite; }
 @keyframes marquee-slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 @media (max-width: 640px) {
   .marquee__set { gap: 22px; padding: 0 11px; }
-  .js .marquee__row { animation-duration: 42s; }
+  .marquee__row { animation-duration: 42s; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .js .marquee__row { animation: none; }
+  .marquee__row { animation: none; }
   .marquee { -webkit-mask-image: none; mask-image: none; }
   .marquee__set:nth-child(2) { display: none; }
   .marquee__set { flex-wrap: wrap; justify-content: center; gap: 20px; }
