@@ -88,8 +88,29 @@ generated, so it can never disagree with the data.
 ```bash
 npm install            # once, for the image resizer
 npm run build          # regenerate everything
-npm test               # 59 checks
+npm test               # 62 checks
+npm run shots          # render the site to shots/ and look at it
 ```
+
+`npm run shots` writes seven PNGs — the home page and a brand page, at desktop
+and at phone width. Take a `name` argument to render a subset:
+`npm run shots phone`.
+
+It is worth running before you call anything finished. Every fault the tests
+could not see was found this way: a headline set in red on red, two hero
+buttons pointing at ids that did not exist, a grid item stranded alone on a
+row, seven case-study markers stretched into empty capsules. None of those
+show up in markup or in a passing test suite.
+
+It drives whatever Chrome is already installed — set `CHROME=/path/to/chrome`
+if it cannot find one — and nothing else depends on it, so the build and the
+deploy are unaffected if it does not run.
+
+A note if you change it: the page is rendered inside an iframe of the exact
+width, not in a window of that width. Chrome will not open a window narrower
+than about 485px, so a phone screenshot taken with `--window-size` is really a
+crop of a wider layout — which once had me fixing a horizontal overflow the
+page never had.
 
 `npm run build` is also Vercel's build command, so a push is enough. Run it
 locally only if you want to preview before pushing — the generated images are
@@ -118,6 +139,7 @@ index.html          hero, logo strip, brand carousel, method, CTA
 brands/*.html       one per client — generated, do not edit by hand
 assets/css/app.css  all styling
 assets/js/          site.js (motion), app.js (scroll counter), lib/ (pure, tested)
-tools/              generators, roster, tests
+tools/              generators, roster, tests, shots.mjs
+shots/              rendered screenshots — generated, not committed
 IMAGES/             the folders you edit
 ```
