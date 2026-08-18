@@ -5,11 +5,15 @@
 import { readdirSync, mkdirSync, existsSync, statSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { dekey } from './dekey.mjs';
+import { dekey, dekeyInset } from './dekey.mjs';
+import { lightenForDark } from './on-dark.mjs';
 
 const PAIRS = [
-  { from: 'IMAGES/MAIN BRANDS', to: 'assets/img/main' },
-  { from: 'IMAGES/ALL BRANDS LOGO', to: 'assets/img/all' },
+  // onDark: this set is the only one that runs on black. The main set feeds
+  // the hero cards and the brand cards, both of which are white surfaces, so
+  // a mark that gets lightened for the strip must stay dark there.
+  { from: 'IMAGES/MAIN BRANDS', to: 'assets/img/main', onDark: false },
+  { from: 'IMAGES/ALL BRANDS LOGO', to: 'assets/img/all', onDark: true },
 ];
 const IMAGE = /\.(png|jpe?g|webp)$/i;
 const MAX_W = 400;          // logos never render wider than this
@@ -23,8 +27,9 @@ const normalise = (name) => {
 
 let written = 0;
 const keyed = [];
+const lightened = [];
 
-for (const { from, to } of PAIRS) {
+for (const { from, to, onDark } of PAIRS) {
   if (!existsSync(from)) { console.log('  (no folder ' + from + ' — skipped)'); continue; }
   mkdirSync(to, { recursive: true });
   const want = new Set();
@@ -43,8 +48,10 @@ for (const { from, to } of PAIRS) {
       .raw().toBuffer({ resolveWithObject: true });
     // Logos that ship as a mark on a solid rectangle get that rectangle
     // removed, so nothing draws a box around the logo on the page.
-    const share = dekey(data, info.width, info.height);
+    let share = dekey(data, info.width, info.height);
+    if (share === null) share = dekeyInset(data, info.width, info.height);
     if (share !== null) keyed.push(target + ' (' + Math.round(share * 100) + '% plate)');
+    if (onDark && lightenForDark(data, info.width, info.height)) lightened.push(target);
     await sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } })
       .png({ compressionLevel: 9, palette: true })
       .toFile(dst);
@@ -60,3 +67,5 @@ for (const { from, to } of PAIRS) {
 console.log('resized ' + written + ' image(s)'
   + (keyed.length ? '; removed a background plate from ' + keyed.length : ''));
 for (const k of keyed) console.log('    keyed out ' + k);
+if (lightened.length) console.log('  lightened ' + lightened.length
+  + ' greyscale mark(s) for the black strip: ' + lightened.join(', '));

@@ -67,23 +67,107 @@ export function dekey(data, w, h) {
   }
   if (cleared / (w * h) > MAX_CLEAR) return null;
 
-  // Feather: a pixel touching the cleared region that is still close to the
-  // seed colour is anti-aliasing between mark and plate. Left opaque it shows
-  // as a halo in the plate's colour — orange fringing every KTM letter.
+  for (let p = 0; p < w * h; p += 1) if (seen[p]) data[p * 4 + 3] = 0;
+  feather(data, w, h, seed, (p) => seen[p] === 1);
+  return cleared / (w * h);
+}
+
+/**
+ * A pixel touching the cleared region that is still close to the plate colour
+ * is anti-aliasing between mark and plate. Left opaque it shows as a halo in
+ * the plate's colour — orange fringing every letter of the KTM wordmark. Its
+ * alpha drops in proportion to how far it has travelled from that colour.
+ */
+function feather(data, w, h, seed, isCleared) {
+  const dist = (p) => Math.max(
+    Math.abs(data[p * 4] - seed[0]), Math.abs(data[p * 4 + 1] - seed[1]),
+    Math.abs(data[p * 4 + 2] - seed[2]));
   const alpha = new Uint8Array(w * h).fill(255);
   for (let y = 0; y < h; y += 1) {
     for (let x = 0; x < w; x += 1) {
       const p = y * w + x;
-      if (seen[p]) { alpha[p] = 0; continue; }
-      const touches = (x > 0 && seen[p - 1]) || (x < w - 1 && seen[p + 1])
-        || (y > 0 && seen[p - w]) || (y < h - 1 && seen[p + w]);
+      if (isCleared(p)) continue;
+      const touches = (x > 0 && isCleared(p - 1)) || (x < w - 1 && isCleared(p + 1))
+        || (y > 0 && isCleared(p - w)) || (y < h - 1 && isCleared(p + w));
       if (!touches) continue;
-      const d = dist(p * 4);
+      const d = dist(p);
       if (d < SOFT) alpha[p] = Math.round(Math.max(0, (d - HARD) / (SOFT - HARD)) * 255);
     }
   }
   for (let p = 0; p < w * h; p += 1) {
     if (alpha[p] < 255) data[p * 4 + 3] = Math.min(data[p * 4 + 3], alpha[p]);
   }
+}
+
+/**
+ * Second strategy: a plate that does not reach the image border, sitting in a
+ * field of transparency — Renault and Triumph on white, Chetak on cyan. The
+ * border fill above cannot reach those, because it stops at the first opaque
+ * pixel.
+ *
+ * So: flood the transparency in from the border and collect the opaque pixels
+ * it washes up against. If that shore is nearly all one colour, it is the edge
+ * of a plate, and the plate can be filled from there.
+ *
+ * The guard that matters is shape. A logo that is simply a solid disc — the
+ * Revolt roundel, the SVV circle — also presents a uniform shore, and filling
+ * from it would erase the mark itself. A plate is a rectangle, so the test is
+ * whether its bounding box is opaque nearly everywhere: a rectangle fills its
+ * own box completely, a circle covers about 78% of it.
+ */
+export function dekeyInset(data, w, h) {
+  const clearAt = (p) => data[p * 4 + 3] <= 40;
+  const outside = new Uint8Array(w * h);
+  const shore = [];
+  const stack = [];
+  for (let x = 0; x < w; x += 1) { stack.push(x, 0, x, h - 1); }
+  for (let y = 0; y < h; y += 1) { stack.push(0, y, w - 1, y); }
+  while (stack.length) {
+    const y = stack.pop(), x = stack.pop();
+    if (x < 0 || y < 0 || x >= w || y >= h) continue;
+    const p = y * w + x;
+    if (outside[p]) continue;
+    if (!clearAt(p)) { shore.push(p); continue; }
+    outside[p] = 1;
+    stack.push(x + 1, y, x - 1, y, x, y + 1, x, y - 1);
+  }
+  if (shore.length < 24) return null;
+
+  const bucket = (p) => `${data[p * 4] >> 3},${data[p * 4 + 1] >> 3},${data[p * 4 + 2] >> 3}`;
+  const counts = new Map();
+  for (const p of shore) counts.set(bucket(p), (counts.get(bucket(p)) || 0) + 1);
+  const [key, n] = [...counts].sort((a, b) => b[1] - a[1])[0];
+  if (n / shore.length < 0.7) return null;
+  const seed = key.split(',').map((v) => Number(v) * 8 + 4);
+
+  const near = (p) => Math.abs(data[p * 4] - seed[0]) <= HARD
+    && Math.abs(data[p * 4 + 1] - seed[1]) <= HARD && Math.abs(data[p * 4 + 2] - seed[2]) <= HARD;
+  const plate = new Uint8Array(w * h);
+  let cleared = 0, x0 = w, y0 = h, x1 = -1, y1 = -1;
+  for (const p of shore) if (near(p)) stack.push(p % w, Math.floor(p / w));
+  while (stack.length) {
+    const y = stack.pop(), x = stack.pop();
+    if (x < 0 || y < 0 || x >= w || y >= h) continue;
+    const p = y * w + x;
+    if (plate[p] || clearAt(p) || !near(p)) continue;
+    plate[p] = 1; cleared += 1;
+    if (x < x0) x0 = x; if (x > x1) x1 = x;
+    if (y < y0) y0 = y; if (y > y1) y1 = y;
+    stack.push(x + 1, y, x - 1, y, x, y + 1, x, y - 1);
+  }
+  if (x1 < 0) return null;
+
+  let opaque = 0, box = 0;
+  for (let y = y0; y <= y1; y += 1) {
+    for (let x = x0; x <= x1; x += 1) { box += 1; if (!clearAt(y * w + x)) opaque += 1; }
+  }
+  if (opaque / box < 0.96) return null;          // a shape, not a plate
+  if (cleared / (w * h) > MAX_CLEAR) return null;
+
+  for (let p = 0; p < w * h; p += 1) {
+    if (!plate[p]) continue;
+    data[p * 4 + 3] = 0;
+  }
+  feather(data, w, h, seed, (p) => data[p * 4 + 3] === 0);
   return cleared / (w * h);
 }

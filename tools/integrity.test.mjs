@@ -244,13 +244,12 @@ test('every @font-face resolves and no font file is unreferenced', () => {
   }
 });
 
-test('the marquee sits inside the light band', () => {
-  // Eighteen of the thirty-eight marks are dark artwork and disappeared when
-  // this strip ran on black. Drawing a plate behind each logo fixed the
-  // symptom and looked like boxes; the surface underneath is the real fix, so
-  // the strip must stay inside the band rather than drift back out of it.
-  const band = indexHtml.match(/<div class="band band--cloud">[\s\S]*?<!-- MESH:START -->/);
-  assert.ok(band, 'the light band opening is missing');
-  assert.match(band[0], /<!-- MARQUEE:START -->/,
-    'the client strip must sit inside the light band, not on the dark page');
+test('the client strip stays out of the light band', () => {
+  // The strip runs on black. It was briefly moved inside the light band to
+  // rescue the dark logos; the logos are now fixed in the image pipeline
+  // instead, so the strip belongs back on the dark page above the cloud edge.
+  const band = indexHtml.indexOf('<div class="band band--cloud">');
+  const strip = indexHtml.indexOf('<!-- MARQUEE:START -->');
+  assert.ok(band > 0 && strip > 0, 'band or strip markers missing');
+  assert.ok(strip < band, 'the client strip must sit above the light band');
 });
