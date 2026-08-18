@@ -660,11 +660,20 @@ h1, h2, h3, h4 { font-weight: 600; }
 }
 
 /* ---------- cloud-edged light band ---------- */
-.band--cloud { position: relative; background: var(--band-paper); color: var(--band-ink); }
+.band--cloud { position: relative; background: var(--band-paper); color: var(--band-ink);
+  /* Reserves exactly the cloud's height above the band, so the puffs rise into
+     the page's own black rather than overlapping the hero's rounded corner. */
+  margin-top: clamp(34px, 4.4vw, 64px); }
 /* The cloud is filled with the light band's own colour and sits at its top, so
    the puffs rise into the black section above it. */
-.cloud { display: block; width: 100%; height: clamp(34px, 4.4vw, 64px);
-  margin-top: calc(-1 * clamp(34px, 4.4vw, 64px)); position: relative; z-index: 1; }
+/* Absolute, not a negative margin. As the band's first in-flow child with no
+   padding or border above it, the cloud's negative top margin collapsed
+   through the parent: the band simply started higher and painted its own paper
+   across the full 60px, so the puffs were invisible and the transition
+   rendered as a straight line. Taking the cloud out of flow puts it above the
+   band's background box, where it can draw onto the section behind it. */
+.cloud { position: absolute; left: 0; bottom: 100%; z-index: 1;
+  display: block; width: 100%; height: clamp(34px, 4.4vw, 64px); margin: 0; }
 .cloud path { fill: var(--band-paper); }
 .wallzone { position: relative; }
 .band--cloud .act { position: relative; z-index: 2; }
