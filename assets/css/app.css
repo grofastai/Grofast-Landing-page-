@@ -559,11 +559,17 @@ body {
 }
 
 /* ---------- ink / paper bands with torn seams ---------- */
-:root { --paper: #F4F1EC; --ink: #0A0304; --paper-muted: #6B6560; --paper-line: rgba(10,3,4,.14); }
+/* Brand red #E00000 clears 3:1 against both grounds, so it is safe for large
+   display text — but it fails 4.5:1 for the small mono labels (kickers, index
+   numbers). Those get a ground-specific variant instead of dropping the brand
+   colour: lifted on ink, deepened on paper. */
+:root { --band-paper: #F4F1EC; --band-ink: #0A0304; --paper-muted: #6B6560;
+        --paper-line: rgba(10,3,4,.14);
+        --red-on-ink: #FF2D2D; --red-on-paper: #C40000; }
 
 .band { position: relative; }
-.band--paper { background: var(--paper); color: var(--ink); }
-.band--ink { background: var(--ink); color: var(--paper); }
+.band--paper { background: var(--band-paper); color: var(--band-ink); }
+.band--ink { background: var(--band-ink); color: var(--band-paper); }
 /* The tear is drawn in the colour of the band it bites into, so the seam reads
    as one sheet torn away from the other rather than a drawn line. */
 .tear { display: block; width: 100%; height: clamp(22px, 3.2vw, 44px); }
@@ -571,21 +577,21 @@ body {
 /* A tear is filled with the colour of the band it comes FROM, so it reads as
    that sheet ripping into this one. Filling it with its own band's colour would
    make it invisible. */
-.band--paper > .tear { color: var(--ink); }
-.band--ink > .tear { color: var(--paper); }
+.band--paper > .tear { color: var(--band-ink); }
+.band--ink > .tear { color: var(--band-paper); }
 
 .band--paper .kicker { color: var(--red); }
 .band--paper .note, .band--paper .brandcard__meta { color: var(--paper-muted); }
-.band--paper .h2, .band--paper .story { color: var(--ink); }
+.band--paper .h2, .band--paper .story, .band--paper .pullquote { color: var(--band-ink); }
 
 /* Editorial wall: tiles vary in span so the grid reads as a page, not a table. */
 .band--paper .brandcard { background: #FFFFFF; border-color: var(--paper-line);
   box-shadow: 0 1px 0 rgba(10,3,4,.05); }
-.band--paper .brandcard__name { color: var(--ink); }
-.band--paper .brandcard__art { background: var(--paper); }
+.band--paper .brandcard__name { color: var(--band-ink); }
+.band--paper .brandcard__art { background: var(--band-paper); }
 .band--paper .brandcard__go { color: var(--paper-muted); }
 @media (hover: hover) {
-  .band--paper .brandcard:hover .brandcard__go { color: var(--ink); }
+  .band--paper .brandcard:hover .brandcard__go { color: var(--band-ink); }
 }
 
 /* Oversized figures as graphic elements, the way a broadsheet sets a statistic. */
@@ -601,3 +607,13 @@ body {
 .pullquote { max-width: 18ch; font-size: clamp(30px, 5.4vw, 68px); line-height: 1.02;
   letter-spacing: -.04em; margin: 0; }
 .pullquote em { font-style: normal; color: var(--red); }
+
+
+/* ---------- accessible small red labels ---------- */
+.kicker, .brandcard__no, .brandhero__no { color: var(--red-on-ink); }
+.band--paper .kicker, .band--paper .brandcard__no { color: var(--red-on-paper); }
+.brandcard__no { color: var(--red-on-paper); }        /* cards sit on white */
+.band--ink .brandcard__no { color: var(--red-on-ink); }
+.pullquote em { color: var(--red-on-paper); }
+.bigfigure dd .unit { color: var(--red-on-ink); }
+.band--paper .bigfigure dd .unit { color: var(--red-on-paper); }

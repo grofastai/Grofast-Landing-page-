@@ -1,0 +1,68 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const css = readFileSync(new URL('../assets/css/app.css', import.meta.url), 'utf8');
+
+/** Read a custom property's hex value out of the stylesheet. */
+function token(name) {
+  // Parsed by hand rather than by regex: escape sequences do not survive being
+  // written through a shell heredoc, and a mangled \s silently matches nothing.
+  const at = css.indexOf('--' + name + ':');
+  assert.ok(at !== -1, `token --${name} not found in app.css`);
+  const hex = css.slice(at).match(/#[0-9A-Fa-f]{6}/);
+  assert.ok(hex, `token --${name} has no hex value`);
+  return hex[0];
+}
+
+const channel = (c) => (c /= 255) <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+const luminance = (hex) => {
+  const [r, g, b] = [1, 3, 5].map((i) => channel(parseInt(hex.slice(i, i + 2), 16)));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrast = (a, b) => {
+  const [x, y] = [luminance(a), luminance(b)];
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+};
+
+const ink = token('band-ink');
+const paper = token('band-paper');
+const WHITE = '#FFFFFF';
+
+test('body text clears 4.5:1 on both grounds', () => {
+  assert.ok(contrast(paper, ink) >= 4.5, `paper on ink is ${contrast(paper, ink).toFixed(2)}`);
+  assert.ok(contrast(ink, paper) >= 4.5, `ink on paper is ${contrast(ink, paper).toFixed(2)}`);
+});
+
+test('muted text clears 4.5:1 on paper and on white cards', () => {
+  const muted = token('paper-muted');
+  assert.ok(contrast(muted, paper) >= 4.5, `muted on paper is ${contrast(muted, paper).toFixed(2)}`);
+  assert.ok(contrast(muted, WHITE) >= 4.5, `muted on white is ${contrast(muted, WHITE).toFixed(2)}`);
+});
+
+test('small red labels clear 4.5:1 on the ground they are used against', () => {
+  // Brand red alone fails here, which is why ground-specific variants exist.
+  const onInk = token('red-on-ink');
+  const onPaper = token('red-on-paper');
+  assert.ok(contrast(onInk, ink) >= 4.5, `red-on-ink is ${contrast(onInk, ink).toFixed(2)}`);
+  assert.ok(contrast(onPaper, paper) >= 4.5, `red-on-paper is ${contrast(onPaper, paper).toFixed(2)}`);
+  assert.ok(contrast(onPaper, WHITE) >= 4.5, `red-on-paper on white is ${contrast(onPaper, WHITE).toFixed(2)}`);
+});
+
+test('brand red still clears 3:1 for large display text', () => {
+  const red = token('red');
+  assert.ok(contrast(red, ink) >= 3, `brand red on ink is ${contrast(red, ink).toFixed(2)}`);
+  assert.ok(contrast(red, paper) >= 3, `brand red on paper is ${contrast(red, paper).toFixed(2)}`);
+});
+
+test('band tokens do not collide with the page palette', () => {
+  // --ink/--paper are the dark page's own tokens, consumed for body text and
+  // card grounds. The light bands must not redefine them.
+  const roots = css.match(/:root\s*\{[^}]*\}/g) || [];
+  for (const block of roots.slice(1)) {
+    for (const name of ['--ink', '--paper']) {
+      assert.ok(!new RegExp(name + '\s*:').test(block),
+        `a later :root redefines ${name}, silently changing the whole page`);
+    }
+  }
+});
