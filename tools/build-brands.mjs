@@ -2,6 +2,7 @@
 // in index.html. Run: node tools/build-brands.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 import { brands } from './brands.mjs';
+import { tear } from './tear.mjs';
 
 const NL = '\n';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -34,7 +35,7 @@ function page(b, i) {
     // The real value ships in the HTML; JS only counts up to it, so a JS
     // failure still reads correctly.
     const attr = /[0-9]/.test(v) ? ' data-countup="' + esc(v) + '"' : '';
-    return '        <div class="figure reveal"><dt>' + esc(k) + '</dt><dd' + attr + '>' + esc(v) + '</dd></div>';
+    return '        <div class="bigfigure reveal"><dt>' + esc(k) + '</dt><dd' + attr + '>' + esc(v) + '</dd></div>';
   }).join(NL);
 
   const link = b.profile
@@ -62,15 +63,19 @@ function page(b, i) {
     '    <img class="brandhero__logo reveal" src="../assets/img/' + esc(b.logo) + '" alt="" width="140" height="112">',
     '  </section>',
     '',
+    '  <div class="band band--paper">',
+    '    ' + tear('down'),
     '  <section class="act brandstory">',
     '    <p class="kicker reveal">The story</p>',
-    '    <p class="story reveal">' + esc(b.story) + '</p>',
+    '    <p class="pullquote reveal">' + esc(b.story) + '</p>',
     '  </section>',
+    '    ' + tear('up'),
+    '  </div>',
     '',
     b.counter ? counterBlock : '',
     '  <section class="act act--arrival">',
     '    <p class="kicker reveal">The numbers</p>',
-    '    <dl class="figures">',
+    '    <dl class="bigfigures">',
     figures,
     '    </dl>',
     link,
