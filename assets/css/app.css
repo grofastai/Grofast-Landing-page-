@@ -430,6 +430,14 @@ h1, h2, h3, h4 { font-weight: 600; }
   background: linear-gradient(180deg, var(--red), #7A0A16); }
 .brandhero { display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
   min-height: 68vh; justify-content: center; }
+/* On a phone that reserved most of the first screen for a name and a logo,
+   pushing the story — the reason anyone opened the page — below the fold with
+   nothing but black in between. The hero keeps its presence at a third of the
+   viewport and the padding does the rest. */
+@media (max-width: 640px) {
+  .brandhero { min-height: 34vh; }
+  .brandhero .act, .act.brandhero { padding-top: clamp(40px, 7vh, 76px); }
+}
 .brandhero__no { font-family: var(--mono); font-size: 12px; letter-spacing: .3em; color: var(--red); margin: 0; }
 .brandhero__name { margin: 0; font-weight: 600; font-size: clamp(30px, 5vw, 62px); line-height: 1.0;
   letter-spacing: -.035em; max-width: 18ch; }
