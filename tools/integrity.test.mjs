@@ -288,3 +288,12 @@ test('every in-page anchor points at an element that exists', () => {
     }
   }
 });
+
+test('the video beats stay pill-sized inside the pinned stage', () => {
+  // The list lives in a stage a full viewport tall. Without an explicit
+  // alignment a flex row stretches its children, which turned each beat into a
+  // 450px empty capsule — seven of them down the flagship case study.
+  const css = readFileSync(join(ROOT, 'assets', 'css', 'app.css'), 'utf8');
+  const rule = css.match(/\.beats \{[\s\S]*?\}/)[0];
+  assert.match(rule, /align-items: flex-start/);
+});

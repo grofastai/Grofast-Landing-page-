@@ -310,7 +310,12 @@ h1, h2, h3, h4 { font-weight: 600; }
 .stage__count { font-size: clamp(56px, 13vw, 150px); margin: 0; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .stage__label { font-family: var(--mono); font-size: 12px; letter-spacing: .24em; color: var(--muted); margin: 4px 0 0; }
 .stage__arc { width: 100%; height: clamp(120px, 22vh, 200px); display: block; }
-.beats { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0; }
+/* align-items, or the pills stretch. The list sits inside the pinned stage,
+   which is a full viewport tall, and a flex row's default stretch made each
+   beat a 450px empty capsule with a small label at the top — seven of them,
+   reading as a broken layout rather than a row of markers. */
+.beats { list-style: none; display: flex; flex-wrap: wrap; align-items: flex-start;
+  align-content: flex-start; gap: 10px; padding: 0; margin: 0; }
 .beat { border: 1px solid var(--line); border-radius: 99px; padding: 8px 14px; transition: opacity .3s ease, border-color .3s ease; }
 .beat.is-on { opacity: 1; border-color: var(--red); }
 .beats.is-live .beat { opacity: .28; }
