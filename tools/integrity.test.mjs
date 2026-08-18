@@ -253,3 +253,24 @@ test('the client strip stays out of the light band', () => {
   assert.ok(band > 0 && strip > 0, 'band or strip markers missing');
   assert.ok(strip < band, 'the client strip must sit above the light band');
 });
+
+test('the marquee loop is seamless and never pauses', () => {
+  // translateX(-50%) only lands cleanly if each set is exactly its logos plus
+  // one trailing gap. A symmetric left+right padding makes the seam twice as
+  // wide as every other gap, and a hover pause reads as a broken loop.
+  const css = readFileSync(join(ROOT, 'assets', 'css', 'app.css'), 'utf8');
+  const set = css.match(/\.marquee__set \{[\s\S]*?\}/)[0];
+  assert.match(set, /padding: 0 var\(--gap\) 0 0/,
+    'the trailing gap must be on the right only, and equal to the inner gap');
+  assert.match(set, /gap: var\(--gap\)/);
+  assert.doesNotMatch(css, /\.marquee:hover \.marquee__row/,
+    'the strip must not pause on hover');
+});
+
+test('marquee logos are letterboxed, not cropped', () => {
+  // max-width/max-height let a tall logo overflow its box, and the strip's
+  // overflow: hidden then slices the bottom off every one of them.
+  const css = readFileSync(join(ROOT, 'assets', 'css', 'app.css'), 'utf8');
+  const img = css.match(/\.marquee__item img \{[\s\S]*?\}/)[0];
+  assert.match(img, /object-fit: contain/);
+});

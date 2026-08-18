@@ -615,6 +615,12 @@ h1, h2, h3, h4 { font-weight: 600; }
   font-family: var(--mono); font-size: 10px; letter-spacing: .26em;
   text-transform: uppercase; color: var(--muted); }
 .marquee {
+  /* One gap value drives both the spacing inside a set and the trailing gap
+     after it. That is what makes the loop seamless: each set is exactly as
+     wide as its logos plus one trailing gap, so translating the row by half
+     its width lands the second set precisely where the first began, with the
+     same spacing across the seam as everywhere else. */
+  --gap: clamp(16px, 1.8vw, 30px);
   overflow: hidden;
   /* Fades the strip into the page edges so logos enter and leave rather than
      being chopped off at the viewport. */
@@ -622,39 +628,34 @@ h1, h2, h3, h4 { font-weight: 600; }
           mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
 }
 .marquee__row { display: flex; width: max-content; }
-.marquee__set { display: flex; align-items: center; gap: clamp(12px, 1.4vw, 22px);
-  list-style: none; margin: 0; padding: 0 clamp(6px, .7vw, 11px); }
-/* No plate behind the marks, on a black strip. What made the marks vanish
-   here was not the missing plate but the artwork: some ship with a background
-   baked in, and six are drawn in black on transparency. Both are fixed where
-   they belong, in tools/sync-images.mjs, so the markup can stay this simple. */
+.marquee__set { display: flex; align-items: center; gap: var(--gap);
+  list-style: none; margin: 0; padding: 0 var(--gap) 0 0; }
 .marquee__item {
-  flex: 0 0 auto; display: grid; place-items: center;
-  width: clamp(72px, 7.2vw, 104px); height: clamp(50px, 5vw, 70px);
-  transform-origin: center;
-  transition: transform .25s ease-out;
+  flex: 0 0 auto;
+  width: clamp(86px, 8.6vw, 124px); height: clamp(58px, 5.8vw, 82px);
 }
+/* object-fit does the letterboxing. max-width/max-height cannot: the width
+   constraint alone decides the size, and a logo taller than it is wide then
+   overflows its box and gets sliced off at the bottom by the strip's own
+   overflow: hidden. Every logo was losing its lower edge that way. */
 .marquee__item img {
-  max-width: 100%; max-height: 100%; width: auto; height: auto; display: block;
+  width: 100%; height: 100%; object-fit: contain; display: block;
 }
-@media (hover: hover) {
-  .marquee:hover .marquee__row { animation-play-state: paused; }
-  .marquee__item:hover { transform: scale(1.08); }
-}
-/* Only animates once the script confirms it; with no JS the strip is a static
-   row of logos rather than a frozen half-empty duplicate. */
+/* The strip never stops. It used to pause on hover, which reads as a broken
+   loop rather than a feature — you move the pointer over the logos to look at
+   them, which is exactly when it froze. */
 .marquee__row { animation: marquee-slide 52s linear infinite; }
 @keyframes marquee-slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 @media (max-width: 640px) {
-  .marquee__set { gap: 14px; padding: 0 7px; }
-  .marquee__row { animation-duration: 36s; }
+  .marquee { --gap: 16px; }
+  .marquee__row { animation-duration: 38s; }
 }
 @media (prefers-reduced-motion: reduce) {
   .marquee__row { animation: none; }
   .marquee { -webkit-mask-image: none; mask-image: none; }
   .marquee__set:nth-child(2) { display: none; }
-  .marquee__set { flex-wrap: wrap; justify-content: center; gap: 20px; }
+  .marquee__set { flex-wrap: wrap; justify-content: center; gap: 20px; padding: 0; }
   .marquee { overflow: visible; }
 }
 
