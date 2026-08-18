@@ -1,16 +1,35 @@
-// A torn-paper edge between bands. Irregular by design — a regular zigzag reads
-// as a chevron pattern, not a tear.
-const PEAKS = [
-  [0, 26], [58, 12], [104, 30], [163, 16], [212, 34], [268, 9], [330, 27],
-  [386, 15], [441, 32], [498, 11], [556, 29], [612, 18], [668, 35], [727, 13],
-  [781, 28], [840, 10], [896, 31], [953, 17], [1011, 33], [1068, 12], [1124, 27],
-  [1183, 15], [1238, 34], [1296, 11], [1352, 25], [1400, 16], [1440, 30],
-];
+// A torn-paper edge between bands.
+//
+// The first attempt spaced its points evenly and alternated their depth, which
+// renders as a sawtooth — a regular chevron pattern, not a rip. Real torn paper
+// is mostly shallow, unevenly spaced, and occasionally takes a deeper bite. The
+// points below are generated from a fixed seed so the edge is organic but
+// identical on every build (and so both tears on a page can differ).
+function makePoints(seed) {
+  let s = seed;
+  const rnd = () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296;
+  const W = 1440;
+  const pts = [];
+  let x = 0;
+  while (x < W) {
+    const step = rnd() < 0.18 ? 34 + rnd() * 46 : 7 + rnd() * 21;  // mostly short runs
+    x = Math.min(W, x + step);
+    const deep = rnd() < 0.14;
+    const y = deep ? 20 + rnd() * 14 : 4 + rnd() * 13;             // biased shallow
+    pts.push([Math.round(x * 10) / 10, Math.round(y * 10) / 10]);
+  }
+  if (pts[pts.length - 1][0] < W) pts.push([W, 6 + rnd() * 10]);
+  return pts;
+}
+
+const SEEDS = { down: 20260818, up: 98713311 };
 
 export function tear(direction = 'down') {
-  const pts = PEAKS.map(([x, y]) => `L${x},${direction === 'down' ? y : 40 - y}`).join(' ');
+  const pts = makePoints(SEEDS[direction] ?? SEEDS.down)
+    .map(([x, y]) => `L${x},${direction === 'down' ? y : 40 - y}`)
+    .join(' ');
   const d = direction === 'down'
-    ? `M0,0 ${pts} L1440,0 Z`
-    : `M0,40 ${pts} L1440,40 Z`;
+    ? `M0,0 L0,${8} ${pts} L1440,0 Z`
+    : `M0,40 L0,${32} ${pts} L1440,40 Z`;
   return `<svg class="tear tear--${direction}" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>`;
 }

@@ -572,7 +572,7 @@ body {
 .band--ink { background: var(--band-ink); color: var(--band-paper); }
 /* The tear is drawn in the colour of the band it bites into, so the seam reads
    as one sheet torn away from the other rather than a drawn line. */
-.tear { display: block; width: 100%; height: clamp(22px, 3.2vw, 44px); }
+.tear { display: block; width: 100%; height: clamp(15px, 2.2vw, 30px); }
 .tear path { fill: currentColor; }
 /* A tear is filled with the colour of the band it comes FROM, so it reads as
    that sheet ripping into this one. Filling it with its own band's colour would
