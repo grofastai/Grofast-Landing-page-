@@ -7,7 +7,7 @@ was derived from the account name and handle; correct any that are wrong.
 
 | # | Brand | Description | Still needed |
 |---|-------|-------------|--------------|
-| 1 | Crave House | Food and beverage brand. | logo file, what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
+| 1 | Crave House | Food and beverage brand. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
 | 2 | Manohar & Co | Electrical goods retailer. | highest video views |
 | 3 | Evan Styles & Makeover | Salon offering styling and makeover services. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
 | 4 | Aasife Biriyani | Biriyani restaurant in Krishnagiri. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
@@ -42,5 +42,5 @@ Then it is an edit to `tools/brands.mjs` plus `node tools/build-brands.mjs`.
 
 - Brands: 20
 - Complete: 0
-- Missing a logo: 2
+- Missing a logo: 1
 - Missing results story: 19
