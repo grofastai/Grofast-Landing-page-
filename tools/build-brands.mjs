@@ -1,6 +1,6 @@
 // Generates brands/<slug>.html from tools/brands.mjs and rewrites the brand grid
 // in index.html. Run: node tools/build-brands.mjs
-import { readFileSync, writeFileSync, readdirSync, unlinkSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, unlinkSync, existsSync } from 'node:fs';
 import { brands as allBrands } from './brands.mjs';
 
 // Case-study pages and the carousel cover the personal-branding clients only —
@@ -37,6 +37,10 @@ const counterBlock = [
 
 function page(b, i) {
   const no = String(i + 1).padStart(2, '0');
+  const description = b.sample
+    ? 'Grofast Digital brand profile: ' + b.name + ' — ' + b.industry + '. Results are being prepared.'
+    : 'How Grofast Digital helped ' + b.name + ' grow its profile.';
+  const canonical = 'https://grofasttestimonials.vercel.app/brands/' + b.slug + '.html';
   const figures = b.figures.map(([k, v]) => {
     // The real value ships in the HTML; JS only counts up to it, so a JS
     // failure still reads correctly.
@@ -55,12 +59,28 @@ function page(b, i) {
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
     '<title>' + esc(b.name) + ' — Grofast Digital</title>',
-    '<meta name="description" content="' + esc(b.name) + ' — ' + esc(b.industry) + '. How the profile grew.">',
+    '<meta name="description" content="' + esc(description) + '">',
+    '<link rel="canonical" href="' + canonical + '">',
+    '<meta property="og:type" content="website">',
+    '<meta property="og:title" content="' + esc(b.name) + ' | Grofast Digital">',
+    '<meta property="og:description" content="' + esc(description) + '">',
+    '<meta property="og:url" content="' + canonical + '">',
     '<link rel="stylesheet" href="../assets/css/app.css">',
     '</head>',
     '<body class="brandpage">',
+    '<a class="skip-link" href="#main-content">Skip to content</a>',
+    '<header class="site-header site-header--case">',
+    '  <div class="site-header__inner">',
+    '    <a class="site-brand" href="../index.html" aria-label="Grofast Digital home">GROFAST<span>DIGITAL</span></a>',
+    '    <nav class="site-nav" aria-label="Main navigation">',
+    '      <a href="../index.html#featured-proof">Our work</a>',
+    '      <a href="../index.html#act-method">How we work</a>',
+    '      <a href="../index.html#act-ask">Contact</a>',
+    '    </nav>',
+    '  </div>',
+    '</header>',
     '<div class="spine" aria-hidden="true"><span class="spine__fill"></span></div>',
-    '<main>',
+    '<main id="main-content">',
     '  <section class="act brandhero">',
     '    <p class="eyebrow"><a class="back" href="../index.html">← All brands</a></p>' + (b.sample ? sampleBand : ''),
     '    <p class="brandhero__no">' + no + '</p>',
@@ -95,7 +115,7 @@ function page(b, i) {
     '',
     '  <section class="act act--ask">',
     '    <h2 class="h2 reveal">Want this for your business?</h2>',
-    '    <a class="cta" href="mailto:grofastdigital@gmail.com">Get your growth plan</a>',
+    '    <a class="cta" href="mailto:grofastdigital@gmail.com?subject=Growth%20plan%20enquiry">Email Grofast</a>',
     '  </section>',
     '</main>',
     '<script type="module" src="../assets/js/site.js"></script>',
@@ -118,18 +138,27 @@ for (const file of readdirSync('brands')) {
   }
 }
 
+// The brand cards sit on black. Where a mark was too dark to read there,
+// sync-images has written a lightened copy; prefer it, and fall back to the
+// original for every logo that reads on black as drawn.
+const onDark = (logo) => {
+  if (!logo) return logo;
+  const alt = logo.replace('assets/img/main/', 'assets/img/main-dark/');
+  return alt !== logo && existsSync(alt) ? alt : logo;
+};
+
 const cards = brands.map((b) => {
-  const label = b.sample ? 'Coming soon' : esc(b.industry);
+  const label = b.sample ? 'Brand profile' : esc(b.industry);
   return [
     '          <li class="bcard">',
     '            <a class="bcard__link" href="brands/' + b.slug + '.html">',
     '              <span class="bcard__label">' + label + '</span>',
     '              <span class="bcard__art">' + (b.logo
-      ? '<img src="' + esc(b.logo) + '" alt="" loading="lazy" width="150" height="120">'
+      ? '<img src="' + esc(onDark(b.logo)) + '" alt="" loading="lazy" width="150" height="120">'
       : '<span class="monogram">' + esc(b.monogram) + '</span>') + '</span>',
     '              <span class="bcard__name">' + esc(b.name) + '</span>',
-    '              <span class="bcard__desc">' + (b.sample ? 'Story being written.' : esc(b.industry) + ' — the full story.') + '</span>',
-    '              <span class="bcard__cta">View the story</span>',
+    '              <span class="bcard__desc">' + (b.sample ? 'Results profile being prepared.' : esc(b.industry) + ' — verified results.') + '</span>',
+    '              <span class="bcard__cta">' + (b.sample ? 'View brand' : 'View results') + '</span>',
     '            </a>',
     '          </li>',
   ].join(NL);

@@ -8,10 +8,13 @@ import sharp from 'sharp';
 import { lightenForDark } from './on-dark.mjs';
 
 const PAIRS = [
-  // onDark: this set is the only one that runs on black. The main set feeds
-  // the hero cards and the brand cards, both of which are white surfaces, so
-  // a mark that gets lightened for the strip must stay dark there.
-  { from: 'IMAGES/MAIN BRANDS', to: 'assets/img/main', onDark: false },
+  // onDark: the strip runs on black, so its marks are lightened in place.
+  //
+  // The main set is used on both kinds of ground — white hero cards and, now,
+  // dark brand cards — so it cannot be lightened in place. It keeps its dark
+  // artwork and, for the marks that would otherwise disappear, also writes a
+  // lightened copy into assets/img/main-dark for the dark cards to use.
+  { from: 'IMAGES/MAIN BRANDS', to: 'assets/img/main', onDark: false, darkVariants: 'assets/img/main-dark' },
   { from: 'IMAGES/ALL BRANDS LOGO', to: 'assets/img/all', onDark: true },
 ];
 const IMAGE = /\.(png|jpe?g|webp)$/i;
@@ -26,8 +29,10 @@ const normalise = (name) => {
 
 let written = 0;
 const lightened = [];
+const variants = [];
+const wantDark = new Set();
 
-for (const { from, to, onDark } of PAIRS) {
+for (const { from, to, onDark, darkVariants } of PAIRS) {
   if (!existsSync(from)) { console.log('  (no folder ' + from + ' — skipped)'); continue; }
   mkdirSync(to, { recursive: true });
   const want = new Set();
@@ -48,6 +53,18 @@ for (const { from, to, onDark } of PAIRS) {
     // those; the client's files are the client's files, and a plate is a
     // deliberate part of how some of these marks are drawn.
     if (onDark && lightenForDark(data, info.width, info.height)) lightened.push(target);
+
+    if (darkVariants) {
+      const copy = Uint8Array.prototype.slice.call(data);
+      if (lightenForDark(copy, info.width, info.height)) {
+        mkdirSync(darkVariants, { recursive: true });
+        await sharp(copy, { raw: { width: info.width, height: info.height, channels: 4 } })
+          .png({ compressionLevel: 9, palette: true })
+          .toFile(join(darkVariants, target));
+        wantDark.add(target);
+        variants.push(target);
+      }
+    }
     await sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } })
       .png({ compressionLevel: 9, palette: true })
       .toFile(dst);
@@ -61,5 +78,13 @@ for (const { from, to, onDark } of PAIRS) {
 }
 
 console.log('resized ' + written + ' image(s)');
+// A logo that stops needing a light copy must lose the stale one, or the dark
+// cards keep showing a version of a mark that no longer exists.
+if (existsSync('assets/img/main-dark')) {
+  for (const f of readdirSync('assets/img/main-dark').filter((f) => IMAGE.test(f))) {
+    if (!wantDark.has(f)) { rmSync(join('assets/img/main-dark', f)); console.log('  removed stale light copy ' + f); }
+  }
+}
+if (variants.length) console.log('  light copies for dark cards: ' + variants.join(', '));
 if (lightened.length) console.log('  lightened ' + lightened.length
   + ' greyscale mark(s) for the black strip: ' + lightened.join(', '));

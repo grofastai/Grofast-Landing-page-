@@ -20,7 +20,7 @@ const GHOST = '            <div class="gf-card gf-ghost"></div>';
 
 const cell = (f, i) =>
   '            <div class="gf-card"><img id="hero-' + String(i + 1).padStart(2, '0') +
-  '" src="assets/img/main/' + f + '" alt="" loading="lazy" width="150" height="120"></div>';
+  '" src="assets/img/main/' + f + '" alt="" width="150" height="120"></div>';
 
 let n = 0;
 const cols = COLUMNS.map((slots, ci) => [

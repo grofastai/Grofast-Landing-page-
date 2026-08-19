@@ -78,6 +78,27 @@ test('the flagship page carries the verified figures exactly', () => {
   }
 });
 
+test('every client page identifies Grofast and can be shared directly', () => {
+  for (const b of brands.filter((brand) => brand.personalBranding)) {
+    const page = readFileSync(join(ROOT, 'brands', b.slug + '.html'), 'utf8');
+    assert.match(page, /class="site-header site-header--case"/, `${b.name} is missing the Grofast header`);
+    assert.match(page, /id="main-content"/, `${b.name} is missing the main-content target`);
+    assert.match(page, new RegExp('rel="canonical" href="https://grofasttestimonials\\.vercel\\.app/brands/' + b.slug + '\\.html"'),
+      `${b.name} is missing its canonical URL`);
+  }
+});
+
+test('the home page surfaces the finished result before unfinished profiles', () => {
+  const proof = indexHtml.indexOf('id="featured-proof"');
+  const brands = indexHtml.indexOf('id="act-brands"');
+  assert.ok(proof > 0 && proof < brands, 'the published result must appear before the brand profiles');
+  for (const fact of ['1,000', '27,000+', '2.6M', '₹5L+']) {
+    assert.ok(indexHtml.includes(fact), `home page is missing featured proof: ${fact}`);
+  }
+  assert.match(indexHtml, /href="brands\/manohar-electricals\.html"/,
+    'the featured proof must lead to the full Manohar result');
+});
+
 test('the scroll narrative lives on the flagship page with its hooks intact', () => {
   const manohar = readFileSync(join(ROOT, 'brands', 'manohar-electricals.html'), 'utf8');
   assert.ok(manohar.includes('id="counter"'), 'missing #counter');
@@ -125,7 +146,9 @@ test('the index lists every case study and each link resolves to a real page', (
   // The carousel covers personal-branding clients only; ads and promotion
   // clients appear in the logo strip instead of getting a page.
   const studies = brands.filter((b) => b.personalBranding);
-  const hrefs = [...indexHtml.matchAll(/href="(brands\/[^"]+\.html)"/g)].map((m) => m[1]);
+  const carousel = indexHtml.match(/<!-- BRANDS:START -->[\s\S]*?<!-- BRANDS:END -->/);
+  assert.ok(carousel, 'brand carousel markers are missing');
+  const hrefs = [...carousel[0].matchAll(/href="(brands\/[^"]+\.html)"/g)].map((m) => m[1]);
   assert.equal(hrefs.length, studies.length,
     `expected ${studies.length} case-study links, found ${hrefs.length}`);
   for (const href of hrefs) {

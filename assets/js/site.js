@@ -96,5 +96,11 @@ if (track) {
   syncArrows();
 }
 
-// The logo strip runs in full colour, so nothing needs to drive it per frame.
-// The scroll itself is a CSS animation and needs no JavaScript at all.
+// Let visitors pause the decorative moving logo strip when they need a still page.
+const marquee = document.querySelector('.marquee');
+const marqueePause = document.querySelector('.marquee__pause');
+marqueePause?.addEventListener('click', () => {
+  const paused = marquee?.classList.toggle('is-paused');
+  marqueePause.setAttribute('aria-pressed', String(Boolean(paused)));
+  marqueePause.textContent = paused ? 'Resume logo motion' : 'Pause logo motion';
+});

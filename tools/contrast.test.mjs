@@ -72,7 +72,7 @@ test('the hero accent word reads against the hero gradient', () => {
   // measured 1.11:1 — the key word of the headline was invisible, and stayed
   // that way through every screenshot until the page was rendered and sampled.
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  const accent = html.match(/builds <span style="color:(#[0-9A-Fa-f]{6})">/);
+  const accent = html.match(/easier to <span style="color:(#[0-9A-Fa-f]{6})">/);
   assert.ok(accent, 'the hero accent span is missing');
   // The gradient behind the word runs about #BE0002 to #E40000.
   for (const ground of ['#BE0002', '#D20001', '#E40000']) {

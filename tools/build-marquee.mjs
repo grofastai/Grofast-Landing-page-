@@ -16,7 +16,7 @@ const strip = files.map(logo).join('\n');
 const section = [
   '<!-- MARQUEE:START -->',
   '  <section class="marquee-sec" aria-label="Clients we have worked with">',
-  '    <p class="marquee__label">' + files.length + '+ brands grown — ads, personal branding and promotion</p>',
+  '    <p class="marquee__label">' + files.length + ' brands featured here — ads, personal branding and promotion</p>',
   '    <div class="marquee">',
   '      <div class="marquee__row">',
   '        <ul class="marquee__set">',
@@ -27,6 +27,7 @@ const section = [
   '        </ul>',
   '      </div>',
   '    </div>',
+  '    <button class="marquee__pause" type="button" aria-pressed="false">Pause logo motion</button>',
   '  </section>',
   '  <!-- MARQUEE:END -->',
 ].join('\n');
