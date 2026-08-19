@@ -720,37 +720,8 @@ h1, h2, h3, h4 { font-weight: 600; }
    to reserve height above itself for a shape to rise into. */
 .band--light { position: relative; background: var(--band-paper); color: var(--band-ink);
   border-top: 3px solid var(--red); }
-.wallzone { position: relative; }
 .band--light .act { position: relative; z-index: 2; }
 
-/* ---------- signal mesh: the light band's backdrop ----------
-   Two layers now: a network of nodes and links reading as reach being wired
-   up, and a red wash pulling the eye to where the heading starts. The regular
-   dot matrix that sat under both has been removed. Ink and red at low alpha,
-   so none of it competes with the cards below.
-
-   It lives in its own clipped box so it can be masked without clipping the
-   band itself. */
-.meshfield {
-  position: absolute; inset: 0 0 auto; z-index: 0; pointer-events: none;
-  height: clamp(300px, 44vw, 560px); overflow: hidden;
-  /* Fades out downward so the mesh never reaches the cards. */
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 44%, transparent 96%);
-          mask-image: linear-gradient(180deg, #000 0%, #000 44%, transparent 96%);
-}
-.meshfield::after {
-  content: ''; position: absolute; inset: -20% -10% auto; height: 130%;
-  background: radial-gradient(ellipse 46% 62% at 74% 22%, rgba(224,0,0,.055), transparent 68%),
-              radial-gradient(ellipse 40% 54% at 12% 6%, rgba(224,0,0,.035), transparent 70%);
-}
-.mesh { position: absolute; inset: 0; width: 100%; height: 100%; }
-.mesh__links { stroke: var(--band-ink); stroke-width: 1; opacity: .17; }
-.mesh__nodes { fill: var(--band-ink); opacity: .17; }
-.mesh__hot { fill: var(--red-on-paper); opacity: .5; animation: meshPulse 3.8s ease-in-out infinite; }
-@keyframes meshPulse { 0%, 100% { opacity: .18; } 50% { opacity: .62; } }
-@media (prefers-reduced-motion: reduce) {
-  .mesh__hot { animation: none; opacity: .42; }
-}
 .band--light .h2, .band--light .kicker { color: var(--band-ink); }
 .band--light .kicker { color: var(--red-on-paper); }
 .band--light .note { color: var(--paper-muted); }
