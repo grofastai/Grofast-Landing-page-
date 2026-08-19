@@ -80,3 +80,32 @@ test('the hero accent word reads against the hero gradient', () => {
     assert.ok(ratio >= 3, `accent ${accent[1]} on ${ground} is ${ratio.toFixed(2)}, needs 3 for large text`);
   }
 });
+
+test('the videos band keeps its text legible against the red', () => {
+  // A red kicker on a red ground is exactly what made the hero's accent word
+  // unreadable, so this band sets its own pale kicker. Only the brightest stop
+  // matters: that is where text and ground are closest.
+  const band = css.match(/\.band--videos \{[^}]*\}/);
+  assert.ok(band, '.band--videos rule is missing');
+  const stops = [...band[0].matchAll(/#[0-9A-Fa-f]{6}/g)].map((m) => m[0]);
+  assert.ok(stops.length, 'the videos band has no colour stops');
+
+  const kickerRule = css.match(/\.band--videos \.kicker \{[^}]*\}/);
+  assert.ok(kickerRule, 'the videos band must set its own kicker colour');
+  const kicker = kickerRule[0].match(/#[0-9A-Fa-f]{6}/)[0];
+
+  // The muted note is white at 62% over the ground, so blend before measuring.
+  const over = (stop) => {
+    const mix = [0, 1, 2].map((i) =>
+      Math.round(0.62 * 255 + 0.38 * parseInt(stop.slice(1 + i * 2, 3 + i * 2), 16)));
+    return '#' + mix.map((v) => v.toString(16).padStart(2, '0')).join('');
+  };
+
+  for (const stop of stops) {
+    for (const [name, colour] of [['kicker', kicker], ['heading', WHITE], ['note', over(stop)]]) {
+      const ratio = contrast(colour, stop);
+      assert.ok(ratio >= 4.5,
+        `${name} ${colour} on gradient stop ${stop} is ${ratio.toFixed(2)}, needs 4.5`);
+    }
+  }
+});

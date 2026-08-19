@@ -40,6 +40,9 @@ const note = videos.length
 
 const section = [
   '<!-- VIDEOS:START -->',
+  // The band wrapper carries the gradient: .act is a centred 1180px column, so
+  // a background on it would stop at the text edges instead of bleeding.
+  '  <div class="band band--videos">',
   '  <section id="act-videos-wall" class="act act--videos-wall">',
   '    <p class="kicker reveal">In their words</p>',
   '    <h2 class="h2 reveal">Client videos.</h2>',
@@ -48,6 +51,7 @@ const section = [
   tiles,
   '    </ul>',
   '  </section>',
+  '  </div>',
   '  <!-- VIDEOS:END -->',
 ].join(NL);
 

@@ -654,6 +654,15 @@ h1, h2, h3, h4 { font-weight: 600; }
    Vertical tiles, because a client filming on a phone shoots 9:16 and a reel
    dropped into a landscape frame is mostly letterbox. An empty tile reads as a
    slot — numbered, dimmed, dashed — never as a testimonial nobody gave. */
+/* Red into black, lit from the top edge so the heading sits in the brightest
+   part and the tiles fall away into the dark.
+   The band's own kicker goes pale rather than red — the page-wide red kicker
+   on a red ground is the same red-on-red that made the hero's accent word
+   unreadable. With it pale, the top stop can be a real red instead of a dim
+   maroon: #7A0006 is as far as it goes before the muted note text drops under
+   4.5:1 against it. */
+.band--videos { background: radial-gradient(ellipse 100% 78% at 50% 0%, #7A0006 0%, #2A0206 48%, var(--ink) 100%); }
+.band--videos .kicker { color: #F4D7DA; }
 .act--videos-wall { padding-top: clamp(48px, 8vh, 96px); padding-bottom: clamp(48px, 8vh, 96px); }
 .act--videos-wall .note { margin-top: 4px; }
 .vgrid { list-style: none; margin: clamp(30px, 5vh, 52px) 0 0; padding: 0;
