@@ -325,7 +325,13 @@ body {
 .hero-cta--secondary:hover, .hero-cta--secondary:focus-visible { border-color: var(--paper); background: rgba(255,255,255,.1); }
 h1, h2, h3, h4 { font-weight: 600; }
 
-.act { padding: clamp(64px, 12vh, 140px) clamp(16px, 5vw, 64px); max-width: 1180px; margin: 0 auto; }
+/* Matched to the header and the hero, which are both 1440 wide with 40px of
+   padding. The sections were 1180 with 64px, so on a wide screen every heading
+   and card sat 154px inside the logo above it — read as the page having been
+   squeezed rather than as a margin. */
+.act { padding: clamp(64px, 12vh, 140px) clamp(16px, 5vw, 40px); max-width: 1440px; margin: 0 auto; }
+/* Case-study pages keep the narrower measure; their own header matches it. */
+.brandpage .act { max-width: 1180px; }
 .eyebrow, .caption, .scroll-cue, .beat__no, .figure dt {
   font-family: var(--mono); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted);
 }
