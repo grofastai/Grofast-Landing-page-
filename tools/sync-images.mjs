@@ -14,15 +14,21 @@ const PAIRS = [
   // dark brand cards — so it cannot be lightened in place. It keeps its dark
   // artwork and, for the marks that would otherwise disappear, also writes a
   // lightened copy into assets/img/main-dark for the dark cards to use.
-  { from: 'IMAGES/MAIN BRANDS', to: 'assets/img/main', onDark: false, darkVariants: 'assets/img/main-dark' },
-  { from: 'IMAGES/ALL BRANDS LOGO', to: 'assets/img/all', onDark: true },
+  // main renders largest: 200px brand cards and the 140px case-study hero.
+  { from: 'IMAGES/MAIN BRANDS', to: 'assets/img/main', onDark: false, darkVariants: 'assets/img/main-dark', maxWidth: 400 },
+  // all is the scrolling strip only, where a logo is never wider than 124px.
+  { from: 'IMAGES/ALL BRANDS LOGO', to: 'assets/img/all', onDark: true, maxWidth: 260 },
   // Grofast's own mark and the platform icons. Never lightened: the logo is
   // drawn with a white outline that carries it on any ground, and the platform
   // icons are each brand's own colour, which is not ours to alter.
-  { from: 'IMAGES/OUR BRAND ASSEST AND DESIGN', to: 'assets/img/brand', onDark: false },
+  // brand is the 44px header mark and the 48px platform icons.
+  { from: 'IMAGES/OUR BRAND ASSEST AND DESIGN', to: 'assets/img/brand', onDark: false, maxWidth: 200 },
 ];
 const IMAGE = /\.(png|jpe?g|webp)$/i;
-const MAX_W = 400;          // logos never render wider than this
+// Each set gets the width it actually needs at 2x, not one number for all of
+// them. The strip's logos render at 124px and were being shipped at 400 —
+// three times the pixels a retina screen can use, 38 times over.
+const DEFAULT_MAX_W = 400;
 
 const normalise = (name) => {
   const ext = name.slice(name.lastIndexOf('.')).toLowerCase();
@@ -36,7 +42,7 @@ const lightened = [];
 const variants = [];
 const wantDark = new Set();
 
-for (const { from, to, onDark, darkVariants } of PAIRS) {
+for (const { from, to, onDark, darkVariants, maxWidth } of PAIRS) {
   if (!existsSync(from)) { console.log('  (no folder ' + from + ' — skipped)'); continue; }
   mkdirSync(to, { recursive: true });
   const want = new Set();
@@ -50,7 +56,7 @@ for (const { from, to, onDark, darkVariants } of PAIRS) {
     // newer than a source that actually changed, and a stale logo would ship.
     // Fifty-odd images cost about two seconds; correctness is worth more.
     const { data, info } = await sharp(src)
-      .resize({ width: MAX_W, withoutEnlargement: true })
+      .resize({ width: maxWidth || DEFAULT_MAX_W, withoutEnlargement: true })
       .ensureAlpha()
       .raw().toBuffer({ resolveWithObject: true });
     // A logo supplied with a background plate keeps it. We used to strip

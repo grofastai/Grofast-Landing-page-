@@ -17,7 +17,12 @@ Push, and the site rebuilds itself. Nothing else needs touching.
 ## Swapping or adding a logo
 
 Drop the file into `IMAGES/MAIN BRANDS/` and push. Any size — the build resizes
-to 400px wide. Delete a file and it disappears from the site.
+it. Delete a file and it disappears from the site.
+
+Each folder is resized to what it actually needs at 2x, not to one number for
+all of them: 400px for `MAIN BRANDS` (brand cards and the case-study hero),
+260px for `ALL BRANDS LOGO` (the strip never draws a logo wider than 124px),
+200px for the brand assets (a 44px mark and 48px icons).
 
 **The filename is how a logo finds its client.** `MANOHAR & CO .png` matches the
 client named `Manohar & Co`: case, spaces, `&` and punctuation are all ignored.
