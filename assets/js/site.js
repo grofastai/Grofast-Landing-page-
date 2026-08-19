@@ -96,11 +96,3 @@ if (track) {
   syncArrows();
 }
 
-// Let visitors pause the decorative moving logo strip when they need a still page.
-const marquee = document.querySelector('.marquee');
-const marqueePause = document.querySelector('.marquee__pause');
-marqueePause?.addEventListener('click', () => {
-  const paused = marquee?.classList.toggle('is-paused');
-  marqueePause.setAttribute('aria-pressed', String(Boolean(paused)));
-  marqueePause.textContent = paused ? 'Resume logo motion' : 'Pause logo motion';
-});

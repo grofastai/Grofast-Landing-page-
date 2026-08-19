@@ -733,11 +733,6 @@ h1, h2, h3, h4 { font-weight: 600; }
    loop rather than a feature — you move the pointer over the logos to look at
    them, which is exactly when it froze. */
 .marquee__row { animation: marquee-slide 52s linear infinite; }
-.marquee.is-paused .marquee__row { animation-play-state: paused; }
-.marquee__pause { display: block; min-height: 44px; margin: 16px auto 0; padding: 8px 12px;
-  border: 1px solid rgba(255,255,255,.24); border-radius: 99px; background: transparent; color: var(--muted);
-  cursor: pointer; font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
-.marquee__pause:hover, .marquee__pause:focus-visible { border-color: rgba(255,255,255,.7); color: var(--paper); }
 @keyframes marquee-slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 @media (max-width: 640px) {

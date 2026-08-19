@@ -27,7 +27,6 @@ const section = [
   '        </ul>',
   '      </div>',
   '    </div>',
-  '    <button class="marquee__pause" type="button" aria-pressed="false">Pause logo motion</button>',
   '  </section>',
   '  <!-- MARQUEE:END -->',
 ].join('\n');
