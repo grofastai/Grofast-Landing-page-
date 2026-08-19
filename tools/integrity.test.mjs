@@ -398,3 +398,19 @@ test('the process nodes sit exactly on the curve', () => {
       `step ${i + 1} sits at ${x.toFixed(1)},${y.toFixed(1)} but its curve node is at ${cx},${cy}`);
   });
 });
+
+test('no committed image ships without being used', () => {
+  // Eleven logos from the original bundle sat here long after the managed
+  // image folders replaced them — 723KB, committed, and served on every
+  // deploy, referenced by nothing. The generated folders are excluded: those
+  // are rebuilt from IMAGES/ every time and cleaned up by sync-images.
+  const dir = join(ROOT, 'assets', 'img');
+  const used = [...servedHtmlFiles.map((f) => readFileSync(f, 'utf8')),
+    readFileSync(join(ROOT, 'assets', 'css', 'app.css'), 'utf8'),
+    readFileSync(join(ROOT, 'tools', 'brands.mjs'), 'utf8')].join('\n');
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (entry.isDirectory()) continue;
+    assert.ok(used.includes(entry.name),
+      `assets/img/${entry.name} is referenced by nothing — delete it or use it`);
+  }
+});
