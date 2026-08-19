@@ -16,6 +16,10 @@ const PAIRS = [
   // lightened copy into assets/img/main-dark for the dark cards to use.
   { from: 'IMAGES/MAIN BRANDS', to: 'assets/img/main', onDark: false, darkVariants: 'assets/img/main-dark' },
   { from: 'IMAGES/ALL BRANDS LOGO', to: 'assets/img/all', onDark: true },
+  // Grofast's own mark and the platform icons. Never lightened: the logo is
+  // drawn with a white outline that carries it on any ground, and the platform
+  // icons are each brand's own colour, which is not ours to alter.
+  { from: 'IMAGES/OUR BRAND ASSEST AND DESIGN', to: 'assets/img/brand', onDark: false },
 ];
 const IMAGE = /\.(png|jpe?g|webp)$/i;
 const MAX_W = 400;          // logos never render wider than this

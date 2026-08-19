@@ -293,9 +293,24 @@ body {
 .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px;
   min-height: 52px; border-bottom: 1px solid rgba(255,255,255,.16); }
 .site-header--case { max-width: 1180px; }
-.site-brand { color: var(--paper); font-family: var(--sans); font-size: 15px; font-weight: 700;
-  letter-spacing: .08em; text-decoration: none; white-space: nowrap; }
-.site-brand span { color: #FF6B70; font-weight: 500; }
+/* The mark plus a two-line lockup: the name, and the group line under it. The
+   logo carries its own white outline, so it needs no plate on the red hero. */
+.site-brand { display: inline-flex; align-items: center; gap: 12px;
+  color: var(--paper); text-decoration: none; }
+.site-brand__mark { display: block; width: 44px; height: 44px; object-fit: contain; flex: none; }
+.site-brand__words { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.site-brand__name { font-family: var(--sans); font-size: 19px; font-weight: 600;
+  letter-spacing: -.01em; line-height: 1; }
+.site-brand__sub { font-family: var(--mono); font-size: 9px; letter-spacing: .14em;
+  text-transform: uppercase; color: #F0B9BC; line-height: 1.2; white-space: nowrap; }
+@media (max-width: 520px) {
+  /* The group line is the first thing to go: the mark and the name carry the
+     identity on their own, and three words of 9px type across a phone header
+     crowds out the navigation beside it. */
+  .site-brand__sub { display: none; }
+  .site-brand__mark { width: 36px; height: 36px; }
+  .site-brand__name { font-size: 17px; }
+}
 .site-nav { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 30px); }
 .site-nav a { min-height: 44px; display: inline-flex; align-items: center; color: rgba(255,255,255,.76);
   font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; }
@@ -649,6 +664,20 @@ h1, h2, h3, h4 { font-weight: 600; }
 .brandhero__logo--mono { display: grid; place-items: center; width: 140px; height: 112px;
   margin: 18px 0 0; padding: 0; background: var(--paper); border-radius: 14px;
   font-family: var(--mono); font-size: 34px; color: var(--band-ink); }
+
+/* ---------- platform marks ----------
+   Grofast's own asset set, at the foot of the page. Each icon keeps its
+   platform's colours: they are other companies' marks, not ours to restyle.
+   The alt text names the platform, so the row is a list and not decoration to
+   a screen reader. */
+.platforms__label { margin: clamp(34px, 5vh, 54px) 0 14px;
+  font-family: var(--mono); font-size: 10px; letter-spacing: .26em;
+  text-transform: uppercase; color: var(--muted); }
+.platforms { list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; align-items: center; gap: clamp(14px, 2vw, 26px); }
+.platforms img { display: block; width: clamp(34px, 3.4vw, 48px); height: auto;
+  filter: saturate(.92); transition: transform .25s ease; }
+@media (hover: hover) { .platforms img:hover { transform: translateY(-3px) scale(1.06); } }
 
 /* ---------- how we work: a curved process track ----------
    The line, the nodes and the copy all read off one 1200x430 coordinate space.
