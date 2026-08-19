@@ -88,15 +88,19 @@ test('every client page identifies Grofast and can be shared directly', () => {
   }
 });
 
-test('the home page surfaces the finished result before unfinished profiles', () => {
-  const proof = indexHtml.indexOf('id="featured-proof"');
-  const brands = indexHtml.indexOf('id="act-brands"');
-  assert.ok(proof > 0 && proof < brands, 'the published result must appear before the brand profiles');
-  for (const fact of ['1,000', '27,000+', '2.6M', '₹5L+']) {
-    assert.ok(indexHtml.includes(fact), `home page is missing featured proof: ${fact}`);
+test('the home page runs hero, logos, brands, videos, method, ask', () => {
+  // The order was specified directly. Sections have been moved and removed on
+  // this page repeatedly, and each move risks silently reshuffling the rest.
+  const order = ['MARQUEE:START', 'id="act-brands"', 'id="act-videos-wall"',
+    'id="act-method"', 'id="act-ask"'];
+  let last = indexHtml.indexOf('gf-hero-sec');
+  assert.ok(last > 0, 'the hero is missing');
+  for (const marker of order) {
+    const at = indexHtml.indexOf(marker);
+    assert.ok(at > 0, `home page is missing ${marker}`);
+    assert.ok(at > last, `${marker} is out of order on the home page`);
+    last = at;
   }
-  assert.match(indexHtml, /href="brands\/manohar-electricals\.html"/,
-    'the featured proof must lead to the full Manohar result');
 });
 
 test('the scroll narrative lives on the flagship page with its hooks intact', () => {

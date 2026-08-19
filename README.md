@@ -80,6 +80,13 @@ carries a "Results not published yet" band.
 
 Order in the file is the order on the page: newest client first.
 
+## Client videos
+
+The home page has a section for clients speaking on camera, between the brand
+cards and "How we work". It currently carries only a heading and a line saying
+the videos are being filmed, because none have been supplied. Send the video
+files or their Instagram links and they go in there.
+
 `CONTENT-NEEDED.md` lists exactly what is still missing, per client. It is
 generated, so it can never disagree with the data.
 
