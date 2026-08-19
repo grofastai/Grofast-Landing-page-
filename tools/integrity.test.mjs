@@ -348,3 +348,24 @@ test('every cross-page anchor points at an element that exists', () => {
     }
   }
 });
+
+test('video placeholders never pose as testimonials', () => {
+  // A placeholder is a slot. It carries its number and the fact that it is
+  // waiting — never a client name, a quote, or a link that goes nowhere.
+  const section = indexHtml.match(/<!-- VIDEOS:START -->[\s\S]*?<!-- VIDEOS:END -->/);
+  assert.ok(section, 'the videos section is missing');
+  const empties = [...section[0].matchAll(/<li class="vcard vcard--empty">[\s\S]*?<\/li>/g)];
+  for (const [tile] of empties) {
+    assert.doesNotMatch(tile, /<a\b/, 'an empty video tile must not be a link');
+    // Text only: attribute delimiters are quotes too, and matching those made
+    // this check fail on markup rather than on content.
+    const text = tile.replace(/<[^>]*>/g, ' ');
+    assert.doesNotMatch(text, /["“”']/, 'an empty video tile must not carry a quote');
+    assert.match(tile, /Awaiting client video/, 'an empty video tile must say it is waiting');
+  }
+  const named = brands.map((b) => b.name).filter((n) => section[0].includes(n));
+  if (empties.length) {
+    assert.equal(named.length, 0,
+      `placeholders must not name a client: ${named.join(', ')}`);
+  }
+});

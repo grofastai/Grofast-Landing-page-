@@ -651,11 +651,49 @@ h1, h2, h3, h4 { font-weight: 600; }
   font-family: var(--mono); font-size: 34px; color: var(--band-ink); }
 
 /* ---------- client videos ----------
-   The slot for clients speaking on camera. It carries a heading and an honest
-   line while the videos are being filmed and approved, in the same way an
-   unfinished brand card says so rather than looking finished. */
+   Vertical tiles, because a client filming on a phone shoots 9:16 and a reel
+   dropped into a landscape frame is mostly letterbox. An empty tile reads as a
+   slot — numbered, dimmed, dashed — never as a testimonial nobody gave. */
 .act--videos-wall { padding-top: clamp(48px, 8vh, 96px); padding-bottom: clamp(48px, 8vh, 96px); }
 .act--videos-wall .note { margin-top: 4px; }
+.vgrid { list-style: none; margin: clamp(30px, 5vh, 52px) 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 26px); }
+.vcard { min-width: 0; }
+.vcard__frame {
+  position: relative; display: grid; place-items: center; overflow: hidden;
+  aspect-ratio: 9 / 16; border-radius: 16px;
+  background: linear-gradient(165deg, #171717, #0C0C0C);
+  border: 1px solid var(--line);
+}
+.vcard__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* A triangle drawn with borders — no icon file, and it inherits colour. */
+.vcard__play {
+  position: relative; z-index: 1; width: 0; height: 0;
+  border-style: solid; border-width: 13px 0 13px 21px;
+  border-color: transparent transparent transparent rgba(255,255,255,.82);
+  filter: drop-shadow(0 2px 10px rgba(0,0,0,.5));
+}
+.vcard__slot {
+  position: absolute; top: 12px; left: 14px; z-index: 1;
+  font-family: var(--mono); font-size: 10px; letter-spacing: .22em; color: var(--red-on-ink);
+}
+.vcard__meta {
+  display: block; margin: 12px 2px 0;
+  font-family: var(--mono); font-size: 10px; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--muted);
+}
+.vcard--empty .vcard__frame { border-style: dashed; border-color: rgba(255,255,255,.22); }
+.vcard--empty .vcard__play { border-left-color: rgba(255,255,255,.30); }
+.vcard__link { display: block; text-decoration: none; color: inherit; }
+@media (hover: hover) {
+  .vcard__link:hover .vcard__frame, .vcard__link:focus-visible .vcard__frame {
+    border-color: var(--red); transform: translateY(-4px);
+  }
+  .vcard__frame { transition: transform .3s cubic-bezier(.2,.7,.2,1), border-color .3s ease; }
+  .vcard__link:hover .vcard__meta { color: var(--paper); }
+}
+@media (max-width: 900px) { .vgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .vgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
 
 /* ---------- auto-scrolling client strip ---------- */
 .marquee-sec { padding: clamp(30px, 5vh, 54px) 0 clamp(30px, 5vh, 52px); }
