@@ -369,3 +369,32 @@ test('video placeholders never pose as testimonials', () => {
       `placeholders must not name a client: ${named.join(', ')}`);
   }
 });
+
+test('the process nodes sit exactly on the curve', () => {
+  // The line is an SVG path and the steps are HTML positioned over it as
+  // percentages. Nothing links them but arithmetic, so an edit to one is
+  // silently wrong until someone looks at the page. This checks the maths.
+  const svg = indexHtml.match(/<svg class="process__curve" viewBox="0 0 (\d+) (\d+)"[\s\S]*?d="([^"]+)"/);
+  assert.ok(svg, 'the process curve is missing');
+  const [, vbW, vbH, d] = svg;
+
+  // Every cubic segment's endpoint is a node the copy hangs from, except the
+  // last, which runs the line off the right edge. A cubic carries three pairs
+  // and the endpoint is the third, so take the last two numbers of each C.
+  const ends = [...d.matchAll(/C([^C]+)/g)].map((m) => {
+    const n = m[1].match(/-?[\d.]+/g).map(Number);
+    return [n[n.length - 2], n[n.length - 1]];
+  });
+  assert.ok(ends.length >= 2, `expected curve segments, parsed ${ends.length}`);
+
+  const steps = [...indexHtml.matchAll(/<li class="pstep" style="--x:([\d.]+)%;--y:([\d.]+)%"/g)]
+    .map((m) => [Number(m[1]) / 100 * Number(vbW), Number(m[2]) / 100 * Number(vbH)]);
+  assert.equal(steps.length, ends.length - 1,
+    `${steps.length} steps but ${ends.length - 1} curve nodes before the run-off`);
+
+  steps.forEach(([x, y], i) => {
+    const [cx, cy] = ends[i];
+    assert.ok(Math.abs(x - cx) < 0.6 && Math.abs(y - cy) < 0.6,
+      `step ${i + 1} sits at ${x.toFixed(1)},${y.toFixed(1)} but its curve node is at ${cx},${cy}`);
+  });
+});

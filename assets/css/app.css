@@ -650,6 +650,70 @@ h1, h2, h3, h4 { font-weight: 600; }
   margin: 18px 0 0; padding: 0; background: var(--paper); border-radius: 14px;
   font-family: var(--mono); font-size: 34px; color: var(--band-ink); }
 
+/* ---------- how we work: a curved process track ----------
+   The line, the nodes and the copy all read off one 1200x430 coordinate space.
+   The SVG scales with the container at a fixed aspect ratio, and the step list
+   is laid over it at the same ratio, so a node's percentage position lands
+   exactly on the point of the curve it belongs to. Move a node in the path and
+   the same numbers move it in the markup — they cannot drift apart. */
+.band--process { background: var(--band-paper); color: var(--band-ink); }
+.band--process .h2, .band--process .pstep__title { color: var(--band-ink); }
+.band--process .kicker { color: var(--red-on-paper); }
+.band--process .note, .band--process .pstep__body { color: var(--paper-muted); }
+
+.process__intro { max-width: 34ch; }
+.process__intro .h2 { margin: 8px 0 16px; }
+.process__intro .note { margin: 0 0 26px; }
+.process__intro .cta { display: inline-flex; align-items: center; min-height: 44px;
+  padding: 13px 26px; border-radius: 99px; background: var(--red); color: #FFFFFF;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+  text-decoration: none; transition: background .25s ease, transform .25s ease; }
+.process__intro .cta:hover { background: #A80000; transform: translateY(-2px); }
+
+.process__track { position: relative; margin-top: clamp(-40px, -3vw, 0px); }
+.process__curve { display: block; width: 100%; height: auto; overflow: visible; }
+.process__steps { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none;
+  aspect-ratio: 1200 / 430; }
+.pstep { position: absolute; left: var(--x); top: var(--y); width: min(25ch, 26%); }
+/* The node sits on the curve; the copy hangs below it. */
+.pstep__dot {
+  position: absolute; left: -13px; top: -13px; width: 26px; height: 26px;
+  display: block; border-radius: 50%; background: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(10,3,4,.16);
+}
+.pstep__dot::after {
+  content: ''; position: absolute; inset: 8px; border-radius: 50%; background: #B9B9B9;
+}
+/* No z-index: -1 here. The band paints a background, so a negative index sends
+   the numeral behind it and it disappears entirely. The numeral stays at the
+   base of the step's own stacking order and the text is lifted above it. */
+.pstep__no {
+  position: absolute; left: 30px; top: -132px;
+  font-size: 172px; font-weight: 600; line-height: 1; letter-spacing: -.06em;
+  color: rgba(10,3,4,.07); pointer-events: none;
+}
+.pstep__title { position: relative; z-index: 1; margin: 34px 0 8px; font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+.pstep__body { position: relative; z-index: 1; margin: 0; font-size: 14px; line-height: 1.6; }
+
+@media (min-width: 1000px) {
+  /* The intro sits in the corner the curve leaves empty. */
+  .process { position: relative; }
+  .process__intro { position: relative; z-index: 2; }
+  .process__track { margin-top: -190px; }
+}
+
+/* Below the point where a curve stops being readable it becomes a plain
+   vertical list — a rail with the same nodes, in order, one per row. */
+@media (max-width: 999px) {
+  .process__curve { display: none; }
+  .process__steps { position: static; aspect-ratio: auto; display: grid; gap: 30px;
+    margin-top: 38px; padding-left: 30px; border-left: 3px solid var(--red); }
+  .pstep { position: relative; left: auto; top: auto; width: auto; }
+  .pstep__dot { left: -43px; top: 2px; }
+  .pstep__no { position: static; display: block; font-size: 34px; color: rgba(10,3,4,.16); }
+  .pstep__title { margin: 2px 0 6px; }
+}
+
 /* ---------- client videos ----------
    Vertical tiles, because a client filming on a phone shoots 9:16 and a reel
    dropped into a landscape frame is mostly letterbox. An empty tile reads as a
