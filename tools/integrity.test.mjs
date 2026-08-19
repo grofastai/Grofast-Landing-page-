@@ -320,3 +320,27 @@ test('the video beats stay pill-sized inside the pinned stage', () => {
   const rule = css.match(/\.beats \{[\s\S]*?\}/)[0];
   assert.match(rule, /align-items: flex-start/);
 });
+
+test('every cross-page anchor points at an element that exists', () => {
+  // The brand pages link back into the home page's sections — 45 links across
+  // the fifteen of them. The same-page check cannot see these, and two dead
+  // buttons have already shipped on this site once.
+  const targets = new Map();
+  for (const file of servedHtmlFiles) {
+    targets.set(relative(ROOT, file).split(sep).join('/'),
+      new Set([...readFileSync(file, 'utf8').matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])));
+  }
+  for (const file of servedHtmlFiles) {
+    const from = relative(ROOT, file).split(sep).join('/');
+    const dir = from.includes('/') ? from.slice(0, from.lastIndexOf('/')) : '';
+    const html = readFileSync(file, 'utf8');
+    for (const [, href, id] of html.matchAll(/href="([^"#]+\.html)#([^"]+)"/g)) {
+      const resolved = href.startsWith('../')
+        ? href.slice(3)
+        : (dir ? dir + '/' + href : href);
+      const ids = targets.get(resolved);
+      assert.ok(ids, `${from} links to ${href}, which is not a page in this site`);
+      assert.ok(ids.has(id), `${from} links to ${href}#${id}, but that page has no such id`);
+    }
+  }
+});

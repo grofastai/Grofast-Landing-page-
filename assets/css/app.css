@@ -654,7 +654,9 @@ h1, h2, h3, h4 { font-weight: 600; }
 
 /* ---------- auto-scrolling client strip ---------- */
 .marquee-sec { padding: clamp(30px, 5vh, 54px) 0 clamp(30px, 5vh, 52px); }
-.marquee__label { margin: 0 0 18px; text-align: center;
+/* The gutter the rest of the page uses. Without it this line ran edge to edge
+   on a phone — it wraps to two lines there and both touched the screen. */
+.marquee__label { margin: 0 0 18px; padding: 0 clamp(16px, 5vw, 64px); text-align: center;
   font-family: var(--mono); font-size: 10px; letter-spacing: .26em;
   text-transform: uppercase; color: var(--muted); }
 .marquee {
