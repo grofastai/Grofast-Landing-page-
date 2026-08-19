@@ -625,7 +625,12 @@ h1, h2, h3, h4 { font-weight: 600; }
   background: #101010; border-color: rgba(255,255,255,.10); color: var(--band-paper);
   box-shadow: 0 10px 26px rgba(10,3,4,.16);
 }
-.band--light .bcard__art { background: none; padding: 4px 6px 0; border-radius: 0; }
+/* A white square behind every mark. It is what lets a logo drawn for print sit
+   on a black card at all — and squaring it means a wide logo and a tall one
+   occupy the same block, so a row of cards reads as a row. */
+.band--light .bcard__art { background: #FFFFFF; border-radius: 14px; padding: 16px;
+  aspect-ratio: 1 / 1; }
+.band--light .bcard__art img { height: 100%; aspect-ratio: auto; }
 .band--light .bcard__label { color: var(--red-on-ink); }
 .band--light .bcard__desc { color: var(--muted); }
 .band--light .monogram { color: var(--band-paper); }

@@ -144,15 +144,6 @@ for (const file of readdirSync('brands')) {
   }
 }
 
-// The brand cards sit on black. Where a mark was too dark to read there,
-// sync-images has written a lightened copy; prefer it, and fall back to the
-// original for every logo that reads on black as drawn.
-const onDark = (logo) => {
-  if (!logo) return logo;
-  const alt = logo.replace('assets/img/main/', 'assets/img/main-dark/');
-  return alt !== logo && existsSync(alt) ? alt : logo;
-};
-
 const cards = brands.map((b) => {
   const label = b.sample ? 'Brand profile' : esc(b.industry);
   return [
@@ -160,7 +151,7 @@ const cards = brands.map((b) => {
     '            <a class="bcard__link" href="brands/' + b.slug + '.html">',
     '              <span class="bcard__label">' + label + '</span>',
     '              <span class="bcard__art">' + (b.logo
-      ? '<img src="' + esc(onDark(b.logo)) + '" alt="" loading="lazy" width="150" height="120">'
+      ? '<img src="' + esc(b.logo) + '" alt="" loading="lazy" width="150" height="120">'
       : '<span class="monogram">' + esc(b.monogram) + '</span>') + '</span>',
     '              <span class="bcard__name">' + esc(b.name) + '</span>',
     '              <span class="bcard__desc">' + (b.sample ? 'Results profile being prepared.' : esc(b.industry) + ' — verified results.') + '</span>',

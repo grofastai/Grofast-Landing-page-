@@ -15,7 +15,7 @@ const PAIRS = [
   // artwork and, for the marks that would otherwise disappear, also writes a
   // lightened copy into assets/img/main-dark for the dark cards to use.
   // main renders largest: 200px brand cards and the 140px case-study hero.
-  { from: 'IMAGES/MAIN BRANDS', to: 'assets/img/main', onDark: false, darkVariants: 'assets/img/main-dark', maxWidth: 400 },
+  { from: 'IMAGES/MAIN BRANDS', to: 'assets/img/main', onDark: false, maxWidth: 400 },
   // all is the scrolling strip only, where a logo is never wider than 124px.
   { from: 'IMAGES/ALL BRANDS LOGO', to: 'assets/img/all', onDark: true, maxWidth: 260 },
   // Grofast's own mark and the platform icons. Never lightened: the logo is
@@ -39,10 +39,8 @@ const normalise = (name) => {
 
 let written = 0;
 const lightened = [];
-const variants = [];
-const wantDark = new Set();
 
-for (const { from, to, onDark, darkVariants, maxWidth } of PAIRS) {
+for (const { from, to, onDark, maxWidth } of PAIRS) {
   if (!existsSync(from)) { console.log('  (no folder ' + from + ' — skipped)'); continue; }
   mkdirSync(to, { recursive: true });
   const want = new Set();
@@ -64,17 +62,6 @@ for (const { from, to, onDark, darkVariants, maxWidth } of PAIRS) {
     // deliberate part of how some of these marks are drawn.
     if (onDark && lightenForDark(data, info.width, info.height)) lightened.push(target);
 
-    if (darkVariants) {
-      const copy = Uint8Array.prototype.slice.call(data);
-      if (lightenForDark(copy, info.width, info.height)) {
-        mkdirSync(darkVariants, { recursive: true });
-        await sharp(copy, { raw: { width: info.width, height: info.height, channels: 4 } })
-          .png({ compressionLevel: 9, palette: true })
-          .toFile(join(darkVariants, target));
-        wantDark.add(target);
-        variants.push(target);
-      }
-    }
     await sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } })
       .png({ compressionLevel: 9, palette: true })
       .toFile(dst);
@@ -88,13 +75,5 @@ for (const { from, to, onDark, darkVariants, maxWidth } of PAIRS) {
 }
 
 console.log('resized ' + written + ' image(s)');
-// A logo that stops needing a light copy must lose the stale one, or the dark
-// cards keep showing a version of a mark that no longer exists.
-if (existsSync('assets/img/main-dark')) {
-  for (const f of readdirSync('assets/img/main-dark').filter((f) => IMAGE.test(f))) {
-    if (!wantDark.has(f)) { rmSync(join('assets/img/main-dark', f)); console.log('  removed stale light copy ' + f); }
-  }
-}
-if (variants.length) console.log('  light copies for dark cards: ' + variants.join(', '));
 if (lightened.length) console.log('  lightened ' + lightened.length
   + ' greyscale mark(s) for the black strip: ' + lightened.join(', '));
