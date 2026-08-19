@@ -602,16 +602,16 @@ h1, h2, h3, h4 { font-weight: 600; }
    the reference does. No plate behind the mark: where a logo was too dark to
    read on black, sync-images has written a lightened copy and the generator
    points the card at that instead. Two of the eighteen needed one. */
-.band--cloud .bcard__link {
+.band--light .bcard__link {
   background: #101010; border-color: rgba(255,255,255,.10); color: var(--band-paper);
   box-shadow: 0 10px 26px rgba(10,3,4,.16);
 }
-.band--cloud .bcard__art { background: none; padding: 4px 6px 0; border-radius: 0; }
-.band--cloud .bcard__label { color: var(--red-on-ink); }
-.band--cloud .bcard__desc { color: var(--muted); }
-.band--cloud .monogram { color: var(--band-paper); }
+.band--light .bcard__art { background: none; padding: 4px 6px 0; border-radius: 0; }
+.band--light .bcard__label { color: var(--red-on-ink); }
+.band--light .bcard__desc { color: var(--muted); }
+.band--light .monogram { color: var(--band-paper); }
 @media (hover: hover) {
-  .band--cloud .bcard__link:hover, .band--cloud .bcard__link:focus-visible {
+  .band--light .bcard__link:hover, .band--light .bcard__link:focus-visible {
     background: #171717; border-color: rgba(255,255,255,.26);
     box-shadow: 0 18px 34px rgba(10,3,4,.24);
   }
@@ -714,44 +714,29 @@ h1, h2, h3, h4 { font-weight: 600; }
 }
 
 /* ---------- cloud-edged light band ---------- */
-.band--cloud { position: relative; background: var(--band-paper); color: var(--band-ink);
-  /* Reserves exactly the cloud's height above the band, so the puffs rise into
-     the page's own black rather than overlapping the hero's rounded corner. */
-  margin-top: clamp(34px, 4.4vw, 64px); }
-/* The cloud is filled with the light band's own colour and sits at its top, so
-   the puffs rise into the black section above it. */
-/* Absolute, not a negative margin. As the band's first in-flow child with no
-   padding or border above it, the cloud's negative top margin collapsed
-   through the parent: the band simply started higher and painted its own paper
-   across the full 60px, so the puffs were invisible and the transition
-   rendered as a straight line. Taking the cloud out of flow puts it above the
-   band's background box, where it can draw onto the section behind it. */
-.cloud { position: absolute; left: 0; bottom: 100%; z-index: 1;
-  display: block; width: 100%; height: clamp(34px, 4.4vw, 64px); margin: 0; }
-.cloud path { fill: var(--band-paper); }
+/* A straight edge with a red keyline, in place of the cloud. The band simply
+   begins; the rule marks the change of ground and picks up the brand colour
+   where the two sections meet. Nothing overhangs, so the band no longer needs
+   to reserve height above itself for a shape to rise into. */
+.band--light { position: relative; background: var(--band-paper); color: var(--band-ink);
+  border-top: 3px solid var(--red); }
 .wallzone { position: relative; }
-.band--cloud .act { position: relative; z-index: 2; }
+.band--light .act { position: relative; z-index: 2; }
 
 /* ---------- signal mesh: the light band's backdrop ----------
-   Three layers doing three jobs. A dot matrix reads as data; a network of
-   nodes and links reads as reach being wired up; a red wash pulls the eye to
-   where the heading starts. All of it is ink and red at low alpha, so it
-   never competes with the cards below.
+   Two layers now: a network of nodes and links reading as reach being wired
+   up, and a red wash pulling the eye to where the heading starts. The regular
+   dot matrix that sat under both has been removed. Ink and red at low alpha,
+   so none of it competes with the cards below.
 
-   It lives in its own clipped box rather than on the band, because the band
-   cannot take overflow: hidden — the cloud edge above it is drawn with a
-   negative margin and would be cut off. */
+   It lives in its own clipped box so it can be masked without clipping the
+   band itself. */
 .meshfield {
   position: absolute; inset: 0 0 auto; z-index: 0; pointer-events: none;
   height: clamp(300px, 44vw, 560px); overflow: hidden;
   /* Fades out downward so the mesh never reaches the cards. */
   -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 44%, transparent 96%);
           mask-image: linear-gradient(180deg, #000 0%, #000 44%, transparent 96%);
-}
-.meshfield::before {
-  content: ''; position: absolute; inset: 0;
-  background-image: radial-gradient(circle at center, rgba(10,3,4,.085) 1.1px, transparent 1.3px);
-  background-size: 26px 26px;
 }
 .meshfield::after {
   content: ''; position: absolute; inset: -20% -10% auto; height: 130%;
@@ -766,9 +751,9 @@ h1, h2, h3, h4 { font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   .mesh__hot { animation: none; opacity: .42; }
 }
-.band--cloud .h2, .band--cloud .kicker { color: var(--band-ink); }
-.band--cloud .kicker { color: var(--red-on-paper); }
-.band--cloud .note { color: var(--paper-muted); }
+.band--light .h2, .band--light .kicker { color: var(--band-ink); }
+.band--light .kicker { color: var(--red-on-paper); }
+.band--light .note { color: var(--paper-muted); }
 
 /* One finished result earns attention before visitors browse the wider client list. */
 .featured-proof { padding-bottom: clamp(20px, 4vw, 48px); }
@@ -785,7 +770,7 @@ h1, h2, h3, h4 { font-weight: 600; }
 .proof-card__figures dt { color: rgba(255,255,255,.58); font-family: var(--mono); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; }
 .proof-card__figures dd { margin: 6px 0 0; color: var(--paper); font-size: clamp(24px, 3vw, 40px); font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
 /* Cards stay dark so they lift off the light ground, as in the reference. */
-.band--cloud .carousel__nav { background: rgba(20,20,20,.92); color: #FFFFFF;
+.band--light .carousel__nav { background: rgba(20,20,20,.92); color: #FFFFFF;
   border-color: rgba(0,0,0,.18); }
 
 /* Metrics carry the brand page, so they are set larger than the name. */

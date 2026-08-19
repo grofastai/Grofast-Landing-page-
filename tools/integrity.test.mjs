@@ -270,8 +270,8 @@ test('every @font-face resolves and no font file is unreferenced', () => {
 test('the client strip stays out of the light band', () => {
   // The strip runs on black. It was briefly moved inside the light band to
   // rescue the dark logos; the logos are now fixed in the image pipeline
-  // instead, so the strip belongs back on the dark page above the cloud edge.
-  const band = indexHtml.indexOf('<div class="band band--cloud">');
+  // instead, so the strip belongs back on the dark page above the light band.
+  const band = indexHtml.indexOf('<div class="band band--light">');
   const strip = indexHtml.indexOf('<!-- MARQUEE:START -->');
   assert.ok(band > 0 && strip > 0, 'band or strip markers missing');
   assert.ok(strip < band, 'the client strip must sit above the light band');
