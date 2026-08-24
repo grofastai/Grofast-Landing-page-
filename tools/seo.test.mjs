@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
+import { brands } from './brands.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const ORIGIN = 'https://grofasttestimonials.vercel.app';
@@ -127,6 +128,26 @@ test('every FAQ answer in the markup is visible on the page', () => {
   }
 });
 
+test('any client figure quoted in the FAQ is the figure the roster holds', () => {
+  // The FAQ quotes Manohar's numbers as its proof, and the roster is where
+  // those numbers are actually maintained. They have already drifted apart
+  // once, the moment the roster was corrected — which put a stale claim into
+  // both the visible copy and the structured data, where it is quotable.
+  // The roster stores figures as card labels — "₹5L+" fits a 19px slot. Prose
+  // spells that as "₹5 lakh", so a metric is satisfied by either form. What is
+  // not allowed is a number the roster no longer holds.
+  const forms = (v) => [v, v.replace(/\+$/, ''), v.replace(/L\+?$/, ' lakh')];
+  const answers = node('FAQPage').mainEntity.map((q) => q.acceptedAnswer.text).join(' ');
+  for (const b of brands) {
+    if (!answers.includes(b.name)) continue;
+    for (const [key, value] of Object.entries(b.metrics)) {
+      if (!value) continue;
+      assert.ok(forms(value).some((f) => answers.includes(f)),
+        `the FAQ cites ${b.name} but not its current ${key} of ${value} — the roster was changed and the copy was not`);
+    }
+  }
+});
+
 test('no FAQ answer opens with a pronoun', () => {
   // An answer is lifted away from this page and quoted on its own. "We shoot
   // in Tamil" identifies nobody once that happens; the entity has to be inside
@@ -162,6 +183,29 @@ test('nothing robots.txt blocks is a page we then ask to have indexed', () => {
   for (const path of blocked) {
     assert.ok(!sitemap.includes('<loc>' + ORIGIN + path),
       `${path} is disallowed in robots.txt but listed in the sitemap`);
+  }
+});
+
+test('every absolute url on the page names one origin', () => {
+  // Thirteen URLs in the head carry the host: the canonical, og:url, two
+  // images, and six @id/url/publisher fields in the JSON-LD. The day the site
+  // moves to proof.grofastdigital.com they all change together, and a
+  // find-and-replace that misses one leaves the canonical on the new host with
+  // an og:url on the old — the two-entity problem the move exists to end.
+  // Until then this holds them all on the current host.
+  const absolute = [...html.matchAll(/https:\/\/([a-z0-9.-]*grofast[a-z0-9.-]*)/gi)]
+    .map((m) => m[1]);
+  assert.ok(absolute.length > 5, 'expected the canonical, OG and JSON-LD urls');
+  for (const host of new Set(absolute)) {
+    // www.grofastdigital.com is the brand's own site, linked to on purpose.
+    assert.ok(host === new URL(ORIGIN).host || host === 'www.grofastdigital.com',
+      `index.html points at an unexpected host: ${host}`);
+  }
+  for (const f of ['robots.txt', 'sitemap.xml']) {
+    const content = readFileSync(join(ROOT, f), 'utf8');
+    for (const [, host] of content.matchAll(/https:\/\/([a-z0-9.-]*grofast[a-z0-9.-]*)/gi)) {
+      assert.equal(host, new URL(ORIGIN).host, `${f} names a different host`);
+    }
   }
 });
 

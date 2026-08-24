@@ -6,4 +6,10 @@ shots/
 _shot.html
 assets/img/brand/
 
+# Source footage. 600MB of .mov/.mp4 that GitHub rejects outright — its hard
+# limit is 100MB per file and three of these were over it. Nothing here is
+# served either: the client-videos section reads Instagram reel URLs from
+# tools/videos.mjs, never a local file.
+VIDEOS/
+
 .env*

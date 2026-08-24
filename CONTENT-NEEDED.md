@@ -11,16 +11,16 @@ was derived from the account name and handle; correct any that are wrong.
 | 2 | Manohar & Co | Electrical goods retailer. | highest video views |
 | 3 | Evan Styles & Makeover | Salon offering styling and makeover services. | what we did (1-2 sentences), highest video views, total views, revenue generated |
 | 4 | Aasife Biriyani | Biriyani restaurant in Krishnagiri. | what we did (1-2 sentences), highest video views, total views, revenue generated |
-| 5 | Sri Netra Eye Care | Eye care clinic and opticals. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
-| 6 | Tiny Hearts Preschool | Preschool and early years education. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
+| 5 | Sri Netra Eye Care | Eye care clinic and opticals. | what we did (1-2 sentences), highest video views, total views, revenue generated |
+| 6 | Tiny Hearts Preschool | Preschool and early years education. | what we did (1-2 sentences), highest video views, total views, revenue generated |
 | 7 | PN Construction Builders | Construction and building contractor. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
-| 8 | SKB Silks & Readymades | Silk sarees and readymade clothing retailer. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
+| 8 | SKB Silks & Readymades | Silk sarees and readymade clothing retailer. | what we did (1-2 sentences), highest video views, total views, revenue generated |
 | 9 | Adam Details | Car detailing studio in Pochampalli. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
-| 10 | Grandslam School | Preschool in Krishnagiri. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
-| 11 | Akashkrish KTM | KTM motorcycle dealership. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
-| 12 | Akashkrish Bajaj | Bajaj two-wheeler dealership in Hosur. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
-| 13 | Renault Prabha Cars | Renault car dealership. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
-| 14 | Akashkrish Toyota Hosur | Toyota car dealership in Hosur. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
+| 10 | Grandslam School | Preschool in Krishnagiri. | what we did (1-2 sentences), highest video views, total views, revenue generated |
+| 11 | Akashkrish KTM | KTM motorcycle dealership. | what we did (1-2 sentences), highest video views, total views, revenue generated |
+| 12 | Akashkrish Bajaj | Bajaj two-wheeler dealership in Hosur. | what we did (1-2 sentences), highest video views, total views, revenue generated |
+| 13 | Renault Prabha Cars | Renault car dealership. | what we did (1-2 sentences), highest video views, total views, revenue generated |
+| 14 | Akashkrish Toyota Hosur | Toyota car dealership in Hosur. | what we did (1-2 sentences), highest video views, total views, revenue generated |
 | 15 | TVS Chinnasammy | Two-wheeler dealership. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated, instagram link |
 | 16 | BGauss Dealership | Electric two-wheeler dealership. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated, instagram link |
 | 17 | Mahindra Dealership | Mahindra vehicle dealership. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated, instagram link |

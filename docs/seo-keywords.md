@@ -7,22 +7,30 @@ nothing is aspirational filler.
 
 ---
 
-## 0. The one structural problem, first
+## 0. The domain — deferred on purpose, not overlooked
 
 The page is served from `grofasttestimonials.vercel.app` and its canonical
-points there. The brand's real site is `www.grofastdigital.com`.
-
-That split costs more than any keyword choice on this page:
+points there. The brand's own site is `www.grofastdigital.com`. That split
+costs more than any keyword choice on this page:
 
 - A `.vercel.app` subdomain inherits no authority from the main domain.
 - Two properties compete for "Grofast Digital" brand queries.
-- Answer engines resolve entities by domain. Proof living on a different
-  domain from the brand is far less likely to be attributed to the brand.
+- Answer engines resolve entities by domain. Proof living on a different domain
+  from the brand is far less likely to be attributed to the brand.
 
-**Recommended:** serve this page at `proof.grofastdigital.com` (or
-`grofastdigital.com/results/`) and point the canonical there. Everything below
-holds either way — only the domain moves. Until that happens, this page's
-realistic job is **brand + proof queries**, not head service terms.
+**The decision is to stay on the current host for now and move later.** That is
+a fine call — nothing below depends on the domain, and every other item here
+carries over unchanged when the move happens. What it does mean is that this
+page's realistic reach in the meantime is **brand and proof queries** (Cluster
+D): people who have already been pitched and are checking. That is the traffic
+this page is built for anyway, so little is being given up today.
+
+The one thing to avoid is spending on links or citations that point at the
+`.vercel.app` URL, because none of that equity survives the move intact. Point
+directory listings and the Google Business Profile at `www.grofastdigital.com`
+until the subdomain exists.
+
+§6 is the cutover runbook for when you want it.
 
 ---
 
@@ -80,12 +88,15 @@ Real behaviour in this market, and almost unserved by competitors:
 - `digital marketing agency Tamil` / `Tamil digital marketing company`
 - `Tamil ad film making Krishnagiri`
 - `Tamil voiceover for advertisement` — Grofast offers professional RJ voiceover
-  in Tamil and English, male and female. That is a **distinct, specific,
-  low-competition service** currently buried as one line item in `act-services`.
+  in Tamil and English, male and female. A **distinct, specific,
+  low-competition service**, and the least contested thing the agency sells.
 - `vilambaram shoot Krishnagiri`, Tamil-script variants of "social media marketing"
 
-Recommendation: give the Tamil RJ voiceover its own heading. It is the most
-differentiated line on the page and it is set in 14px body text.
+**Done:** the voiceover now has its own section (`#act-voice`) instead of one
+line of 14px body text inside the services list, and the entity declares it in
+`knowsAbout`. The section is deliberately quiet about rates and turnaround,
+because nothing in the repo states either — those are worth adding once known,
+since "how much does a Tamil voiceover cost" is the query behind the query.
 
 ### Cluster D — brand and proof intent (what this page ranks for today)
 
@@ -197,7 +208,7 @@ written to stand alone with the entity named inside it — "Grofast Digital is a
 social media marketing agency based in Kaveripattinam…" rather than "We are an
 agency…". A pronoun-led sentence is uncitable the moment it leaves the page.
 
-The same rule applies to the proof: **`Manohar & Co — 1,000 to 27,000+
+The same rule applies to the proof: **`Manohar & Co — 2,500 to 59.6K
 followers, 2.6M views, ₹5L+` is the most quotable fact on this entire site**,
 and it is the only client with figures filled in. Eighteen brands in
 `CONTENT-NEEDED.md` are still empty. Every one filled in is another citable
@@ -224,17 +235,62 @@ is what gets it found.
 - A visible **service area** block naming Tier 1 and Tier 2 towns in body copy —
   structured data alone does not rank, the towns have to appear as text.
 - A visible **FAQ** section covering Cluster E, written for liftability.
-- `robots.txt` with AI-crawler allows, and `sitemap.xml`.
+- A visible **Tamil RJ voiceover** section (Cluster C), lifted out of the
+  services list where it was one line of 14px body text.
+- `robots.txt` with AI-crawler allows, and a generated `sitemap.xml`.
 - `tools/seo.test.mjs`, so none of it silently rots.
+
+Everything above is live on the current host. Nothing in it assumes a domain
+change, and nothing has to be redone when one happens.
 
 ## 5. Next, in order of return
 
-1. Move the site to `proof.grofastdigital.com`. Nothing else compounds until
-   this is done.
-2. Fill in `CONTENT-NEEDED.md` — 18 brands with no figures. Numbers are the
-   citable unit.
-3. Create and work a Google Business Profile for Kaveripattinam.
-4. Build the Cluster B vertical pages, starting with automobile dealerships —
+1. Fill in `CONTENT-NEEDED.md` — 18 brands with no figures. Numbers are the
+   citable unit, and with the domain deferred this is the biggest lever left.
+2. Create and work a Google Business Profile for Kaveripattinam. Point it at
+   `www.grofastdigital.com`, not at this host — see §0.
+3. Build the Cluster B vertical pages, starting with automobile dealerships —
    six clients, one page, near-zero competition.
-5. Give the Tamil RJ voiceover service its own section or page.
-6. A Bengaluru / Hosur-border page.
+4. A Bengaluru / Hosur-border page.
+5. The domain move, when you want it — §6.
+
+## 6. Cutting the domain over, when you decide to — order matters
+
+Deferred by decision, not forgotten. Doing these out of order is how a site
+loses its indexing, so the sequence is the point.
+
+1. **Add the domain in Vercel first** — `vercel domains add
+   proof.grofastdigital.com`, or the Domains tab of the project. It has to
+   resolve and serve before anything else happens.
+2. **Add the DNS record** at whoever hosts `grofastdigital.com` — a `CNAME` on
+   `proof` pointing at `cname.vercel-dns.com`. Vercel prints the exact record.
+   Wait for it to verify and for the certificate to issue.
+3. **Only then change the URLs in the repo.** They are the canonical, `og:url`,
+   two image URLs, the six `@id`/`url`/`publisher` fields in the JSON-LD, the
+   `Sitemap:` line in `robots.txt`, and `ORIGIN` in `tools/build-sitemap.mjs`
+   and the two test files. The test at the foot of `tools/seo.test.mjs` fails
+   if any one of them is missed, which is the failure mode worth guarding: a
+   canonical on the new host with an `og:url` still on the old one is the
+   two-entity problem the move was meant to end.
+4. **Add the 301** in `vercel.json`, so links already shared stop competing:
+
+   ```json
+   "redirects": [
+     {
+       "source": "/:path*",
+       "has": [{ "type": "host", "value": "grofasttestimonials.vercel.app" }],
+       "destination": "https://proof.grofastdigital.com/:path*",
+       "permanent": true
+     }
+   ]
+   ```
+
+5. **Keep the old host attached** to the Vercel project. The redirect only fires
+   if requests still reach the deployment.
+6. **Re-register in Search Console** — add the new property, submit its
+   sitemap, and use the Change of Address tool if the old host was verified.
+7. **Update the off-site profiles** so the entity does not split again: the
+   Instagram bios, the Google Business Profile, and any directory listing.
+
+Do not deploy between steps 3 and 2 — a canonical naming a host that does not
+answer reads as "do not index this page".
