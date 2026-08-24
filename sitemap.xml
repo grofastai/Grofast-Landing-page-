@@ -62,10 +62,4 @@
       <video:live>no</video:live>
     </video:video>
   </url>
-  <url>
-    <loc>https://grofasttestimonials.vercel.app/_shot.html</loc>
-    <lastmod>2026-08-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
 </urlset>

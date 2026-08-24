@@ -22,7 +22,12 @@ function servedHtml(dir) {
     if (statSync(full).isDirectory()) {
       if (SKIP_DIRS.has(entry)) continue;
       out.push(...servedHtml(full));
-    } else if (entry.toLowerCase().endsWith('.html')) {
+    } else if (entry.toLowerCase().endsWith('.html') && !entry.startsWith('_')) {
+      // A leading underscore marks a file the site never serves. tools/shots.mjs
+      // writes _shot.html to the root while it screenshots and deletes it after,
+      // so a build that overlapped a shot run picked it up as a page — and
+      // https://…/_shot.html duly shipped in the sitemap, pointing Google at a
+      // 404. Gitignoring it was not enough: this walks the filesystem.
       out.push(full);
     }
   }
