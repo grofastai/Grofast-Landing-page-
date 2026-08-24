@@ -55,6 +55,27 @@ test('brand red still clears 3:1 for large display text', () => {
   assert.ok(contrast(red, paper) >= 3, `brand red on paper is ${contrast(red, paper).toFixed(2)}`);
 });
 
+test('the process band ground carries its own copy and line', () => {
+  // .band--process paints a warmer paper than --band-paper and does it with a
+  // literal, so token() cannot see it and every test above silently checks the
+  // wrong ground. The band sets step copy in --paper-muted and the numerals,
+  // notes and the curve itself in --red-on-paper, and the muted pair is the
+  // tight one: it clears by less than half a point, so a further nudge to the
+  // paper breaks it without anything else noticing.
+  const at = css.indexOf('.band--process {');
+  assert.ok(at !== -1, '.band--process rule not found');
+  const ground = (css.slice(at, css.indexOf('}', at))
+    .match(/background-color:\s*(#[0-9A-Fa-f]{6})/) || [])[1];
+  assert.ok(ground, '.band--process sets no background-color');
+
+  const muted = token('paper-muted');
+  const onPaper = token('red-on-paper');
+  for (const [name, fg] of [['titles', ink], ['step copy', muted], ['red', onPaper]]) {
+    assert.ok(contrast(fg, ground) >= 4.5,
+      `${name} on the process ground is ${contrast(fg, ground).toFixed(2)}`);
+  }
+});
+
 test('band tokens do not collide with the page palette', () => {
   // --ink/--paper are the dark page's own tokens, consumed for body text and
   // card grounds. The light bands must not redefine them.
