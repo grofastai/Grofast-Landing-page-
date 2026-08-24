@@ -3,6 +3,8 @@
 import { readFileSync, writeFileSync, readdirSync, unlinkSync, existsSync } from 'node:fs';
 import { brands as allBrands } from './brands.mjs';
 
+const SITE = 'https://grofasttestimonials.vercel.app';
+
 // Case-study pages and the carousel cover the personal-branding clients only —
 // the ones you sent with an Instagram ID. Ads and promotion clients are real
 // clients and appear in the logo strip and hero, but they have no story to tell
@@ -40,7 +42,7 @@ function page(b, i) {
   const description = b.sample
     ? 'Grofast Digital brand profile: ' + b.name + ' — ' + b.industry + '. Results are being prepared.'
     : 'How Grofast Digital helped ' + b.name + ' grow its profile.';
-  const canonical = 'https://grofasttestimonials.vercel.app/brands/' + b.slug + '.html';
+  const canonical = SITE + '/brands/' + b.slug + '.html';
   const figures = b.figures.map(([k, v]) => {
     // The real value ships in the HTML; JS only counts up to it, so a JS
     // failure still reads correctly.
@@ -65,6 +67,14 @@ function page(b, i) {
     '<meta property="og:title" content="' + esc(b.name) + ' | Grofast Digital">',
     '<meta property="og:description" content="' + esc(description) + '">',
     '<meta property="og:url" content="' + canonical + '">',
+    // The site-wide card. A per-client card would be better and is a small
+    // change here, but it would mean fifteen more images to keep in step.
+    '<meta property="og:image" content="' + SITE + '/assets/img/og.jpg">',
+    '<meta property="og:image:width" content="1200">',
+    '<meta property="og:image:height" content="630">',
+    '<meta property="og:image:alt" content="Grofast — we make local businesses easier to notice.">',
+    '<meta name="twitter:card" content="summary_large_image">',
+    '<meta name="twitter:image" content="' + SITE + '/assets/img/og.jpg">',
     '<link rel="stylesheet" href="../assets/css/app.css">',
     '</head>',
     '<body class="brandpage">',
@@ -75,7 +85,6 @@ function page(b, i) {
     '      <img class="site-brand__mark" src="../assets/img/brand/grofast-logo.png" alt="" width="44" height="44">',
     '      <span class="site-brand__words">',
     '        <span class="site-brand__name">Grofast</span>',
-    '        <span class="site-brand__sub">Group of Companies · Digital · AI</span>',
     '      </span>',
     '    </a>',
     '    <nav class="site-nav" aria-label="Main navigation">',

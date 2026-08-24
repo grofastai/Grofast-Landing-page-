@@ -298,16 +298,10 @@ body {
 .site-brand { display: inline-flex; align-items: center; gap: 12px;
   color: var(--paper); text-decoration: none; }
 .site-brand__mark { display: block; width: 44px; height: 44px; object-fit: contain; flex: none; }
-.site-brand__words { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.site-brand__words { min-width: 0; }
 .site-brand__name { font-family: var(--sans); font-size: 19px; font-weight: 600;
   letter-spacing: -.01em; line-height: 1; }
-.site-brand__sub { font-family: var(--mono); font-size: 9px; letter-spacing: .14em;
-  text-transform: uppercase; color: #F0B9BC; line-height: 1.2; white-space: nowrap; }
 @media (max-width: 520px) {
-  /* The group line is the first thing to go: the mark and the name carry the
-     identity on their own, and three words of 9px type across a phone header
-     crowds out the navigation beside it. */
-  .site-brand__sub { display: none; }
   .site-brand__mark { width: 36px; height: 36px; }
   .site-brand__name { font-size: 17px; }
 }

@@ -414,3 +414,22 @@ test('no committed image ships without being used', () => {
       `assets/img/${entry.name} is referenced by nothing — delete it or use it`);
   }
 });
+
+test('every page offers a social preview image that exists', () => {
+  // A link to this site used to share with no picture at all, which is a poor
+  // look for an agency whose business is social media. The URL is absolute
+  // because a relative one is not resolvable by the crawler that reads it.
+  const expected = 'https://grofasttestimonials.vercel.app/assets/img/og.jpg';
+  assert.ok(existsSync(join(ROOT, 'assets', 'img', 'og.jpg')),
+    'assets/img/og.jpg is missing — run node tools/build-og.mjs');
+  for (const file of servedHtmlFiles) {
+    const html = readFileSync(file, 'utf8');
+    const name = relative(ROOT, file);
+    assert.match(html, /<meta property="og:image" content="([^"]+)"/,
+      `${name} has no og:image`);
+    assert.ok(html.includes('content="' + expected + '"'),
+      `${name}'s og:image must be the absolute URL ${expected}`);
+    assert.match(html, /name="twitter:card" content="summary_large_image"/,
+      `${name} has no twitter:card, so X shows a thumbnail instead of the card`);
+  }
+});

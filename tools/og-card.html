@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--
+  Source for the social preview card. Rendered to assets/img/og.png by
+  tools/build-og.mjs, which screenshots it at exactly 1200x630 — the size
+  WhatsApp, LinkedIn, Facebook and X all crop from.
+
+  It borrows the site's own faces and gradient rather than approximating them,
+  so the card and the page a visitor lands on look like the same company.
+-->
+<link rel="stylesheet" href="../assets/css/app.css">
+<style>
+  html, body { margin: 0; padding: 0; }
+  body {
+    width: 1200px; height: 630px; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 68px 76px;
+    font-family: 'Poppins', system-ui, sans-serif;
+    color: #FFFFFF;
+    /* The hero's own radial, sized to this frame. */
+    background: radial-gradient(ellipse 92% 108% at 50% 46%, #D40000 0%, #8E0004 52%, #2A0206 100%);
+  }
+  .top { display: flex; align-items: center; gap: 18px; }
+  .top img { width: 76px; height: 76px; display: block; }
+  .name { font-size: 34px; font-weight: 600; letter-spacing: -.01em; line-height: 1; }
+  .group {
+    margin-top: 7px; font-family: 'IBM Plex Mono', monospace; font-size: 13px;
+    letter-spacing: .16em; text-transform: uppercase; color: #F6CFD1;
+  }
+  h1 {
+    margin: 0; max-width: 20ch;
+    font-size: 76px; font-weight: 600; line-height: 1.04; letter-spacing: -.03em;
+  }
+  h1 em { font-style: normal; color: #0A0304; }
+  .foot {
+    display: flex; align-items: baseline; gap: 26px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 15px;
+    letter-spacing: .14em; text-transform: uppercase; color: #FBDCDD;
+  }
+  .foot span { color: #FFFFFF; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <img src="../assets/img/brand/grofast-logo.png" alt="">
+    <div>
+      <div class="name">Grofast</div>
+      <div class="group">Group of Companies · Digital · AI</div>
+    </div>
+  </div>
+
+  <h1>We make local businesses easier to <em>notice.</em></h1>
+
+  <div class="foot">
+    <div><span>Video</span> · <span>Ads</span> · <span>Personal branding</span></div>
+  </div>
+</body>
+</html>
