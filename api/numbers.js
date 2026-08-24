@@ -117,7 +117,10 @@ export default async function handler(req, res) {
         contentType: 'application/json',
         addRandomSuffix: false,
         allowOverwrite: true,
-        cacheControlMaxAge: 60,
+        // The blob itself is never cached. Caching lives one layer up, on this
+        // function's response, and stacking the two meant a save could take two
+        // minutes to appear rather than the one the edit page promises.
+        cacheControlMaxAge: 0,
       });
       return res.status(200).json({ ok: true, saved: Object.keys(saved).length });
     }
