@@ -5,7 +5,8 @@
   "scripts": {
     "build": "node tools/build.mjs",
     "test": "node --test tools/",
-    "shots": "node tools/shots.mjs"
+    "shots": "node tools/shots.mjs",
+    "videos": "node tools/build-video-assets.mjs"
   },
   "dependencies": {
     "sharp": "^0.35.3"

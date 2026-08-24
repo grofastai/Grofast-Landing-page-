@@ -1,0 +1,10 @@
+# Source material, not site files. The originals are hundreds of megabytes each
+# and Vercel refuses any single file over 100MB, so a deploy fails outright if
+# these are in the upload. Web-sized copies belong in assets/video.
+VIDEOS/
+
+# Screenshots are generated locally for review; the site never serves them.
+shots/
+
+# tools/ is NOT excluded: the build command runs node tools/build.mjs on Vercel,
+# so removing it fails the build rather than trimming the upload.

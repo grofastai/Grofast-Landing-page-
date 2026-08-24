@@ -1,16 +1,31 @@
-// Client videos for the home page. Empty until real ones arrive.
+// Client videos for the home page.
 //
-// Add an entry per video. `poster` is a still to show before it plays and
-// `href` is where the video lives — an Instagram reel, a YouTube link, or a
-// file you drop into assets/video. `client` must be the real business name.
+// Each entry maps one edit master in `VIDEOS/Edited videos/` to the files the
+// page actually serves. `npm run videos` transcodes them; `npm run build`
+// writes the section. The masters are not in the repo — see
+// tools/build-video-assets.mjs for why the small files are committed instead.
 //
-//   { client: 'Manohar & Co', poster: 'assets/img/main/manohar-and-co.png',
-//     href: 'https://www.instagram.com/reel/XXXXXXXXX/' },
+//   source    the filename in VIDEOS/Edited videos/, exactly as it is on disk
+//   slug      names the output: assets/video/<slug>.mp4 + assets/img/video/<slug>.jpg
+//   client    the real business name, spelled the way the business spells it
+//   posterAt  seconds into the master to grab the still from
 //
-// Nothing here is invented on your behalf: while this list is empty the
-// section renders labelled placeholders that say so, in the same way an
-// unfinished brand card does.
-export const videos = [];
+// posterAt is per-video because these open on an animated title card and
+// several close on a fade to black, so any fixed fraction picks a dead frame
+// for someone. Check the poster after a run and nudge the number if it caught
+// a blink or a caption mid-wipe.
+export const videos = [
+  { source: '1.BGAUSS FEEDBACK ABOUT GROFAST.mov', slug: 'bgauss',
+    client: 'BGauss Dealership', posterAt: 20 },
+  { source: 'Tvs Chinnasamy 1.mp4', slug: 'tvs-chinnasammy',
+    client: 'TVS Chinnasammy', posterAt: 12 },
+  { source: 'C -1  Daksha Bridal .mp4', slug: 'daksha-bridal',
+    client: 'Daksha Bridal', posterAt: 10 },
+  { source: 'MAYIL ACADEMY 2.mp4', slug: 'mayil-academy',
+    client: 'Mayil Academy', posterAt: 15 },
+  { source: 'Nisha & Bala.mp4', slug: 'nisha-and-bala',
+    client: 'Nisha & Bala', posterAt: 12 },
+];
 
 /** How many placeholder tiles to show while the list is empty. */
 export const PLACEHOLDERS = 4;
