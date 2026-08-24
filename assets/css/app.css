@@ -642,7 +642,13 @@ h1, h2, h3, h4 { font-weight: 600; }
 .process__curve { display: block; width: 100%; height: auto; overflow: visible; }
 .process__steps { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none;
   aspect-ratio: 1200 / 1360; }
-.pstep { position: absolute; left: var(--x); top: var(--y); width: 26cqw; }
+/* Each cqw length is preceded by an equivalent a browser without container
+   queries can still use. Without the pair, an unsupported unit takes the whole
+   declaration with it — and a dropped clamp() does not fall back to its own
+   minimum, it falls back to inherited, so the numerals would set at body size
+   and the steps would collapse to shrink-to-fit. The width fallback is exact:
+   .process__steps is inset:0 on the track, so 26% of it is 26cqw. */
+.pstep { position: absolute; left: var(--x); top: var(--y); width: 26%; width: 26cqw; }
 
 /* The line is painted, not animated in. A scroll-triggered stroke-dashoffset
    draw was tried and removed: it hides the section's centrepiece until an
@@ -658,21 +664,26 @@ h1, h2, h3, h4 { font-weight: 600; }
 .pstep__no {
   /* Above the node, not beside it: the line leaves every node horizontally,
      so a numeral level with the dot would be struck through by its own curve. */
-  position: absolute; left: 2.2cqw; top: -5.6cqw;
-  font-size: clamp(30px, 3.6cqw, 44px); font-weight: 500; line-height: 1;
+  position: absolute; left: 8.4%; top: -62px;
+  left: 2.2cqw; top: -5.6cqw;
+  font-size: 40px; font-size: clamp(30px, 3.6cqw, 44px);
+  font-weight: 500; line-height: 1;
   letter-spacing: -.02em; color: var(--red-on-paper); pointer-events: none;
 }
-.pstep__title { margin: 42px 0 8px; font-size: clamp(15px, 1.45cqw, 17px);
+.pstep__title { margin: 42px 0 8px; font-size: 16px; font-size: clamp(15px, 1.45cqw, 17px);
   font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
-.pstep__body { margin: 0; font-size: clamp(13px, 1.25cqw, 14.5px); line-height: 1.6; }
+.pstep__body { margin: 0; font-size: 14px; font-size: clamp(13px, 1.25cqw, 14.5px); line-height: 1.6; }
 
 /* Hand-written asides. Positioned off their own step so the reading order and
    the phone layout come out right, but offset in cqw so they land in the gaps
    the curve leaves rather than in the middle of it. */
 .pnote {
-  position: absolute; left: var(--nx); top: var(--ny); width: var(--nw, 17cqw);
+  /* If the offsets drop, the note keeps its static position — just under its
+     own step's body, which is where the phone layout puts it anyway. */
+  position: absolute; width: 62%;
+  left: var(--nx); top: var(--ny); width: var(--nw, 17cqw);
   margin: 0; font-family: var(--hand); font-weight: 500;
-  font-size: clamp(16px, 1.9cqw, 22px); line-height: 1.25;
+  font-size: 20px; font-size: clamp(16px, 1.9cqw, 22px); line-height: 1.25;
   color: var(--red-on-paper); transform: rotate(var(--nr, -1.5deg));
   transform-origin: left top; pointer-events: none;
 }
