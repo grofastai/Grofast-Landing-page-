@@ -7,17 +7,19 @@
 // at build time from tools/brands.mjs, and the page only overwrites a card when
 // this returns a fresher figure for it. If the store is empty, unreachable, or
 // this function is removed entirely, the cards still show what they show now.
-import { put, list } from '@vercel/blob';
+import { put, get } from '@vercel/blob';
 
 const KEY = 'followers.json';
 const MAX_BODY = 20_000; // a few hundred bytes in practice; anything larger is not ours
 
+// The store is private, so the figures are read back through the SDK rather
+// than from a public URL. get() returns null when nothing has been saved yet.
 async function read() {
-  const { blobs } = await list({ prefix: KEY, limit: 1 });
-  if (!blobs.length) return {};
-  const res = await fetch(blobs[0].downloadUrl ?? blobs[0].url);
-  if (!res.ok) throw new Error('blob read failed: ' + res.status);
-  return res.json();
+  const blob = await get(KEY, { access: 'private' });
+  if (!blob || blob.statusCode !== 200 || !blob.stream) return {};
+  const chunks = [];
+  for await (const chunk of blob.stream) chunks.push(Buffer.from(chunk));
+  return JSON.parse(Buffer.concat(chunks).toString('utf8'));
 }
 
 /** Numbers only, and short ones: this is what ends up on the public page. */
@@ -62,7 +64,7 @@ export default async function handler(req, res) {
 
       const saved = clean(body);
       await put(KEY, JSON.stringify(saved), {
-        access: 'public',
+        access: 'private',
         contentType: 'application/json',
         addRandomSuffix: false,
         allowOverwrite: true,
