@@ -87,23 +87,58 @@ Order in the file is the order on the page: newest client first.
 
 ## Client videos
 
-The home page has a section for clients speaking on camera, between the brand
-cards and "How we work". It is built and styled; it just has no videos yet, so
-it shows numbered placeholder slots that say they are waiting.
+Five clients speaking on camera, between the brand cards and "How we work".
+They are self-hosted and play in place — no Instagram embed, so nothing is
+handed to another platform when the page loads, and nothing breaks the day a
+reel is deleted.
 
-Add one to `tools/videos.mjs`:
+### Adding one
+
+1. Drop the edit master into `VIDEOS/Edited videos/`.
+2. Add a line to `tools/videos.mjs`:
 
 ```js
-export const videos = [
-  { client: 'Manohar & Co',
-    poster: 'assets/img/main/manohar-and-co.png',
-    href: 'https://www.instagram.com/reel/XXXXXXXXX/' },
-];
+{ source: 'Tvs Chinnasamy 1.mp4', slug: 'tvs-chinnasammy',
+  client: 'TVS Chinnasammy', posterAt: 12 },
 ```
 
-The placeholders disappear as soon as the list has anything in it, and the
-section's note changes with them. Tiles are 9:16, because a client filming on a
-phone shoots vertical.
+3. `npm run videos` — transcodes it and grabs the poster.
+4. `npm run build` — writes the section.
+
+`posterAt` is the second to take the still from, and it is per-video on
+purpose. These open on an animated title card, several cut to a screen
+recording of an Instagram grid partway through, and one fades to black at the
+end, so any fixed fraction of the duration picks a frame with no client in it
+for someone. Look at `assets/img/video/<slug>.jpg` after a run and nudge the
+number if it caught a blink or a caption mid-wipe. Changing it and re-running
+regenerates just the poster, not the video.
+
+### Why these files are committed when the images are not
+
+Everything else generated here is gitignored and rebuilt by Vercel from
+`IMAGES/`. Video cannot work that way: the masters are ~605MB, GitHub refuses
+any file over 100MB, and there is no ffmpeg on the Vercel build image. So the
+masters stay on your machine (`VIDEOS/` is gitignored) and the small web files
+— `assets/video/*.mp4` and `assets/img/video/*.jpg`, about 25MB in total —
+are committed instead.
+
+`npm run videos` skips anything already newer than its master, so re-running
+it costs nothing.
+
+### What the section does on its own
+
+Tiles are 9:16, because a client filming on a phone shoots vertical. The column
+count is chosen at build time so no tile is left alone on the last row — five
+videos render five-up rather than four-and-one. On a phone it drops to two
+columns, and a final odd tile takes the full width at 4:5 so it reads as the
+closing testimonial instead of a gap.
+
+Nothing preloads. Only the poster JPGs load with the page; a video is fetched
+when someone presses play.
+
+While `videos` is empty the section shows numbered placeholder slots that say
+they are waiting, and a test stops a placeholder ever carrying a client name or
+a quotation mark.
 
 `CONTENT-NEEDED.md` lists exactly what is still missing, per client. It is
 generated, so it can never disagree with the data.
@@ -125,8 +160,9 @@ package pricing that this one deliberately leaves out.
 ```bash
 npm install            # once, for the image resizer
 npm run build          # regenerate everything
-npm test               # 59 checks
+npm test               # 65 checks
 npm run shots          # render the site to shots/ and look at it
+npm run videos         # transcode VIDEOS/ masters into web files (needs ffmpeg)
 ```
 
 `npm run shots` writes PNGs of the page at desktop and phone width. Take a
@@ -206,6 +242,15 @@ These exist because each one has already caught a real mistake:
   numbers are dialable `tel:` links rather than typed text.
 - The services list stays free of prices; packages are quoted per client
   and priced on www.grofastdigital.com.
+- Every client video listed has its .mp4 and poster actually on disk.
+- No client video is left stranded alone on the last row of the grid.
+- A hosted video plays in place, carries controls and an accessible name, and
+  never preloads megabytes on page load.
+- Every hosted video is described to search as a VideoObject, with a thumbnail
+  and a content URL that actually exist.
+- No VideoObject summarises what a client said. The testimonials are in Tamil
+  and untranscribed, and a schema description gets quoted back as though the
+  client said it.
 - Every town named in the structured data is also on the page as readable text.
 - Every FAQ answer in the markup is visible on the page, word for word.
 - No FAQ answer opens with a pronoun — quoted away from the page, "we" names

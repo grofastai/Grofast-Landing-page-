@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { brands } from './brands.mjs';
+import { videos } from './videos.mjs';
 import { fileURLToPath } from 'node:url';
 import { join, relative, sep } from 'node:path';
 
@@ -440,3 +441,47 @@ test('every page offers a social preview image that exists', () => {
   }
 });
 
+
+test('every listed client video has its files on disk', () => {
+  // The masters are not in the repo and the transcode is a separate opt-in
+  // command, so adding an entry to videos.mjs without running `npm run videos`
+  // ships a tile with a dead <source> and a missing poster — which looks like
+  // a broken page rather than a missing video.
+  for (const v of videos) {
+    if (!v.slug) continue;                       // an externally hosted link
+    for (const f of ['assets/video/' + v.slug + '.mp4',
+                     'assets/img/video/' + v.slug + '.jpg']) {
+      assert.ok(existsSync(join(ROOT, f)),
+        `${v.client}: ${f} is missing — run npm run videos`);
+    }
+  }
+});
+
+test('no client video is left stranded alone on the last row', () => {
+  // A grid on this page has already shipped with one item alone on its own
+  // row. build-videos.mjs picks the column count to avoid it; this is the
+  // check that the arithmetic still holds for whatever count exists now.
+  const section = indexHtml.match(/<!-- VIDEOS:START -->[\s\S]*?<!-- VIDEOS:END -->/)[0];
+  const tiles = [...section.matchAll(/<li class="vcard/g)].length;
+  const cols = Number(section.match(/--vgrid-cols:\s*(\d+)/)?.[1]);
+  assert.ok(cols >= 1, 'the videos grid does not declare a column count');
+  const lastRow = tiles % cols;
+  assert.notEqual(lastRow, 1,
+    `${tiles} tiles in ${cols} columns leaves one alone on the last row`);
+});
+
+test('a hosted client video plays in place rather than linking to the file', () => {
+  // An <a href="…/x.mp4"> navigates the visitor away to a bare video file with
+  // no way back. Hosted tiles must be a real <video> element, and it must not
+  // preload — five testimonials that each fetch megabytes on page load would
+  // cost more than the section is worth.
+  const section = indexHtml.match(/<!-- VIDEOS:START -->[\s\S]*?<!-- VIDEOS:END -->/)[0];
+  assert.doesNotMatch(section, /<a[^>]+href="[^"]*\.mp4"/,
+    'a video tile links straight at an .mp4');
+  for (const [tag] of section.matchAll(/<video[\s\S]*?>/g)) {
+    assert.match(tag, /controls/, 'a hosted video has no controls');
+    assert.match(tag, /preload="none"/, 'a hosted video preloads on page load');
+    assert.match(tag, /playsinline/, 'a hosted video will go fullscreen on iOS');
+    assert.match(tag, /aria-label="/, 'a hosted video has no accessible name');
+  }
+});

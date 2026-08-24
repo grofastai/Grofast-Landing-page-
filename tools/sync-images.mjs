@@ -23,6 +23,10 @@ const PAIRS = [
   // icons are each brand's own colour, which is not ours to alter.
   // brand is the 44px header mark and the 48px platform icons.
   { from: 'IMAGES/OUR BRAND ASSEST AND DESIGN', to: 'assets/img/brand', onDark: false, maxWidth: 200 },
+  // Grofast's own channels. Profile pictures, shown as circles at ~84px, so
+  // 200px covers a retina screen. Never lightened: these are photographs and
+  // artwork in their own right.
+  { from: 'IMAGES/our brands', to: 'assets/img/channels', onDark: false, maxWidth: 200 },
 ];
 const IMAGE = /\.(png|jpe?g|webp)$/i;
 // Each set gets the width it actually needs at 2x, not one number for all of

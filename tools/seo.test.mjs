@@ -4,29 +4,50 @@ import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { brands } from './brands.mjs';
+import { videos } from './videos.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const ORIGIN = 'https://grofasttestimonials.vercel.app';
 const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
 
-/** The single JSON-LD graph in the head, parsed. */
+/** Every JSON-LD node on the page, from all blocks, flattened. */
 function graph() {
-  const block = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
-  assert.ok(block, 'index.html carries no JSON-LD block');
-  const parsed = JSON.parse(block[1]);
-  assert.ok(Array.isArray(parsed['@graph']), 'the JSON-LD must be a single @graph');
-  return parsed['@graph'];
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/scr(?:ipt)>/g)];
+  assert.ok(blocks.length, 'index.html carries no JSON-LD block');
+  return blocks.flatMap(([, body], i) => {
+    let parsed;
+    try { parsed = JSON.parse(body); }
+    catch (e) { assert.fail(`JSON-LD block ${i + 1} is not valid JSON: ${e.message}`); }
+    assert.ok(Array.isArray(parsed['@graph']), `JSON-LD block ${i + 1} is not a @graph`);
+    return parsed['@graph'];
+  });
 }
 const node = (type) => graph().find((n) => n['@type'] === type);
+const nodes = (type) => graph().filter((n) => n['@type'] === type);
 
 /* ---------- head ---------- */
 
-test('the structured data is valid JSON and one graph, not several blocks', () => {
-  // Two separate ld+json blocks describing the same business is the usual way
-  // this drifts into two entities, which is the opposite of the point.
-  const blocks = [...html.matchAll(/<script type="application\/ld\+json">/g)];
-  assert.equal(blocks.length, 1, `expected one JSON-LD block, found ${blocks.length}`);
-  assert.ok(graph().length >= 3, 'the graph should hold the business, the site and the FAQ');
+test('the structured data parses, and describes the business exactly once', () => {
+  // There are two blocks on purpose: the entity graph is hand-written in the
+  // head, and the VideoObjects are generated next to the tiles they describe.
+  // Two blocks is fine. Two *businesses* is not — that is the drift this
+  // guards, and counting blocks only ever guarded it by accident.
+  const all = graph();
+  assert.ok(all.length >= 3, 'the graph should hold the business, the site and the FAQ');
+  assert.equal(nodes('ProfessionalService').length, 1,
+    'the business must be described by exactly one node');
+
+  const ids = all.map((n) => n['@id']).filter(Boolean);
+  assert.equal(new Set(ids).size, ids.length, 'two JSON-LD nodes share an @id');
+
+  // Every reference must resolve to a node that exists, or the graph is a set
+  // of fragments rather than one description.
+  const known = new Set(ids);
+  const refs = JSON.stringify(all).match(/"@id":"[^"]+"/g) || [];
+  for (const ref of new Set(refs)) {
+    const id = ref.slice(7, -1);
+    assert.ok(known.has(id), `${id} is referenced but no node defines it`);
+  }
 });
 
 test('the title and description lead with the service and the place', () => {
@@ -221,4 +242,55 @@ test('the sitemap lists the home page and nothing that asks not to be indexed', 
   // different pages as the one to index.
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)[1];
   assert.ok(locs.includes(canonical), `the canonical ${canonical} is not in the sitemap`);
+});
+
+/* ---------- client videos ---------- */
+
+test('every hosted video is described to search as a VideoObject', () => {
+  // Five <video> tags with no markup are five opaque blobs to a crawler. This
+  // is the strongest proof on the page, and without these nodes it counts for
+  // nothing in a search result or an AI answer.
+  const hosted = videos.filter((v) => v.slug);
+  const marked = nodes('VideoObject');
+  assert.equal(marked.length, hosted.length,
+    `${hosted.length} hosted videos but ${marked.length} VideoObject nodes`);
+
+  for (const v of hosted) {
+    const n = marked.find((m) => m['@id'].endsWith('#video-' + v.slug));
+    assert.ok(n, `${v.client} has no VideoObject`);
+    // Google drops the rich result outright if any of these is absent.
+    for (const field of ['name', 'description', 'thumbnailUrl', 'uploadDate']) {
+      assert.ok(n[field], `${v.client}: VideoObject is missing ${field}`);
+    }
+    assert.match(n.uploadDate, /^\d{4}-\d{2}-\d{2}$/,
+      `${v.client}: uploadDate must be ISO 8601`);
+    assert.match(n.duration, /^PT\d+S$/, `${v.client}: duration must be ISO 8601`);
+    assert.ok(n.name.includes(v.client), `${v.client}: the name does not carry the client`);
+  }
+});
+
+test('a VideoObject points at files that exist, at this origin', () => {
+  // A contentUrl or thumbnailUrl that 404s is worse than no markup: it gets
+  // the page's video results dropped rather than merely not shown.
+  for (const n of nodes('VideoObject')) {
+    for (const field of ['contentUrl', 'thumbnailUrl']) {
+      const url = n[field];
+      assert.ok(url.startsWith(ORIGIN + '/'), `${field} is not on this origin: ${url}`);
+      const path = url.slice(ORIGIN.length + 1);
+      assert.ok(existsSync(join(ROOT, path)), `${field} points at a missing file: ${path}`);
+    }
+  }
+});
+
+test('no VideoObject puts words in a client\'s mouth', () => {
+  // The testimonials are in Tamil and nobody has transcribed them. A generated
+  // description must say what the video *is*, never summarise what the person
+  // said — a schema description is quoted back by answer engines as though the
+  // client said it.
+  for (const n of nodes('VideoObject')) {
+    const said = videos.find((v) => n['@id'].endsWith('#video-' + v.slug))?.says;
+    if (said) continue;               // a real transcript was supplied
+    assert.match(n.description, /talking on camera about working with Grofast Digital/,
+      `${n.name}: description is not the neutral generated one, and no transcript was supplied`);
+  }
 });

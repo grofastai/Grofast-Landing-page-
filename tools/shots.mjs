@@ -68,6 +68,7 @@ const SHOTS = [
   ['home-phone', { page: 'index.html', width: 390, height: 1100 }],
   ['home-phone-wall', { page: 'index.html', width: 390, height: 900, scrollTo: 'act-brands' }],
   ['home-videos', { page: 'index.html', width: 1280, height: 900, scrollTo: 'act-videos-wall' }],
+  ['home-phone-videos', { page: 'index.html', width: 390, height: 1200, scrollTo: 'act-videos-wall' }],
   ['home-services', { page: 'index.html', width: 1280, height: 1000, scrollTo: 'act-services' }],
   ['home-phone-services', { page: 'index.html', width: 390, height: 1200, scrollTo: 'act-services' }],
   ['home-voice', { page: 'index.html', width: 1280, height: 900, scrollTo: 'act-voice' }],

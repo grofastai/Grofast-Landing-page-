@@ -8,9 +8,9 @@
 import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, relative, sep } from 'node:path';
+import { ORIGIN } from './site.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const ORIGIN = 'https://grofasttestimonials.vercel.app';
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'docs', 'tools', '.superpowers', '.vercel', 'IMAGES', 'shots']);
 
 function servedHtml(dir) {

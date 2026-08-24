@@ -238,6 +238,10 @@ is what gets it found.
 - A visible **Tamil RJ voiceover** section (Cluster C), lifted out of the
   services list where it was one line of 14px body text.
 - `robots.txt` with AI-crawler allows, and a generated `sitemap.xml`.
+- **VideoObject markup for the five client testimonials**, generated from
+  `tools/videos.mjs` so it cannot drift from the tiles it describes. Without
+  it the videos are five opaque `<video>` tags to a crawler — the strongest
+  proof on the page, counting for nothing in search or in an AI answer.
 - `tools/seo.test.mjs`, so none of it silently rots.
 
 Everything above is live on the current host. Nothing in it assumes a domain
@@ -265,13 +269,15 @@ loses its indexing, so the sequence is the point.
 2. **Add the DNS record** at whoever hosts `grofastdigital.com` — a `CNAME` on
    `proof` pointing at `cname.vercel-dns.com`. Vercel prints the exact record.
    Wait for it to verify and for the certificate to issue.
-3. **Only then change the URLs in the repo.** They are the canonical, `og:url`,
-   two image URLs, the six `@id`/`url`/`publisher` fields in the JSON-LD, the
-   `Sitemap:` line in `robots.txt`, and `ORIGIN` in `tools/build-sitemap.mjs`
-   and the two test files. The test at the foot of `tools/seo.test.mjs` fails
-   if any one of them is missed, which is the failure mode worth guarding: a
-   canonical on the new host with an `og:url` still on the old one is the
-   two-entity problem the move was meant to end.
+3. **Only then change the URLs in the repo.** Three places:
+   `ORIGIN` in `tools/site.mjs` (everything generated reads it from there —
+   the sitemap and the VideoObject markup), the literals in `index.html`
+   (canonical, `og:url`, two image URLs, the `@id`/`url`/`publisher` fields),
+   the `Sitemap:` line in `robots.txt`, and `ORIGIN` in the two test files.
+   Then `npm run build`. The origin test in `tools/seo.test.mjs` fails if any
+   one of them is missed, which is the failure mode worth guarding: a canonical
+   on the new host with an `og:url` still on the old one is the two-entity
+   problem the move was meant to end.
 4. **Add the 301** in `vercel.json`, so links already shared stop competing:
 
    ```json

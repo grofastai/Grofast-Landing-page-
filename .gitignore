@@ -6,10 +6,15 @@ shots/
 _shot.html
 assets/img/brand/
 
-# Source footage. 600MB of .mov/.mp4 that GitHub rejects outright — its hard
-# limit is 100MB per file and three of these were over it. Nothing here is
-# served either: the client-videos section reads Instagram reel URLs from
-# tools/videos.mjs, never a local file.
+# Source footage — the edit masters, ~605MB. GitHub rejects a file over 100MB
+# and three of these are over it, so they stay on your machine.
+#
+# They are not what the page serves. `npm run videos` transcodes them down to
+# assets/video/*.mp4 and assets/img/video/*.jpg, and those ARE committed —
+# the opposite of the rule for images, which Vercel regenerates from IMAGES/
+# on every build. It cannot do that here: the masters are not in the repo and
+# there is no ffmpeg on the build image. See tools/build-video-assets.mjs.
 VIDEOS/
 
 .env*
+assets/img/channels/
