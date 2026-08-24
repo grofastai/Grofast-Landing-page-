@@ -1,9 +1,65 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://grofasttestimonials.vercel.app/</loc>
     <lastmod>2026-08-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <video:video>
+      <video:thumbnail_loc>https://grofasttestimonials.vercel.app/assets/img/video/bgauss.jpg</video:thumbnail_loc>
+      <video:title>BGauss Dealership on working with Grofast Digital</video:title>
+      <video:description>BGauss Dealership talking on camera about working with Grofast Digital, filmed at their own premises.</video:description>
+      <video:content_loc>https://grofasttestimonials.vercel.app/assets/video/bgauss.mp4</video:content_loc>
+      <video:duration>76</video:duration>
+      <video:publication_date>2026-08-24</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:live>no</video:live>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://grofasttestimonials.vercel.app/assets/img/video/tvs-chinnasammy.jpg</video:thumbnail_loc>
+      <video:title>TVS Chinnasammy on working with Grofast Digital</video:title>
+      <video:description>TVS Chinnasammy talking on camera about working with Grofast Digital, filmed at their own premises.</video:description>
+      <video:content_loc>https://grofasttestimonials.vercel.app/assets/video/tvs-chinnasammy.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-08-24</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:live>no</video:live>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://grofasttestimonials.vercel.app/assets/img/video/daksha-bridal.jpg</video:thumbnail_loc>
+      <video:title>Daksha Bridal on working with Grofast Digital</video:title>
+      <video:description>Daksha Bridal talking on camera about working with Grofast Digital, filmed at their own premises.</video:description>
+      <video:content_loc>https://grofasttestimonials.vercel.app/assets/video/daksha-bridal.mp4</video:content_loc>
+      <video:duration>26</video:duration>
+      <video:publication_date>2026-08-24</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:live>no</video:live>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://grofasttestimonials.vercel.app/assets/img/video/mayil-academy.jpg</video:thumbnail_loc>
+      <video:title>Mayil Academy on working with Grofast Digital</video:title>
+      <video:description>Mayil Academy talking on camera about working with Grofast Digital, filmed at their own premises.</video:description>
+      <video:content_loc>https://grofasttestimonials.vercel.app/assets/video/mayil-academy.mp4</video:content_loc>
+      <video:duration>37</video:duration>
+      <video:publication_date>2026-08-24</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:live>no</video:live>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://grofasttestimonials.vercel.app/assets/img/video/nisha-and-bala.jpg</video:thumbnail_loc>
+      <video:title>Nisha &amp; Bala on working with Grofast Digital</video:title>
+      <video:description>Nisha &amp; Bala talking on camera about working with Grofast Digital, filmed at their own premises.</video:description>
+      <video:content_loc>https://grofasttestimonials.vercel.app/assets/video/nisha-and-bala.mp4</video:content_loc>
+      <video:duration>39</video:duration>
+      <video:publication_date>2026-08-24</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:live>no</video:live>
+    </video:video>
   </url>
 </urlset>

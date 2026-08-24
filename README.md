@@ -160,7 +160,7 @@ package pricing that this one deliberately leaves out.
 ```bash
 npm install            # once, for the image resizer
 npm run build          # regenerate everything
-npm test               # 65 checks
+npm test               # 67 checks
 npm run shots          # render the site to shots/ and look at it
 npm run videos         # transcode VIDEOS/ masters into web files (needs ffmpeg)
 ```
@@ -251,6 +251,10 @@ These exist because each one has already caught a real mistake:
 - No VideoObject summarises what a client said. The testimonials are in Tamil
   and untranscribed, and a schema description gets quoted back as though the
   client said it.
+- Every video is in sitemap.xml too, with a title and duration matching the
+  on-page markup exactly.
+- sitemap.xml is well-formed XML. One client is called "Nisha & Bala", and a
+  raw ampersand gets the whole sitemap rejected, not just that entry.
 - Every town named in the structured data is also on the page as readable text.
 - Every FAQ answer in the markup is visible on the page, word for word.
 - No FAQ answer opens with a pronoun — quoted away from the page, "we" names

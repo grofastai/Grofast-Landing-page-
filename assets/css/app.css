@@ -713,8 +713,12 @@ h1, h2, h3, h4 { font-weight: 600; }
 .band--videos .kicker { color: #F4D7DA; }
 .act--videos-wall { padding-top: clamp(48px, 8vh, 96px); padding-bottom: clamp(48px, 8vh, 96px); }
 .act--videos-wall .note { margin-top: 4px; }
+/* --vgrid-cols is set on the element by tools/build-videos.mjs, which picks a
+   count that leaves no tile alone on the last row. The 4 is only the fallback
+   for markup written by hand. */
 .vgrid { list-style: none; margin: clamp(30px, 5vh, 52px) 0 0; padding: 0;
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 26px); }
+  display: grid; grid-template-columns: repeat(var(--vgrid-cols, 4), minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 26px); }
 .vcard { min-width: 0; }
 .vcard__frame {
   position: relative; display: grid; place-items: center; overflow: hidden;
@@ -996,3 +1000,32 @@ a.reach__value:hover, a.reach__value:focus-visible { border-bottom-color: var(--
   font-weight: 600; text-decoration: none;
   border-bottom: 1px solid var(--red-on-ink); padding-bottom: 1px; }
 .voice__cta:hover, .voice__cta:focus-visible { color: var(--red-on-ink); }
+
+/* ---------- hosted client videos ---------- */
+/* WITHOUT THIS RULE THE PAGE BREAKS. A <video> with no width renders at its
+   intrinsic size — 720x1280 each — so five of them overflow the viewport and
+   the page grows a horizontal scrollbar. That has shipped once already, when
+   this block was lost in an edit. If you are pruning CSS, keep this. The test
+   "every class the videos section emits is actually styled" now fails if it
+   goes missing again. */
+.vcard__video {
+  display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover;
+  border-radius: 16px; border: 1px solid var(--line);
+  background: linear-gradient(165deg, #171717, #0C0C0C);
+}
+@media (hover: hover) {
+  .vcard__video { transition: transform .3s cubic-bezier(.2,.7,.2,1), border-color .3s ease; }
+  .vcard:hover .vcard__video { border-color: var(--red); transform: translateY(-4px); }
+  .vcard:hover .vcard__meta { color: var(--paper); }
+}
+/* Focus gets the same border the hover does, on top of the browser's own ring,
+   so a keyboard user sees the affordance a mouse user sees. */
+.vcard__video:focus-visible { border-color: var(--red); }
+
+/* p.vcard__meta sits under a hosted tile; the linked variant is a span inside
+   the anchor and already picks up the shared rule above. */
+p.vcard__meta { margin: 12px 2px 0; }
+@media (prefers-reduced-motion: reduce) {
+  .vcard__video { transition: none; }
+  .vcard:hover .vcard__video { transform: none; }
+}

@@ -30,3 +30,16 @@ export const videos = [
 
 /** How many placeholder tiles to show while the list is empty. */
 export const PLACEHOLDERS = 4;
+
+// The title and description a video is published under. Shared, because they
+// go into two places that must agree — the VideoObject markup on the page and
+// the <video:video> entry in the sitemap. Google treats a mismatch between
+// them as a reason to trust neither.
+export const videoTitle = (v) => v.client + ' on working with Grofast Digital';
+
+// Says what the video *is*, never what the client said. These are in Tamil and
+// nobody has transcribed them, and a description is quoted back by answer
+// engines as though it came from the client. Set `says` on an entry above when
+// there is a real transcript.
+export const videoDescription = (v) => v.says
+  || v.client + ' talking on camera about working with Grofast Digital, filmed at their own premises.';

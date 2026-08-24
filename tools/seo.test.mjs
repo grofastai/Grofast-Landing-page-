@@ -294,3 +294,55 @@ test('no VideoObject puts words in a client\'s mouth', () => {
       `${n.name}: description is not the neutral generated one, and no transcript was supplied`);
   }
 });
+
+test('the sitemap carries every video, and agrees with the page markup', () => {
+  // On-page markup says what a video is once found; the sitemap extension is
+  // what actually feeds Google's video index. Google also distrusts both if
+  // the title or description differ between them, so they come from one
+  // helper and this checks the two outputs still match.
+  const xml = readFileSync(join(ROOT, 'sitemap.xml'), 'utf8');
+  const hosted = videos.filter((v) => v.slug);
+  const entries = [...xml.matchAll(/<video:video>([\s\S]*?)<\/video:video>/g)].map((m) => m[1]);
+  assert.equal(entries.length, hosted.length,
+    `${hosted.length} hosted videos but ${entries.length} sitemap entries`);
+
+  const unescape = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'");
+  // Doubled backslashes: this is a template literal, so `[\s\S]` would reach
+  // the RegExp as `[sS]` and quietly match nothing.
+  const field = (entry, tag) =>
+    unescape(entry.match(new RegExp(`<video:${tag}>([\\s\\S]*?)</video:${tag}>`))?.[1] ?? '');
+
+  for (const v of hosted) {
+    const entry = entries.find((e) => field(e, 'content_loc').endsWith('/' + v.slug + '.mp4'));
+    assert.ok(entry, `${v.client} has no <video:video> entry`);
+
+    const marked = nodes('VideoObject').find((n) => n['@id'].endsWith('#video-' + v.slug));
+    assert.equal(field(entry, 'title'), marked.name,
+      `${v.client}: sitemap title differs from the VideoObject name`);
+    assert.equal(field(entry, 'description'), marked.description,
+      `${v.client}: sitemap description differs from the VideoObject description`);
+    assert.equal('PT' + field(entry, 'duration') + 'S', marked.duration,
+      `${v.client}: sitemap duration differs from the VideoObject duration`);
+
+    // Google's documented caps. Over either and the entry is dropped.
+    assert.ok(field(entry, 'title').length <= 100,
+      `${v.client}: sitemap title is over 100 characters`);
+    assert.ok(field(entry, 'description').length <= 2048,
+      `${v.client}: sitemap description is over 2048 characters`);
+    const secs = Number(field(entry, 'duration'));
+    assert.ok(secs >= 1 && secs <= 28800, `${v.client}: duration ${secs}s is outside 1–28800`);
+  }
+});
+
+test('the sitemap is XML, not HTML with angle brackets', () => {
+  // One of the clients is called "Nisha & Bala". A raw ampersand does not
+  // break that one entry, it makes the whole file unparseable and Search
+  // Console rejects the sitemap outright.
+  const xml = readFileSync(join(ROOT, 'sitemap.xml'), 'utf8');
+  const raw = [...xml.matchAll(/&(?!amp;|lt;|gt;|quot;|apos;|#\d+;|#x[0-9a-f]+;)/gi)];
+  assert.equal(raw.length, 0,
+    `unescaped ampersand at offset ${raw.map((m) => m.index).join(', ')}`);
+  assert.match(xml, /xmlns:video="http:\/\/www\.google\.com\/schemas\/sitemap-video\/1\.1"/,
+    'the video namespace is not declared, so every video: tag is ignored');
+});

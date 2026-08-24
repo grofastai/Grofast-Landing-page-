@@ -242,6 +242,10 @@ is what gets it found.
   `tools/videos.mjs` so it cannot drift from the tiles it describes. Without
   it the videos are five opaque `<video>` tags to a crawler — the strongest
   proof on the page, counting for nothing in search or in an AI answer.
+- **Video entries in `sitemap.xml`** under Google's video namespace. The
+  markup says what a video is once it has been found; the sitemap is what
+  actually feeds the video index. Title and duration come from the same helper
+  as the markup, because Google distrusts both when the two disagree.
 - `tools/seo.test.mjs`, so none of it silently rots.
 
 Everything above is live on the current host. Nothing in it assumes a domain

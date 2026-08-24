@@ -485,3 +485,35 @@ test('a hosted client video plays in place rather than linking to the file', () 
     assert.match(tag, /aria-label="/, 'a hosted video has no accessible name');
   }
 });
+
+test('every class the videos section emits is actually styled', () => {
+  // This exists because the .vcard__video rule was lost in an edit and nothing
+  // caught it. A <video> with no CSS width renders at its intrinsic size —
+  // 720x1280 each — so the tiles filled the screen and the page grew a
+  // horizontal scrollbar. The markup was fine; the stylesheet was not, and no
+  // test looked at the two together.
+  const css = readFileSync(join(ROOT, 'assets/css/app.css'), 'utf8');
+  const section = indexHtml.match(/<!-- VIDEOS:START -->[\s\S]*?<!-- VIDEOS:END -->/)[0];
+
+  const used = new Set();
+  for (const [, list] of section.matchAll(/class="([^"]+)"/g)) {
+    for (const c of list.trim().split(/\s+/)) used.add(c);
+  }
+  // `reveal` is behavioural — the scroll observer adds the visible state.
+  used.delete('reveal');
+
+  for (const c of used) {
+    assert.ok(css.includes('.' + c),
+      `.${c} is on an element in the videos section but has no rule in app.css`);
+  }
+
+  // The one that broke, named explicitly: a <video> must be given a width, or
+  // the browser uses the file's own 720x1280.
+  assert.match(css, /\.vcard__video\s*\{[^}]*width:/,
+    '.vcard__video must set a width, or the videos render at full resolution');
+
+  // The build writes --vgrid-cols on the element; the stylesheet has to read it.
+  assert.match(section, /--vgrid-cols:\s*\d+/, 'the build did not write --vgrid-cols');
+  assert.match(css, /grid-template-columns:\s*repeat\(var\(--vgrid-cols/,
+    'app.css ignores --vgrid-cols, so the column count the build picked does nothing');
+});

@@ -8,9 +8,11 @@
 import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, relative, sep } from 'node:path';
-import { ORIGIN } from './site.mjs';
+import { ORIGIN, abs } from './site.mjs';
+import { videos, videoTitle, videoDescription } from './videos.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const meta = JSON.parse(readFileSync(join(ROOT, 'tools/video-meta.json'), 'utf8'));
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'docs', 'tools', '.superpowers', '.vercel', 'IMAGES', 'shots']);
 
 function servedHtml(dir) {
@@ -43,15 +45,44 @@ for (const file of servedHtml(ROOT)) {
 
 pages.sort((a, b) => a.loc.localeCompare(b.loc));
 
+// XML, not HTML: a bare & in "Nisha & Bala" makes the whole sitemap unparseable
+// and Search Console rejects the file rather than the one entry.
+const xesc = (s) => String(s)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+
+// The VideoObject markup on the page tells a crawler what a video is once it
+// has found it. This is what gets it found: Google's video index is fed from
+// the sitemap extension far more reliably than from on-page markup alone.
+// All five live on the home page, and one <url> may carry many <video:video>.
+const videoEntries = (loc) => {
+  if (loc !== ORIGIN + '/') return [];
+  return videos.filter((v) => v.slug && meta[v.slug]).map((v) => [
+    '    <video:video>',
+    '      <video:thumbnail_loc>' + xesc(abs('assets/img/video/' + v.slug + '.jpg')) + '</video:thumbnail_loc>',
+    '      <video:title>' + xesc(videoTitle(v)) + '</video:title>',
+    '      <video:description>' + xesc(videoDescription(v)) + '</video:description>',
+    '      <video:content_loc>' + xesc(abs('assets/video/' + v.slug + '.mp4')) + '</video:content_loc>',
+    '      <video:duration>' + meta[v.slug].seconds + '</video:duration>',
+    '      <video:publication_date>' + v.published + '</video:publication_date>',
+    '      <video:family_friendly>yes</video:family_friendly>',
+    '      <video:requires_subscription>no</video:requires_subscription>',
+    '      <video:live>no</video:live>',
+    '    </video:video>',
+  ].join('\n'));
+};
+
 const xml = [
   '<?xml version="1.0" encoding="UTF-8"?>',
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+  '        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">',
   ...pages.map((p) => [
     '  <url>',
     '    <loc>' + p.loc + '</loc>',
     '    <lastmod>' + p.lastmod + '</lastmod>',
     '    <changefreq>weekly</changefreq>',
     '    <priority>' + p.priority + '</priority>',
+    ...videoEntries(p.loc),
     '  </url>',
   ].join('\n')),
   '</urlset>',

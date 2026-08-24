@@ -1,6 +1,6 @@
 // Builds the client-videos section. Run via tools/build.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
-import { videos, PLACEHOLDERS } from './videos.mjs';
+import { videos, PLACEHOLDERS, videoTitle, videoDescription } from './videos.mjs';
 import { ORIGIN, abs } from './site.mjs';
 
 // Durations are measured by `npm run videos` and committed, because this build
@@ -95,9 +95,8 @@ const videoGraph = () => {
   const nodes = hostedOnes.map((v) => ({
     '@type': 'VideoObject',
     '@id': ORIGIN + '/#video-' + v.slug,
-    name: v.client + ' on working with Grofast Digital',
-    description: v.says
-      || v.client + ' talking on camera about working with Grofast Digital, filmed at their own premises.',
+    name: videoTitle(v),
+    description: videoDescription(v),
     thumbnailUrl: abs('assets/img/video/' + v.slug + '.jpg'),
     contentUrl: abs('assets/video/' + v.slug + '.mp4'),
     uploadDate: v.published,
