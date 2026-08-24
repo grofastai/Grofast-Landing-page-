@@ -406,6 +406,52 @@ test('the process nodes sit exactly on the curve', () => {
   });
 });
 
+test('the process curve never runs through step copy', () => {
+  // The nodes are held on the curve by the test above, but nothing held the
+  // curve away from the text hanging off them. Two drafts of this path ran the
+  // line straight through three copy blocks, and it was only caught by looking
+  // at a screenshot. The rule the final geometry follows is: leave a node
+  // horizontally, and only descend in the empty channel between the columns.
+  const svg = indexHtml.match(/<svg class="process__curve" viewBox="0 0 (\d+) (\d+)"[\s\S]*?d="([^"]+)"/);
+  assert.ok(svg, 'the process curve is missing');
+  const [, vbW, vbH, d] = svg;
+  const W = Number(vbW), H = Number(vbH);
+
+  const nums = (str) => str.match(/-?[\d.]+/g).map(Number);
+  let cursor = nums(d.match(/M([^C]+)/)[1]);
+  const points = [];
+  for (const m of d.matchAll(/C([^C]+)/g)) {
+    const [x1, y1, x2, y2, x3, y3] = nums(m[1]);
+    for (let i = 0; i <= 200; i++) {
+      const t = i / 200, u = 1 - t;
+      points.push([
+        u * u * u * cursor[0] + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t * x3,
+        u * u * u * cursor[1] + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t * y3,
+      ]);
+    }
+    cursor = [x3, y3];
+  }
+
+  // A step's copy hangs below its node, the width of the step. The depth is
+  // read off the CSS rather than measured: the title clears the node by 42px
+  // and title plus body run to roughly 175 units at the track's own scale.
+  // Conservative on purpose — the point is to catch a node or a control point
+  // being moved into the text, not to police it to the pixel.
+  const COPY_W = 0.26 * W, COPY_TOP = 30, COPY_BOTTOM = 175;
+  const steps = [...indexHtml.matchAll(/<li class="pstep" style="--x:([\d.]+)%;--y:([\d.]+)%"/g)]
+    .map((m) => [Number(m[1]) / 100 * W, Number(m[2]) / 100 * H]);
+  assert.equal(steps.length, 6, `expected 6 steps, parsed ${steps.length}`);
+
+  steps.forEach(([nx, ny], i) => {
+    const hit = points.find(([x, y]) =>
+      x > nx && x < nx + COPY_W && y > ny + COPY_TOP && y < ny + COPY_BOTTOM);
+    assert.ok(!hit, hit && `the curve passes through step ${i + 1}'s copy at `
+      + `${hit[0].toFixed(0)},${hit[1].toFixed(0)} — the block runs `
+      + `${nx.toFixed(0)},${(ny + COPY_TOP).toFixed(0)} to `
+      + `${(nx + COPY_W).toFixed(0)},${(ny + COPY_BOTTOM).toFixed(0)}`);
+  });
+});
+
 test('no committed image ships without being used', () => {
   // Eleven logos from the original bundle sat here long after the managed
   // image folders replaced them — 723KB, committed, and served on every
