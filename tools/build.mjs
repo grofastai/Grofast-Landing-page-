@@ -2,7 +2,7 @@
 // and the roster. Run: node tools/build.mjs
 import { execSync } from 'node:child_process';
 
-for (const step of ['sync-images.mjs', 'build-hero.mjs', 'build-marquee.mjs', 'build-brands.mjs', 'build-videos.mjs', 'logo-report.mjs', 'content-todo.mjs']) {
+for (const step of ['sync-images.mjs', 'build-hero.mjs', 'build-marquee.mjs', 'build-brands.mjs', 'build-videos.mjs', 'build-edit.mjs', 'logo-report.mjs', 'content-todo.mjs']) {
   process.stdout.write('· ' + step + ' — ');
   execSync('node tools/' + step, { stdio: 'inherit' });
 }

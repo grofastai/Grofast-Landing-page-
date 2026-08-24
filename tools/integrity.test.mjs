@@ -391,6 +391,8 @@ test('every page offers a social preview image that exists', () => {
   for (const file of servedHtmlFiles) {
     const html = readFileSync(file, 'utf8');
     const name = relative(ROOT, file);
+    // A page that tells crawlers to stay away has nothing to preview.
+    if (/name="robots" content="noindex/.test(html)) continue;
     assert.match(html, /<meta property="og:image" content="([^"]+)"/,
       `${name} has no og:image`);
     assert.ok(html.includes('content="' + expected + '"'),
@@ -398,4 +400,22 @@ test('every page offers a social preview image that exists', () => {
     assert.match(html, /name="twitter:card" content="summary_large_image"/,
       `${name} has no twitter:card, so X shows a thumbnail instead of the card`);
   }
+});
+
+test('the edit page stays out of the way', () => {
+  // It is an admin form on a public host. Nothing should link to it, search
+  // engines should not index it, and its password must never be in the page —
+  // the server holds it, the browser only sends what the user types.
+  const edit = readFileSync(join(ROOT, 'edit.html'), 'utf8');
+  assert.match(edit, /name="robots" content="noindex/, 'the edit page must be noindex');
+  assert.doesNotMatch(edit, /EDIT_PASSWORD|process\.env/,
+    'the edit page must not carry the password or reference server env');
+  assert.doesNotMatch(indexHtml, /href="[^"]*edit\.html/,
+    'nothing on the public page should link to the edit page');
+
+  // The saved figures are typed by a person and rendered onto the public page.
+  const js = readFileSync(join(ROOT, 'assets', 'js', 'site.js'), 'utf8');
+  const applied = js.slice(js.indexOf('/api/numbers'));
+  assert.match(applied, /textContent = v\.before/, 'figures must be set as text, not markup');
+  assert.match(applied, /textContent = v\.now/, 'figures must be set as text, not markup');
 });

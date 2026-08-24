@@ -52,3 +52,40 @@ if (track) {
   syncArrows();
 }
 
+
+// Follower figures saved from /edit. The numbers are already in the HTML from
+// the roster; this only replaces a card when the store has something for it, so
+// a failed fetch, an empty store or a removed function all leave the page as
+// the build left it.
+const cards = [...document.querySelectorAll('.bcard[data-slug]')];
+if (cards.length && 'fetch' in window) {
+  fetch('/api/numbers')
+    .then((r) => (r.ok ? r.json() : null))
+    .then((saved) => {
+      if (!saved) return;
+      for (const card of cards) {
+        const v = saved[card.dataset.slug];
+        if (!v || !v.before || !v.now) continue;
+        const slot = card.querySelector('.growth');
+        if (!slot) continue;
+        slot.className = 'growth';
+        slot.innerHTML =
+          '<span class="growth__col"><span class="growth__k">Before</span>' +
+          '<span class="growth__v"></span></span>' +
+          '<span class="growth__arrow" aria-hidden="true">\u2192</span>' +
+          '<span class="growth__col"><span class="growth__k">Now</span>' +
+          '<span class="growth__v growth__v--now"></span></span>';
+        // textContent, not innerHTML: these strings come from a store that a
+        // person types into, and they land on the public page.
+        slot.querySelectorAll('.growth__v')[0].textContent = v.before;
+        slot.querySelectorAll('.growth__v')[1].textContent = v.now;
+        if (v.asOf) {
+          const when = document.createElement('span');
+          when.className = 'growth__asof';
+          when.textContent = 'as of ' + v.asOf;
+          slot.insertAdjacentElement('afterend', when);
+        }
+      }
+    })
+    .catch(() => { /* the build-time figures stand */ });
+}
