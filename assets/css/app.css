@@ -644,14 +644,11 @@ h1, h2, h3, h4 { font-weight: 600; }
   aspect-ratio: 1200 / 1360; }
 .pstep { position: absolute; left: var(--x); top: var(--y); width: 26cqw; }
 
-/* The line draws itself once the track comes into view. pathLength="1"
-   normalises the dash to the whole path, so the geometry can change without
-   anyone having to re-measure it. Under reduced motion, or with no JS at all,
-   js-reveal is never set and the line is simply drawn. */
-.js-reveal .process__track.reveal { opacity: 1; transform: none; }
-.js-reveal .process__track.reveal .process__curve path { stroke-dashoffset: 1; }
-.js-reveal .process__track.reveal.is-in .process__curve path {
-  stroke-dashoffset: 0; transition: stroke-dashoffset 2.2s cubic-bezier(.42,0,.18,1); }
+/* The line is painted, not animated in. A scroll-triggered stroke-dashoffset
+   draw was tried and removed: it hides the section's centrepiece until an
+   observer fires and a transition finishes, so every automated capture — this
+   repo's own `npm run shots` included — photographed the band with no line at
+   all. A flourish is not worth a section that can render empty. */
 
 /* The node sits on the curve, the numeral beside it, the copy below both. */
 .pstep__dot {
