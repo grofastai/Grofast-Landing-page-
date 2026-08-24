@@ -7,10 +7,10 @@ was derived from the account name and handle; correct any that are wrong.
 
 | # | Brand | Description | Still needed |
 |---|-------|-------------|--------------|
-| 1 | Crave House | Food and beverage brand. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
+| 1 | Crave House | Food and beverage brand. | what we did (1-2 sentences), highest video views, total views, revenue generated |
 | 2 | Manohar & Co | Electrical goods retailer. | highest video views |
-| 3 | Evan Styles & Makeover | Salon offering styling and makeover services. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
-| 4 | Aasife Biriyani | Biriyani restaurant in Krishnagiri. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
+| 3 | Evan Styles & Makeover | Salon offering styling and makeover services. | what we did (1-2 sentences), highest video views, total views, revenue generated |
+| 4 | Aasife Biriyani | Biriyani restaurant in Krishnagiri. | what we did (1-2 sentences), highest video views, total views, revenue generated |
 | 5 | Sri Netra Eye Care | Eye care clinic and opticals. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
 | 6 | Tiny Hearts Preschool | Preschool and early years education. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
 | 7 | PN Construction Builders | Construction and building contractor. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |

@@ -1,0 +1,65 @@
+# Grofast Digital
+#
+# The answer engines are named and allowed explicitly rather than left to the
+# wildcard. Several of them treat an absent rule differently from an allow, and
+# being quotable in an answer engine is the point of the FAQ and the structured
+# data on the home page.
+#
+# Nothing here is disallowed: the site is one public page of client proof, and
+# the only thing worth hiding from a crawler would be an admin route, of which
+# there is currently none. Add a Disallow the day one comes back.
+
+User-agent: *
+Allow: /
+
+# --- search ---
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+# --- answer engines and AI search crawlers ---
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+Sitemap: https://grofasttestimonials.vercel.app/sitemap.xml

@@ -67,7 +67,13 @@ const SHOTS = [
   ['home-phone', { page: 'index.html', width: 390, height: 1100 }],
   ['home-phone-wall', { page: 'index.html', width: 390, height: 900, scrollTo: 'act-brands' }],
   ['home-videos', { page: 'index.html', width: 1280, height: 900, scrollTo: 'act-videos-wall' }],
+  ['home-services', { page: 'index.html', width: 1280, height: 1000, scrollTo: 'act-services' }],
+  ['home-phone-services', { page: 'index.html', width: 390, height: 1200, scrollTo: 'act-services' }],
+  ['home-areas', { page: 'index.html', width: 1280, height: 900, scrollTo: 'act-areas' }],
+  ['home-faq', { page: 'index.html', width: 1280, height: 1000, scrollTo: 'act-faq' }],
+  ['home-phone-faq', { page: 'index.html', width: 390, height: 1200, scrollTo: 'act-areas' }],
   ['home-contact', { page: 'index.html', width: 1280, height: 900, scrollTo: 'act-ask' }],
+  ['home-phone-contact', { page: 'index.html', width: 390, height: 1200, scrollTo: 'act-ask' }],
 ];
 
 mkdirSync('shots', { recursive: true });

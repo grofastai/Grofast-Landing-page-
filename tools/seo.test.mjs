@@ -1,0 +1,180 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const ORIGIN = 'https://grofasttestimonials.vercel.app';
+const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
+
+/** The single JSON-LD graph in the head, parsed. */
+function graph() {
+  const block = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(block, 'index.html carries no JSON-LD block');
+  const parsed = JSON.parse(block[1]);
+  assert.ok(Array.isArray(parsed['@graph']), 'the JSON-LD must be a single @graph');
+  return parsed['@graph'];
+}
+const node = (type) => graph().find((n) => n['@type'] === type);
+
+/* ---------- head ---------- */
+
+test('the structured data is valid JSON and one graph, not several blocks', () => {
+  // Two separate ld+json blocks describing the same business is the usual way
+  // this drifts into two entities, which is the opposite of the point.
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">/g)];
+  assert.equal(blocks.length, 1, `expected one JSON-LD block, found ${blocks.length}`);
+  assert.ok(graph().length >= 3, 'the graph should hold the business, the site and the FAQ');
+});
+
+test('the title and description lead with the service and the place', () => {
+  // "Social media growth for local businesses" described the offer and named
+  // nowhere. Nobody searches that; they search a service and a town.
+  const title = html.match(/<title>([^<]+)<\/title>/)[1];
+  assert.match(title, /Krishnagiri/, 'the title must name the home district');
+  assert.ok(title.length <= 75, `the title is ${title.length} chars and will be truncated`);
+
+  const desc = html.match(/<meta name="description" content="([^"]+)"/)[1];
+  assert.ok(desc.length >= 110 && desc.length <= 200,
+    `the description is ${desc.length} chars — aim for 110-200`);
+  assert.match(desc, /Krishnagiri|Hosur/, 'the description must name a place');
+});
+
+test('the geo meta and the structured data agree on where the office is', () => {
+  // Two different coordinate pairs on one page is read as two businesses, and
+  // the local pack is the thing this page most needs to appear in.
+  const pos = html.match(/<meta name="geo\.position" content="([\d.]+);([\d.]+)"/);
+  assert.ok(pos, 'geo.position is missing');
+  const icbm = html.match(/<meta name="ICBM" content="([\d.]+), ?([\d.]+)"/);
+  assert.ok(icbm, 'ICBM is missing');
+  assert.deepEqual([icbm[1], icbm[2]], [pos[1], pos[2]], 'ICBM and geo.position disagree');
+
+  const geo = node('ProfessionalService').geo;
+  assert.equal(String(geo.latitude), pos[1], 'the JSON-LD latitude differs from geo.position');
+  assert.equal(String(geo.longitude), pos[2], 'the JSON-LD longitude differs from geo.position');
+});
+
+/* ---------- entity consistency ---------- */
+
+test('the business node carries the same contact details as the page', () => {
+  // NAP consistency is the whole mechanism of local ranking. If the phone in
+  // the markup and the phone in the contact block differ, they are two records.
+  const org = node('ProfessionalService');
+  assert.ok(org, 'there is no ProfessionalService node');
+  for (const field of ['name', 'description', 'address', 'geo', 'telephone', 'email', 'url']) {
+    assert.ok(org[field], `the business node is missing ${field}`);
+  }
+  const digits = (s) => s.replace(/\D/g, '');
+  const phones = new Set([org.telephone, ...org.contactPoint.map((c) => c.telephone)].map(digits));
+  for (const p of phones) {
+    assert.ok(html.includes('tel:+' + p), `${p} is in the markup but is not a tel: link on the page`);
+  }
+  assert.ok(html.includes(org.email), 'the email in the markup is not on the page');
+  assert.match(html, new RegExp(org.address.addressLocality), 'the locality is not on the page');
+});
+
+test('every served area is also named in body copy', () => {
+  // areaServed alone ranks for nothing. The words have to be on the page, and
+  // the two lists drifting apart is how that quietly stops being true.
+  const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]*>/g, ' ');
+  for (const area of node('ProfessionalService').areaServed) {
+    if (area['@type'] !== 'City') continue;
+    assert.ok(text.includes(area.name),
+      `${area.name} is in areaServed but appears nowhere in the page's text`);
+  }
+});
+
+test('the offer catalog matches the services the page actually lists', () => {
+  const section = html.match(/id="act-services"[\s\S]*?<\/section>/)[0];
+  const listed = [...section.matchAll(/<li>([^<]+)<\/li>/g)]
+    .map((m) => m[1].replace(/&amp;/g, '&').replace(/&mdash;/g, '—').trim());
+  assert.ok(listed.length > 10, `only found ${listed.length} services in the section`);
+
+  const offered = node('ProfessionalService').hasOfferCatalog.itemListElement
+    .flatMap((c) => c.itemListElement.map((o) => o.itemOffered.name));
+  for (const name of listed) {
+    // The voiceover line carries its languages inline on the page and is
+    // shortened in the markup; everything else must match word for word.
+    if (name.startsWith('Professional RJ voiceover') || name.startsWith('Influencer marketing')) continue;
+    assert.ok(offered.includes(name),
+      `"${name}" is offered on the page but missing from hasOfferCatalog`);
+  }
+});
+
+/* ---------- FAQ ---------- */
+
+test('every FAQ answer in the markup is visible on the page', () => {
+  // Structured data describing an answer the visitor cannot read is a manual
+  // action, not a ranking. The wording has to be identical, not merely similar.
+  // The page writes its apostrophes as &rsquo; and the JSON-LD writes them
+  // straight, so both sides are flattened to one form before comparing —
+  // otherwise this fails on typography rather than on drifting wording.
+  const flatten = (s) => s
+    .replace(/&amp;/g, '&').replace(/&mdash;/g, '—')
+    .replace(/&rsquo;|[’‘]/g, "'").replace(/&#8377;/g, '₹')
+    .replace(/\s+/g, ' ').trim();
+  const text = flatten(html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]*>/g, ' '));
+
+  const faq = node('FAQPage');
+  assert.ok(faq, 'there is no FAQPage node');
+  assert.ok(faq.mainEntity.length >= 5, 'a FAQ of fewer than five questions is not worth marking up');
+  for (const q of faq.mainEntity) {
+    assert.ok(text.includes(flatten(q.name)),
+      `the question "${q.name}" is not visible on the page`);
+    assert.ok(text.includes(flatten(q.acceptedAnswer.text)),
+      `the answer to "${q.name}" is not visible on the page`);
+  }
+});
+
+test('no FAQ answer opens with a pronoun', () => {
+  // An answer is lifted away from this page and quoted on its own. "We shoot
+  // in Tamil" identifies nobody once that happens; the entity has to be inside
+  // the sentence.
+  for (const q of node('FAQPage').mainEntity) {
+    assert.doesNotMatch(q.acceptedAnswer.text, /^(We|Our|Us|They|It)\b/,
+      `"${q.name}" opens with a pronoun, so the quote loses the business's name`);
+  }
+});
+
+/* ---------- crawl files ---------- */
+
+test('robots.txt lets the search and answer engines in by name', () => {
+  // Named rather than left to the wildcard: several of these crawlers treat an
+  // absent rule differently from an explicit allow, and an answer engine that
+  // never fetched the page cannot cite the business in an answer.
+  const robots = readFileSync(join(ROOT, 'robots.txt'), 'utf8');
+  for (const bot of ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot',
+    'Google-Extended', 'Bingbot', 'Applebot-Extended', 'meta-externalagent']) {
+    assert.match(robots, new RegExp('User-agent: ' + bot + '\\s*\\nAllow: /'),
+      `${bot} is not explicitly allowed`);
+  }
+  assert.match(robots, new RegExp('Sitemap: ' + ORIGIN + '/sitemap\\.xml'));
+});
+
+test('nothing robots.txt blocks is a page we then ask to have indexed', () => {
+  // A Disallow left behind after a route is deleted is harmless; one left
+  // behind over a route that came back as a public page is not.
+  const robots = readFileSync(join(ROOT, 'robots.txt'), 'utf8');
+  const blocked = [...robots.matchAll(/^Disallow: (\S+)/gm)].map((m) => m[1]);
+  const sitemap = existsSync(join(ROOT, 'sitemap.xml'))
+    ? readFileSync(join(ROOT, 'sitemap.xml'), 'utf8') : '';
+  for (const path of blocked) {
+    assert.ok(!sitemap.includes('<loc>' + ORIGIN + path),
+      `${path} is disallowed in robots.txt but listed in the sitemap`);
+  }
+});
+
+test('the sitemap lists the home page and nothing that asks not to be indexed', () => {
+  const path = join(ROOT, 'sitemap.xml');
+  assert.ok(existsSync(path), 'sitemap.xml is missing — run node tools/build-sitemap.mjs');
+  const xml = readFileSync(path, 'utf8');
+  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.ok(locs.includes(ORIGIN + '/'), 'the home page is not in the sitemap');
+  assert.ok(!locs.some((l) => l.includes('edit.html')), 'the admin form is in the sitemap');
+
+  // The canonical and the sitemap must name the same URL, or they nominate two
+  // different pages as the one to index.
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)[1];
+  assert.ok(locs.includes(canonical), `the canonical ${canonical} is not in the sitemap`);
+});

@@ -71,7 +71,7 @@ const cards = brands.map((b) => {
   if (b.profile) {
     inner.push('              <span class="bcard__cta">Their Instagram <span aria-hidden="true">↗</span></span>');
     return [
-      '          <li class="bcard" data-slug="' + b.slug + '">',
+      '          <li class="bcard">',
       '            <a class="bcard__link" href="' + esc(b.profile) + '" target="_blank" rel="noopener noreferrer">',
       ...inner,
       '            </a>',
@@ -79,7 +79,7 @@ const cards = brands.map((b) => {
     ].join(NL);
   }
   return [
-    '          <li class="bcard" data-slug="' + b.slug + '">',
+    '          <li class="bcard">',
     '            <div class="bcard__link bcard__link--flat">',
     ...inner,
     '            </div>',

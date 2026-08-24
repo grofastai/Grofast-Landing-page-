@@ -10,13 +10,16 @@ import { logoFor } from './logos.mjs';
 // `sample: true` means the story text is placeholder and the card carries a
 // visible SAMPLE band. Replace `story` and flip the flag — no layout work.
 const roster = [
-  { slug: 'crave-house', about: "Food and beverage brand.",        name: 'Crave House',            industry: 'Food & beverage',   aliases: ['Crave House'], profile: 'https://www.instagram.com/crave_house24' },
+  { slug: 'crave-house', about: "Food and beverage brand.",        name: 'Crave House',            industry: 'Food & beverage',   aliases: ['Crave House'], profile: 'https://www.instagram.com/crave_house24',
+    metrics: { startFollowers: '0', nowFollowers: '549', highestViews: null, totalViews: null, revenue: null } },
   { slug: 'manohar-electricals', about: "Electrical goods retailer.", name: 'Manohar & Co',          industry: 'Electrical retail', aliases: ['Manohar & Co'], profile: 'https://www.instagram.com/manohar_electricals_shop',
     sample: false, counter: true,
     story: 'A local electrical retailer with a dormant profile. Seven scripted videos later the page became the shop’s busiest salesperson — and the walk-ins arrived quoting the reels.',
-    metrics: { startFollowers: '1,000', nowFollowers: '27,000+', highestViews: null, totalViews: '2.6M', revenue: '₹5L+' } },
-  { slug: 'evan-styles', about: "Salon offering styling and makeover services.",        name: 'Evan Styles & Makeover', industry: 'Salon & makeover',  aliases: ['Evan Styles & Makeover'], profile: 'https://www.instagram.com/evan_styles_makeover' },
-  { slug: 'aasife-biriyani', about: "Biriyani restaurant in Krishnagiri.",    name: 'Aasife Biriyani',        industry: 'Restaurant',        aliases: ['Aasife Biriyani', 'aasife'], profile: 'https://www.instagram.com/aasifebiriyanikrishnagiri' },
+    metrics: { startFollowers: '2,500', nowFollowers: '59.6K', highestViews: null, totalViews: '2.6M', revenue: '₹5L+' } },
+  { slug: 'evan-styles', about: "Salon offering styling and makeover services.",        name: 'Evan Styles & Makeover', industry: 'Salon & makeover',  aliases: ['Evan Styles & Makeover'], profile: 'https://www.instagram.com/evan_styles_makeover',
+    metrics: { startFollowers: '16,000', nowFollowers: '18,000', highestViews: null, totalViews: null, revenue: null } },
+  { slug: 'aasife-biriyani', about: "Biriyani restaurant in Krishnagiri.",    name: 'Aasife Biriyani',        industry: 'Restaurant',        aliases: ['Aasife Biriyani', 'aasife'], profile: 'https://www.instagram.com/aasifebiriyanikrishnagiri',
+    metrics: { startFollowers: '100', nowFollowers: '7,000', highestViews: null, totalViews: null, revenue: null } },
   { slug: 'netra-eye-care', about: "Eye care clinic and opticals.",     name: 'Sri Netra Eye Care',     industry: 'Eye care & opticals', aliases: ['Sri Netra Eye Care', 'netra eye care'], profile: 'https://www.instagram.com/sri_netra_eyecare_opticals' },
   { slug: 'tiny-hearts-preschool', about: "Preschool and early years education.", name: 'Tiny Hearts Preschool', industry: 'Early education', aliases: ['Tiny Hearts Preschool', 'tiny hearts'], profile: 'https://www.instagram.com/tiny_hearts_preschool' },
   { slug: 'pn-construction', about: "Construction and building contractor.",    name: 'PN Construction Builders', industry: 'Construction',    aliases: ['PN Construction Builders', 'pn construction'], profile: 'https://www.instagram.com/pn_construction_builders' },

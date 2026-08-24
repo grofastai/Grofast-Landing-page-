@@ -108,12 +108,24 @@ phone shoots vertical.
 `CONTENT-NEEDED.md` lists exactly what is still missing, per client. It is
 generated, so it can never disagree with the data.
 
+
+## Contact details
+
+They live in one place only: the `#act-ask` section of `index.html`. WhatsApp
+(9159124541), both call numbers, the email and the Kaveripattinam office all
+sit in the `.reach` list, and a test fails if any of them goes missing. The
+brochure is the source of truth — if a number changes there, change it here.
+
+The main site, www.grofastdigital.com, is a separate Laravel build that is not
+in this repo. This site links to it from the contact block; it carries the
+package pricing that this one deliberately leaves out.
+
 ## Commands
 
 ```bash
 npm install            # once, for the image resizer
 npm run build          # regenerate everything
-npm test               # 43 checks
+npm test               # 47 checks
 npm run shots          # render the site to shots/ and look at it
 ```
 
@@ -155,12 +167,16 @@ These exist because each one has already caught a real mistake:
 - Every `@font-face` resolves, and no font file ships unreferenced.
 - The logo strip stays above the light band, and never pauses on hover.
 - Strip logos are letterboxed rather than cropped to their box.
+- Every contact route from the brochure is on the page, and both phone
+  numbers are dialable `tel:` links rather than typed text.
+- The services list stays free of prices; packages are quoted per client
+  and priced on www.grofastdigital.com.
 
 ## Layout
 
 ```
 index.html          the whole site — hero, logo strip, brands, videos,
-                    how we work, contact. There are no other pages.
+                    how we work, services, contact. There are no other pages.
 assets/css/app.css  all styling
 assets/js/          site.js (motion), app.js (scroll counter), lib/ (pure, tested)
 tools/              generators, roster, tests, shots.mjs

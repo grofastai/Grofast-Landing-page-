@@ -64,11 +64,13 @@ test('the approved hero still opens the index', () => {
 
 
 
-test('the home page runs hero, logos, brands, videos, method, ask', () => {
+test('the home page runs hero, logos, brands, videos, method, services, ask', () => {
   // The order was specified directly. Sections have been moved and removed on
   // this page repeatedly, and each move risks silently reshuffling the rest.
+  // Services sits after the proof on purpose: read before the work it is a
+  // brochure, read after it is a menu.
   const order = ['MARQUEE:START', 'id="act-brands"', 'id="act-videos-wall"',
-    'id="act-method"', 'id="act-ask"'];
+    'id="act-method"', 'id="act-services"', 'id="act-ask"'];
   let last = indexHtml.indexOf('gf-hero-sec');
   assert.ok(last > 0, 'the hero is missing');
   for (const marker of order) {
@@ -88,6 +90,44 @@ test('every page whose content is not real says so', () => {
     assert.ok(page.includes('Results not published yet'),
       `${relative(ROOT, file)} carries placeholder content without the sample band`);
   }
+});
+
+
+/* ---------- contact routes ---------- */
+
+test('every contact route from the brochure is reachable from the page', () => {
+  // The page shipped for weeks with a mailto as its only route. For a business
+  // whose customers are local shop owners, a missing phone number is the whole
+  // funnel: they will not open an email client to ask a question.
+  const routes = [
+    ['WhatsApp', 'https://wa.me/919159124541'],
+    ['first phone', 'tel:+919159124541'],
+    ['second phone', 'tel:+916382905922'],
+    ['email', 'mailto:grofastdigital@gmail.com'],
+  ];
+  for (const [what, href] of routes) {
+    assert.ok(indexHtml.includes(href), `the ${what} route is missing: ${href}`);
+  }
+  assert.match(indexHtml, /Kaveripattinam/, 'the office location is missing');
+});
+
+test('phone links are dialable, not decorative', () => {
+  // A number typed as text is not tappable on a phone, and a tel: href with
+  // spaces or brackets in it is not reliably dialable either.
+  const tels = [...indexHtml.matchAll(/href="tel:([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(tels.length >= 2, `expected both numbers as tel: links, found ${tels.length}`);
+  for (const t of tels) {
+    assert.match(t, /^\+[0-9]+$/, `tel:${t} is not a bare international number`);
+  }
+});
+
+test('the services list carries no prices', () => {
+  // Deliberate: packages are quoted per client and priced on the main site.
+  // A rate card copied here would go stale the first time one changed.
+  const section = indexHtml.match(/id="act-services"[\s\S]*?<\/section>/);
+  assert.ok(section, 'the services section is missing');
+  assert.doesNotMatch(section[0], /₹|Rs\.?\s*\d/,
+    'a price crept into the services list');
 });
 
 /* ---------- profile links ---------- */
@@ -391,8 +431,6 @@ test('every page offers a social preview image that exists', () => {
   for (const file of servedHtmlFiles) {
     const html = readFileSync(file, 'utf8');
     const name = relative(ROOT, file);
-    // A page that tells crawlers to stay away has nothing to preview.
-    if (/name="robots" content="noindex/.test(html)) continue;
     assert.match(html, /<meta property="og:image" content="([^"]+)"/,
       `${name} has no og:image`);
     assert.ok(html.includes('content="' + expected + '"'),
@@ -402,20 +440,3 @@ test('every page offers a social preview image that exists', () => {
   }
 });
 
-test('the edit page stays out of the way', () => {
-  // It is an admin form on a public host. Nothing should link to it, search
-  // engines should not index it, and its password must never be in the page —
-  // the server holds it, the browser only sends what the user types.
-  const edit = readFileSync(join(ROOT, 'edit.html'), 'utf8');
-  assert.match(edit, /name="robots" content="noindex/, 'the edit page must be noindex');
-  assert.doesNotMatch(edit, /EDIT_PASSWORD|process\.env/,
-    'the edit page must not carry the password or reference server env');
-  assert.doesNotMatch(indexHtml, /href="[^"]*edit\.html/,
-    'nothing on the public page should link to the edit page');
-
-  // The saved figures are typed by a person and rendered onto the public page.
-  const js = readFileSync(join(ROOT, 'assets', 'js', 'site.js'), 'utf8');
-  const applied = js.slice(js.indexOf('/api/numbers'));
-  assert.match(applied, /textContent = v\.before/, 'figures must be set as text, not markup');
-  assert.match(applied, /textContent = v\.now/, 'figures must be set as text, not markup');
-});
