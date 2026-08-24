@@ -12,21 +12,20 @@ was derived from the account name and handle; correct any that are wrong.
 | 3 | Evan Styles & Makeover | Salon offering styling and makeover services. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
 | 4 | Aasife Biriyani | Biriyani restaurant in Krishnagiri. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
 | 5 | Sri Netra Eye Care | Eye care clinic and opticals. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
-| 6 | Dr. Parthivision TVK | Public figure focused on helping others. | logo file, what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
-| 7 | Tiny Hearts Preschool | Preschool and early years education. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
-| 8 | PN Construction Builders | Construction and building contractor. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
-| 9 | SKB Silks & Readymades | Silk sarees and readymade clothing retailer. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
-| 10 | Adam Details | Car detailing studio in Pochampalli. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
-| 11 | Grandslam School | Preschool in Krishnagiri. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
-| 12 | Akashkrish KTM | KTM motorcycle dealership. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
-| 13 | Akashkrish Bajaj | Bajaj two-wheeler dealership in Hosur. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
-| 14 | Renault Prabha Cars | Renault car dealership. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
-| 15 | Akashkrish Toyota Hosur | Toyota car dealership in Hosur. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
-| 16 | TVS Chinnasammy | Two-wheeler dealership. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated, instagram link |
-| 17 | BGauss Dealership | Electric two-wheeler dealership. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated, instagram link |
-| 18 | Mahindra Dealership | Mahindra vehicle dealership. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated, instagram link |
-| 19 | Swegass | Makeup and beauty parlour. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated, instagram link |
-| 20 | Mugil Foundation | Charitable foundation. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated, instagram link |
+| 6 | Tiny Hearts Preschool | Preschool and early years education. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
+| 7 | PN Construction Builders | Construction and building contractor. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
+| 8 | SKB Silks & Readymades | Silk sarees and readymade clothing retailer. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
+| 9 | Adam Details | Car detailing studio in Pochampalli. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
+| 10 | Grandslam School | Preschool in Krishnagiri. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
+| 11 | Akashkrish KTM | KTM motorcycle dealership. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
+| 12 | Akashkrish Bajaj | Bajaj two-wheeler dealership in Hosur. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
+| 13 | Renault Prabha Cars | Renault car dealership. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
+| 14 | Akashkrish Toyota Hosur | Toyota car dealership in Hosur. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
+| 15 | TVS Chinnasammy | Two-wheeler dealership. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated, instagram link |
+| 16 | BGauss Dealership | Electric two-wheeler dealership. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated, instagram link |
+| 17 | Mahindra Dealership | Mahindra vehicle dealership. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated, instagram link |
+| 18 | Swegass | Makeup and beauty parlour. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated, instagram link |
+| 19 | Mugil Foundation | Charitable foundation. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated, instagram link |
 
 ## Fastest way to fill this in
 
@@ -40,7 +39,7 @@ Then it is an edit to `tools/brands.mjs` plus `node tools/build-brands.mjs`.
 
 ## Totals
 
-- Brands: 20
+- Brands: 19
 - Complete: 0
-- Missing a logo: 1
-- Missing results story: 19
+- Missing a logo: 0
+- Missing results story: 18

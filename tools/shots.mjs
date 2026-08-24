@@ -66,8 +66,8 @@ const SHOTS = [
   ['home-method', { page: 'index.html', width: 1280, height: 900, scrollTo: 'act-method' }],
   ['home-phone', { page: 'index.html', width: 390, height: 1100 }],
   ['home-phone-wall', { page: 'index.html', width: 390, height: 900, scrollTo: 'act-brands' }],
-  ['brand-desktop', { page: 'brands/manohar-electricals.html', width: 1280, height: 900 }],
-  ['brand-phone', { page: 'brands/manohar-electricals.html', width: 390, height: 1100 }],
+  ['home-videos', { page: 'index.html', width: 1280, height: 900, scrollTo: 'act-videos-wall' }],
+  ['home-contact', { page: 'index.html', width: 1280, height: 900, scrollTo: 'act-ask' }],
 ];
 
 mkdirSync('shots', { recursive: true });

@@ -48,15 +48,6 @@ test('no unrendered template syntax ships in any served HTML', () => {
 
 
 
-test('video beats are legible when the script never runs', () => {
-  const css = readFileSync(new URL('../assets/css/app.css', import.meta.url), 'utf8');
-  const base = css.match(/\.beat\s*\{[^}]*\}/);
-  assert.ok(base, '.beat rule not found');
-  assert.equal(/opacity\s*:\s*0?\.\d/.test(base[0]), false,
-    '.beat must not be dimmed by default — a JS failure would hide every beat label');
-  assert.ok(/\.beats\.is-live\s+\.beat\s*\{[^}]*opacity/.test(css),
-    'dimming must be opt-in behind .beats.is-live');
-});
 
 /* ---------- structure: index lists brands, each brand has a page ---------- */
 
@@ -71,22 +62,7 @@ test('the approved hero still opens the index', () => {
 });
 
 
-test('the flagship page carries the verified figures exactly', () => {
-  const manohar = readFileSync(join(ROOT, 'brands', 'manohar-electricals.html'), 'utf8');
-  for (const fact of ['1,000', '27,000', '2.6M', '5L']) {
-    assert.ok(manohar.includes(fact), `missing verified figure: ${fact}`);
-  }
-});
 
-test('every client page identifies Grofast and can be shared directly', () => {
-  for (const b of brands.filter((brand) => brand.personalBranding)) {
-    const page = readFileSync(join(ROOT, 'brands', b.slug + '.html'), 'utf8');
-    assert.match(page, /class="site-header site-header--case"/, `${b.name} is missing the Grofast header`);
-    assert.match(page, /id="main-content"/, `${b.name} is missing the main-content target`);
-    assert.match(page, new RegExp('rel="canonical" href="https://grofasttestimonials\\.vercel\\.app/brands/' + b.slug + '\\.html"'),
-      `${b.name} is missing its canonical URL`);
-  }
-});
 
 test('the home page runs hero, logos, brands, videos, method, ask', () => {
   // The order was specified directly. Sections have been moved and removed on
@@ -103,15 +79,6 @@ test('the home page runs hero, logos, brands, videos, method, ask', () => {
   }
 });
 
-test('the scroll narrative lives on the flagship page with its hooks intact', () => {
-  const manohar = readFileSync(join(ROOT, 'brands', 'manohar-electricals.html'), 'utf8');
-  assert.ok(manohar.includes('id="counter"'), 'missing #counter');
-  assert.ok(manohar.includes('id="arc"'), 'missing #arc');
-  assert.equal((manohar.match(/data-beat="/g) || []).length, 7, 'expected 7 beats');
-  const counter = manohar.match(/id="counter"[^>]*>([^<]*)</);
-  assert.equal(counter[1].trim(), '27,000',
-    'the counter must ship its final value so a JS failure still reads correctly');
-});
 
 test('every page whose content is not real says so', () => {
   for (const file of brandFiles) {
@@ -146,18 +113,25 @@ test('links carry no tracking parameters', () => {
   }
 });
 
-test('the index lists every case study and each link resolves to a real page', () => {
-  // The carousel covers personal-branding clients only; ads and promotion
-  // clients appear in the logo strip instead of getting a page.
+test('every card links to the client it names, and only to a real profile', () => {
+  // The carousel used to open a page on this site. There are no such pages now,
+  // so a card goes to the client's own Instagram — which is also the only way a
+  // visitor can still check a claim. A card must never link somewhere generic.
   const studies = brands.filter((b) => b.personalBranding);
   const carousel = indexHtml.match(/<!-- BRANDS:START -->[\s\S]*?<!-- BRANDS:END -->/);
   assert.ok(carousel, 'brand carousel markers are missing');
-  const hrefs = [...carousel[0].matchAll(/href="(brands\/[^"]+\.html)"/g)].map((m) => m[1]);
+
+  assert.doesNotMatch(carousel[0], /href="brands\//,
+    'a card still points at a per-client page, and those are gone');
+
+  const hrefs = [...carousel[0].matchAll(/class="bcard__link" href="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(hrefs.length, studies.length,
-    `expected ${studies.length} case-study links, found ${hrefs.length}`);
+    `expected ${studies.length} profile links, found ${hrefs.length}`);
   for (const href of hrefs) {
-    assert.ok(servedHtmlFiles.some((f) => relative(ROOT, f).split(sep).join('/') === href),
-      `brand link points at a page that does not exist: ${href}`);
+    assert.ok(studies.some((b) => b.profile === href),
+      `card links to ${href}, which is not a client profile in the roster`);
+    assert.match(href, /^https:\/\/www\.instagram\.com\/[^/]+/,
+      `${href} is not a profile path`);
   }
 });
 
@@ -316,14 +290,6 @@ test('every in-page anchor points at an element that exists', () => {
   }
 });
 
-test('the video beats stay pill-sized inside the pinned stage', () => {
-  // The list lives in a stage a full viewport tall. Without an explicit
-  // alignment a flex row stretches its children, which turned each beat into a
-  // 450px empty capsule — seven of them down the flagship case study.
-  const css = readFileSync(join(ROOT, 'assets', 'css', 'app.css'), 'utf8');
-  const rule = css.match(/\.beats \{[\s\S]*?\}/)[0];
-  assert.match(rule, /align-items: flex-start/);
-});
 
 test('every cross-page anchor points at an element that exists', () => {
   // The brand pages link back into the home page's sections — 45 links across

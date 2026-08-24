@@ -113,13 +113,12 @@ generated, so it can never disagree with the data.
 ```bash
 npm install            # once, for the image resizer
 npm run build          # regenerate everything
-npm test               # 62 checks
+npm test               # 43 checks
 npm run shots          # render the site to shots/ and look at it
 ```
 
-`npm run shots` writes seven PNGs — the home page and a brand page, at desktop
-and at phone width. Take a `name` argument to render a subset:
-`npm run shots phone`.
+`npm run shots` writes PNGs of the page at desktop and phone width. Take a
+`name` argument to render a subset: `npm run shots phone`.
 
 It is worth running before you call anything finished. Every fault the tests
 could not see was found this way: a headline set in red on red, two hero
@@ -160,8 +159,8 @@ These exist because each one has already caught a real mistake:
 ## Layout
 
 ```
-index.html          hero, logo strip, brand carousel, method, CTA
-brands/*.html       one per client — generated, do not edit by hand
+index.html          the whole site — hero, logo strip, brands, videos,
+                    how we work, contact. There are no other pages.
 assets/css/app.css  all styling
 assets/js/          site.js (motion), app.js (scroll counter), lib/ (pure, tested)
 tools/              generators, roster, tests, shots.mjs
