@@ -27,6 +27,14 @@ const META = 'tools/video-meta.json';
 const WIDTH = 720;
 const HEIGHT = 1280;
 
+// The poster is smaller than the video on purpose. A <video> poster is fetched
+// eagerly — preload="none" governs the media, not the still — so all five land
+// on first paint whether or not anyone scrolls that far. At 540 wide it is 3x
+// the phone tile and about 2.5x the desktop one, and it costs 40% less than
+// matching the video's 720.
+const POSTER_WIDTH = 540;
+const POSTER_HEIGHT = 960;
+
 const ff = (args) => execFileSync('ffmpeg', ['-y', '-v', 'error', ...args], { stdio: 'inherit' });
 
 /** Seconds of the finished file, rounded — for the VideoObject duration. */
@@ -87,9 +95,10 @@ for (const v of videos) {
     // through, and one closes on a fade to black — so any fixed fraction of
     // the duration picks a frame with no client in it for someone.
     ff(['-ss', String(v.posterAt), '-i', src, '-frames:v', '1',
-      '-vf', 'scale=' + WIDTH + ':' + HEIGHT + ':flags=lanczos',
-      '-q:v', '4', jpg]);
-    done.push('poster @' + v.posterAt + 's');
+      '-vf', 'scale=' + POSTER_WIDTH + ':' + POSTER_HEIGHT + ':flags=lanczos',
+      '-q:v', '5', jpg]);
+    done.push('poster @' + v.posterAt + 's ('
+      + Math.round(statSync(jpg).size / 1024) + 'KB)');
   }
 
   console.log(done.join(' + '));
