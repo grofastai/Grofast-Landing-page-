@@ -158,3 +158,65 @@ if (!reduced && ptrack && pcurve && typeof pcurve.getTotalLength === 'function')
   wide.addEventListener('change', sync);
   sync();
 }
+
+/* Client videos. Two rules: only one plays at a time, and on a small screen the
+   one a person taps takes over the viewport until they come back out.
+   The promoted element is the tile's own <video> — removing a media element
+   from its place in the document pauses it and drops what it has buffered, so
+   an overlay that moved the node would stutter on every open. Here only a
+   class changes; playback never notices. */
+const vwall = document.querySelector('#act-videos-wall');
+if (vwall) {
+  const vids = [...vwall.querySelectorAll('.vcard__video')];
+  const small = matchMedia('(max-width: 900px)');
+
+  const back = document.createElement('div');
+  back.className = 'vlight-back';
+  const shutBtn = document.createElement('button');
+  shutBtn.className = 'vlight-close';
+  shutBtn.type = 'button';
+  shutBtn.setAttribute('aria-label', 'Close video');
+  shutBtn.innerHTML = '&#10005;';
+  document.body.append(back, shutBtn);
+
+  let lit = null;
+  /* Opening pushes a history entry so the phone's own back gesture closes the
+     video instead of leaving the page. */
+  let pushed = false;
+
+  const open = (v) => {
+    if (lit === v) return;
+    lit = v;
+    v.classList.add('is-lit');
+    back.classList.add('is-on');
+    shutBtn.classList.add('is-on');
+    document.body.classList.add('vlight-open');
+    if (!pushed) { history.pushState({ vlight: 1 }, ''); pushed = true; }
+  };
+
+  const shut = (fromPop) => {
+    if (!lit) return;
+    lit.classList.remove('is-lit');
+    lit.pause();
+    lit = null;
+    back.classList.remove('is-on');
+    shutBtn.classList.remove('is-on');
+    document.body.classList.remove('vlight-open');
+    if (pushed) { pushed = false; if (!fromPop) history.back(); }
+  };
+
+  vids.forEach((v) => {
+    v.addEventListener('play', () => {
+      vids.forEach((other) => { if (other !== v) other.pause(); });
+      if (small.matches) open(v);
+    });
+    v.addEventListener('ended', () => shut(false));
+  });
+
+  back.addEventListener('click', () => shut(false));
+  shutBtn.addEventListener('click', () => shut(false));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(false); });
+  addEventListener('popstate', () => shut(true));
+  /* Rotating to a wide layout mid-play would leave a stranded fixed video. */
+  small.addEventListener('change', (e) => { if (!e.matches) shut(false); });
+}

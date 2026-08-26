@@ -1305,6 +1305,33 @@ a.way:hover .way__go, a.way:focus-visible .way__go {
    so a keyboard user sees the affordance a mouse user sees. */
 .vcard__video:focus-visible { border-color: var(--red); }
 
+/* ---- one at a time, and full screen on a phone ---- */
+/* The tiles are two-up on a phone and five-up on a desktop, so a 9:16 video
+   lands about 165px wide either way — too small to watch a person talk. Tapping
+   one promotes that same <video> to the viewport with position:fixed, rather
+   than moving it into an overlay: re-parenting a media element pauses it and
+   drops the buffer, so a move would stutter on every open. */
+.vlight-back { position: fixed; inset: 0; z-index: 190; background: rgba(3,1,2,.95);
+  opacity: 0; visibility: hidden; transition: opacity .22s ease, visibility .22s ease; }
+.vlight-back.is-on { opacity: 1; visibility: visible; }
+
+.vlight-close { position: fixed; z-index: 210; display: none; place-items: center;
+  top: calc(12px + env(safe-area-inset-top, 0px)); right: calc(12px + env(safe-area-inset-right, 0px));
+  width: 46px; height: 46px; padding: 0; cursor: pointer;
+  border: 1px solid rgba(255,255,255,.3); border-radius: 50%;
+  background: rgba(0,0,0,.6); color: #FFFFFF; font-size: 19px; line-height: 1; }
+.vlight-close.is-on { display: grid; }
+.vlight-close:hover, .vlight-close:focus-visible { background: var(--red); border-color: var(--red); }
+
+.vcard .vcard__video.is-lit {
+  position: fixed; inset: 0; z-index: 200; transform: none;
+  width: 100vw; height: 100dvh; max-height: 100dvh;
+  aspect-ratio: auto; object-fit: contain;
+  border: 0; border-radius: 0; background: #000000;
+}
+/* The page behind must not scroll while a video owns the screen. */
+body.vlight-open { overflow: hidden; }
+
 /* p.vcard__meta sits under a hosted tile; the linked variant is a span inside
    the anchor and already picks up the shared rule above. */
 p.vcard__meta { margin: 12px 2px 0; }
