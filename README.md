@@ -160,7 +160,7 @@ package pricing that this one deliberately leaves out.
 ```bash
 npm install            # once, for the image resizer
 npm run build          # regenerate everything
-npm test               # 67 checks
+npm test               # 70 checks
 npm run shots          # render the site to shots/ and look at it
 npm run videos         # transcode VIDEOS/ masters into web files (needs ffmpeg)
 ```

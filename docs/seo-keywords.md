@@ -87,16 +87,16 @@ Real behaviour in this market, and almost unserved by competitors:
 
 - `digital marketing agency Tamil` / `Tamil digital marketing company`
 - `Tamil ad film making Krishnagiri`
-- `Tamil voiceover for advertisement` — Grofast offers professional RJ voiceover
-  in Tamil and English, male and female. A **distinct, specific,
-  low-competition service**, and the least contested thing the agency sells.
+- `Tamil voiceover for advertisement` — still listed as a service, but no
+  longer given its own section on the page.
 - `vilambaram shoot Krishnagiri`, Tamil-script variants of "social media marketing"
 
-**Done:** the voiceover now has its own section (`#act-voice`) instead of one
-line of 14px body text inside the services list, and the entity declares it in
-`knowsAbout`. The section is deliberately quiet about rates and turnaround,
-because nothing in the repo states either — those are worth adding once known,
-since "how much does a Tamil voiceover cost" is the query behind the query.
+**Reversed, on the client's call.** A voiceover section was built and then
+removed at the client's request, along with the `knowsAbout` entry that went
+with it. Recording the reversal rather than deleting the recommendation: the
+keyword opportunity is real and unclaimed, but it is not one the business wants
+to lead with, so do not propose it again without asking. What remains is the
+single line inside `act-services`, which is where it started.
 
 ### Cluster D — brand and proof intent (what this page ranks for today)
 
@@ -235,8 +235,6 @@ is what gets it found.
 - A visible **service area** block naming Tier 1 and Tier 2 towns in body copy —
   structured data alone does not rank, the towns have to appear as text.
 - A visible **FAQ** section covering Cluster E, written for liftability.
-- A visible **Tamil RJ voiceover** section (Cluster C), lifted out of the
-  services list where it was one line of 14px body text.
 - `robots.txt` with AI-crawler allows, and a generated `sitemap.xml`.
 - **VideoObject markup for the five client testimonials**, generated from
   `tools/videos.mjs` so it cannot drift from the tiles it describes. Without
