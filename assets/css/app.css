@@ -1204,10 +1204,16 @@ a.way:hover .way__go, a.way:focus-visible .way__go {
   margin: 0 0 10px; font-size: 16px; font-weight: 600; letter-spacing: -.02em; }
 .areas__tag { font-family: var(--mono); font-size: 9px; letter-spacing: .2em;
   text-transform: uppercase; color: var(--red-on-ink); }
-/* The separator is written as &nbsp;&middot; so the dot is glued to the town
-   before it. With an ordinary space on both sides the wrap fell between town
-   and dot, and the second line opened with a stray middot. */
-.areas__list { margin: 0; font-size: 14px; line-height: 1.75; color: var(--muted); }
+/* One town per chip rather than a middot-separated run. The run was set as a
+   paragraph, so on a phone it wrapped wherever the width ran out: names split
+   across lines and the eye had to re-find the separator to tell where one town
+   ended and the next began. A chip is its own shape — the list is scanned
+   instead of read, and each name stays whole. */
+.areas__towns { display: flex; flex-wrap: wrap; gap: 7px;
+  margin: 0; padding: 0; list-style: none; }
+.areas__towns li { padding: 6px 11px; border: 1px solid var(--line); border-radius: 99px;
+  background: rgba(255,255,255,.04); font-size: 12.5px; line-height: 1.2;
+  color: var(--paper); white-space: nowrap; }
 
 .map__cap { display: none; }
 
