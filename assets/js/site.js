@@ -71,3 +71,90 @@ if (askform) {
     window.open(`https://wa.me/919159124541?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   });
 }
+
+/* The process curve, drawn by scroll position rather than on entry.
+ *
+ * The line has been painted flat until now because an earlier scroll-triggered
+ * draw left the band empty in every automated capture — it hid the section's
+ * centrepiece and then waited on an observer to bring it back. This version
+ * cannot do that. The path is only ever hidden by script, and only after the
+ * offset for the *current* scroll position has already been written, so the
+ * first frame after the class lands is correct rather than blank. Without JS,
+ * on a reduced-motion setting, or below the width where the curve is replaced
+ * by a vertical rail, the class is never added and the line stays painted.
+ *
+ * Scrubbed, not triggered: the offset is a function of scroll position, so
+ * scrolling back up un-draws the line and puts the steps out again. */
+const ptrack = document.querySelector('.process__track');
+const pcurve = ptrack?.querySelector('.process__curve path');
+if (!reduced && ptrack && pcurve && typeof pcurve.getTotalLength === 'function') {
+  const wide = window.matchMedia('(min-width: 1000px)');
+  const steps = [...ptrack.querySelectorAll('.pstep')];
+  const len = pcurve.getTotalLength();
+
+  // Where each node sits along the line, as a fraction of its length. The steps
+  // are placed by percentage of the track, not by path distance, so the nearest
+  // sampled point on the path is what maps one to the other. Measured once:
+  // both the path and the offsets are fixed in viewBox units.
+  const VB_W = 1200, VB_H = 1360, SAMPLES = 400;
+  const along = [];
+  for (let i = 0; i <= SAMPLES; i++) {
+    const at = (len * i) / SAMPLES;
+    const pt = pcurve.getPointAtLength(at);
+    along.push([pt.x, pt.y, at]);
+  }
+  const marks = steps.map((el) => {
+    const cs = getComputedStyle(el);
+    const sx = (parseFloat(cs.getPropertyValue('--x')) / 100) * VB_W;
+    const sy = (parseFloat(cs.getPropertyValue('--y')) / 100) * VB_H;
+    let best = 0, bestD = Infinity;
+    for (const [x, y, at] of along) {
+      const d = (x - sx) * (x - sx) + (y - sy) * (y - sy);
+      if (d < bestD) { bestD = d; best = at; }
+    }
+    return best / len;
+  });
+
+  let queued = false;
+  const draw = () => {
+    queued = false;
+    const r = ptrack.getBoundingClientRect();
+    const vh = window.innerHeight || 800;
+    // Anchored to the track's own edges rather than to a fraction of its height:
+    // the draw starts as its top enters low in the viewport and finishes as its
+    // bottom nears the foot of the screen. Tying it to height alone finished the
+    // line about 60% of the way down, leaving the last three nodes lit with the
+    // whole back half of the section still to scroll.
+    const startAt = vh * 0.85;
+    const endTop = vh * 0.9 - r.height;
+    const travel = Math.max(startAt - endTop, 1);
+    const p = Math.min(1, Math.max(0, (startAt - r.top) / travel));
+    pcurve.style.strokeDashoffset = String(len * (1 - p));
+    steps.forEach((el, i) => el.classList.toggle('is-on', p >= marks[i]));
+  };
+  const onScroll = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(draw);
+  };
+
+  const enable = () => {
+    pcurve.style.strokeDasharray = String(len);
+    draw();                                   // offset written before anything hides
+    ptrack.classList.add('process--draw');
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+  };
+  const disable = () => {
+    ptrack.classList.remove('process--draw');
+    pcurve.style.strokeDasharray = '';
+    pcurve.style.strokeDashoffset = '';
+    steps.forEach((el) => el.classList.remove('is-on'));
+    window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('resize', onScroll);
+  };
+
+  const sync = () => (wide.matches ? enable() : disable());
+  wide.addEventListener('change', sync);
+  sync();
+}

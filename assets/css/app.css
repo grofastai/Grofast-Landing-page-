@@ -720,11 +720,18 @@ h1, h2, h3, h4 { font-weight: 600; }
    .process__steps is inset:0 on the track, so 26% of it is 26cqw. */
 .pstep { position: absolute; left: var(--x); top: var(--y); width: 26%; width: 26cqw; }
 
-/* The line is painted, not animated in. A scroll-triggered stroke-dashoffset
-   draw was tried and removed: it hides the section's centrepiece until an
-   observer fires and a transition finishes, so every automated capture — this
-   repo's own `npm run shots` included — photographed the band with no line at
-   all. A flourish is not worth a section that can render empty. */
+/* The line is painted by default and drawn by scroll only under .process--draw,
+   which site.js adds after it has already written the offset for the current
+   scroll position. That ordering is the whole point: an earlier version hid the
+   section's centrepiece until an observer fired and a transition finished, so
+   every automated capture — this repo's own `npm run shots` included —
+   photographed the band with no line at all. Nothing here hides the path before
+   a correct offset exists, and no-JS, reduced-motion and the sub-1000px rail
+   never get the class. */
+.process--draw .pstep { opacity: .26; transition: opacity .4s ease; }
+.process--draw .pstep.is-on { opacity: 1; }
+.process--draw .pstep__dot { transform: scale(.55); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.process--draw .pstep.is-on .pstep__dot { transform: scale(1); }
 
 /* The node sits on the curve, the numeral beside it, the copy below both. */
 .pstep__dot {
