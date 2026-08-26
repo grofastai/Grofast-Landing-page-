@@ -315,8 +315,8 @@ body {
    they ride up behind this header. They are 4.5% white and the header sits on
    its own stacking level, which keeps the lockup readable over them. */
 .site-header { position: relative; z-index: 2; max-width: 1440px; margin: 0 auto; padding: 18px 40px 0; }
-.site-header__inner { display: flex; align-items: center; gap: 24px;
-  min-height: 52px; border-bottom: 1px solid var(--line); }
+.site-header__inner { display: flex; align-items: center; justify-content: center; gap: 24px;
+  min-height: 52px; }
 /* The lockup follows the printed one on the hoodie: GROFAST set large in caps,
    with the two companies centred underneath it, as they are on the print. The
    logo carries its own white outline, so it needs no plate on the red hero. */
@@ -918,7 +918,6 @@ h1, h2, h3, h4 { font-weight: 600; }
   .gf-col { display: contents !important; }
   .gf-card { width: calc(14.2857% - 7px); height: auto !important; aspect-ratio: 5/4; flex: none; }
 }
-@media (max-width: 520px) { .site-header__inner { padding-bottom: 10px; } }
 @media (max-width: 640px) { .gf-card { width: calc(20% - 7px) !important; } }
 @media (max-width: 380px) { .gf-card { width: calc(25% - 6px) !important; } }
 
