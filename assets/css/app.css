@@ -310,10 +310,35 @@ body {
   border-radius: 8px; background: var(--paper); color: var(--ink); font-weight: 700;
   text-decoration: none; transform: translateY(-160%); }
 .skip-link:focus { transform: translateY(0); }
+/* ---------- site header ---------- */
+/* The band's ghost cards hang above its own top edge on negative margins, so
+   they ride up behind this header. They are 4.5% white and the header sits on
+   its own stacking level, which keeps the lockup readable over them. */
+.site-header { position: relative; z-index: 2; max-width: 1440px; margin: 0 auto; padding: 18px 40px 0; }
+.site-header__inner { display: flex; align-items: center; gap: 24px;
+  min-height: 52px; border-bottom: 1px solid var(--line); }
+/* The mark plus a two-line lockup: the group name on top, the companies under
+   it. The logo carries its own white outline, so it needs no plate on the red
+   hero. */
+.site-brand { display: inline-flex; align-items: center; gap: 13px;
+  color: var(--paper); text-decoration: none; }
+.site-brand__mark { display: block; width: 44px; height: 44px; object-fit: contain; flex: none; }
+.site-brand__words { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.site-brand__name { font-family: var(--sans); font-size: 19px; font-weight: 600;
+  letter-spacing: -.01em; line-height: 1; }
+.site-brand__group { margin-left: 9px; font-family: var(--mono); font-size: 10px; font-weight: 400;
+  letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.74); }
+.site-brand__units { display: inline-flex; gap: 12px; font-family: var(--mono); font-size: 10px;
+  letter-spacing: .2em; line-height: 1; text-transform: uppercase; color: rgba(255,255,255,.6); }
 @media (max-width: 520px) {
   .site-brand__mark { width: 36px; height: 36px; }
   .site-brand__name { font-size: 17px; }
+  /* The group line drops under the name rather than trailing it, so a narrow
+     phone does not wrap it mid-phrase. */
+  .site-brand__group { display: block; margin-left: 0; margin-top: 5px; letter-spacing: .12em; }
+  .site-brand__units { gap: 10px; letter-spacing: .14em; }
 }
+
 .hero-cta { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 15px 26px;
   border: 1px solid transparent; border-radius: 99px; font-size: 13px; font-weight: 700;
   letter-spacing: .06em; text-decoration: none; text-transform: uppercase; }
@@ -897,11 +922,7 @@ h1, h2, h3, h4 { font-weight: 600; }
   .gf-col { display: contents !important; }
   .gf-card { width: calc(14.2857% - 7px); height: auto !important; aspect-ratio: 5/4; flex: none; }
 }
-@media (max-width: 520px) {
-  .site-header__inner { align-items: flex-start; padding-bottom: 10px; }
-  .site-nav { gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
-  .site-nav a { font-size: 9px; letter-spacing: .08em; }
-}
+@media (max-width: 520px) { .site-header__inner { padding-bottom: 10px; } }
 @media (max-width: 640px) { .gf-card { width: calc(20% - 7px) !important; } }
 @media (max-width: 380px) { .gf-card { width: calc(25% - 6px) !important; } }
 
