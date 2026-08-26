@@ -65,13 +65,14 @@ test('the approved hero still opens the index', () => {
 
 
 
-test('the home page runs hero, logos, brands, videos, method, services, ask', () => {
+test('the home page runs hero, logos, brands, videos, method, channels, ask', () => {
   // The order was specified directly. Sections have been moved and removed on
   // this page repeatedly, and each move risks silently reshuffling the rest.
-  // Services sits after the proof on purpose: read before the work it is a
-  // brochure, read after it is a menu.
+  // The services section was removed at the client's request; the channels row
+  // that had been sitting inside it now stands on its own, still after the
+  // proof, because "our own 400K+ audience" only lands once the work has.
   const order = ['MARQUEE:START', 'id="act-brands"', 'id="act-videos-wall"',
-    'id="act-method"', 'id="act-services"', 'id="act-ask"'];
+    'id="act-method"', 'id="act-channels"', 'id="act-ask"'];
   let last = indexHtml.indexOf('gf-hero-sec');
   assert.ok(last > 0, 'the hero is missing');
   for (const marker of order) {
@@ -122,13 +123,20 @@ test('phone links are dialable, not decorative', () => {
   }
 });
 
-test('the services list carries no prices', () => {
-  // Deliberate: packages are quoted per client and priced on the main site.
-  // A rate card copied here would go stale the first time one changed.
-  const section = indexHtml.match(/id="act-services"[\s\S]*?<\/section>/);
-  assert.ok(section, 'the services section is missing');
-  assert.doesNotMatch(section[0], /₹|Rs\.?\s*\d/,
-    'a price crept into the services list');
+test('no page quotes a price', () => {
+  // Deliberate: packages are quoted per client and priced on the main site. A
+  // rate card copied here would go stale the first time one changed.
+  //
+  // This used to guard the services list alone. That section is gone, and the
+  // rule outlived it — so it now covers every served page, minus the one
+  // figure that is a published client result rather than a price we charge.
+  for (const file of servedHtmlFiles) {
+    const text = readFileSync(file, 'utf8')
+      .replace(/&#8377;5 lakh|₹5 lakh|₹5L\+?/g, '')   // Manohar's revenue, a result
+      .replace(/<!--[\s\S]*?-->/g, '');
+    assert.doesNotMatch(text, /₹|&#8377;|Rs\.?\s*\d/,
+      `${relative(ROOT, file)} quotes a price`);
+  }
 });
 
 /* ---------- profile links ---------- */

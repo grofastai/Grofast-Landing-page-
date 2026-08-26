@@ -240,8 +240,11 @@ These exist because each one has already caught a real mistake:
 - Strip logos are letterboxed rather than cropped to their box.
 - Every contact route from the brochure is on the page, and both phone
   numbers are dialable `tel:` links rather than typed text.
-- The services list stays free of prices; packages are quoted per client
-  and priced on www.grofastdigital.com.
+- No page quotes a price; packages are quoted per client and priced on
+  www.grofastdigital.com.
+- The offer catalog in the structured data stays populated and well-formed.
+  Nothing on the page would show it rotting — the services section it used to
+  mirror was removed, so the markup is now the only statement of the range.
 - Every client video listed has its .mp4 and poster actually on disk.
 - No client video is left stranded alone on the last row of the grid.
 - A hosted video plays in place, carries controls and an accessible name, and

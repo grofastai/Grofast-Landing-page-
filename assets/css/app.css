@@ -556,6 +556,14 @@ h1, h2, h3, h4 { font-weight: 600; }
    picture first, the handle under it on a red tag. The circle is the shape
    Instagram uses for a profile, which is what makes the row read as accounts
    rather than as more client logos. */
+/* The channels row used to sit at the foot of the services section and took
+   its padding from it. That section is gone, so the band carries its own —
+   tighter than a full .act, because this is one row of five avatars and a
+   sentence, not a section that needs to breathe like a chapter. */
+.act--channels { padding-top: clamp(44px, 7vh, 84px); padding-bottom: clamp(44px, 7vh, 84px); }
+/* No heading above it now, so the row should not start with a section's worth
+   of gap under the kicker. */
+.act--channels .channels { margin-top: clamp(18px, 2.5vw, 28px); }
 .channels { margin-top: clamp(30px, 4.5vw, 52px); }
 .channels__lead { max-width: 62ch; margin: 0 0 clamp(20px, 3vw, 30px);
   font-size: 14px; line-height: 1.6; color: var(--paper-muted); }
@@ -865,38 +873,6 @@ h1, h2, h3, h4 { font-weight: 600; }
    and is hidden from assistive tech. */
 .gf-card.gf-ghost { background: rgba(255,255,255,.045); box-shadow: none; }
 @media (max-width: 820px) { .gf-card.gf-ghost { display: none; } }
-
-/* ---------- services ---------- */
-/* Sits on the light band, after the proof and before the contact. The order is
-   deliberate: a visitor who has already seen the work reads a service list as a
-   menu, whereas one who meets it first reads it as a brochure. */
-.act--services { padding-top: clamp(56px, 9vh, 110px); padding-bottom: clamp(56px, 9vh, 110px); }
-.svc { list-style: none; margin: 40px 0 0; padding: 0;
-  display: grid; gap: 26px; grid-template-columns: 1fr; }
-@media (min-width: 700px) { .svc { grid-template-columns: repeat(2, 1fr); gap: 30px; } }
-@media (min-width: 1100px) { .svc { grid-template-columns: repeat(4, 1fr); gap: 24px; } }
-
-.svc__group { padding: 26px 24px; border-radius: 18px; background: #FFFFFF;
-  border: 1px solid var(--paper-line); box-shadow: 0 10px 26px rgba(10,3,4,.06); }
-.svc__title { display: flex; align-items: baseline; gap: 10px; margin: 0 0 16px;
-  font-size: 17px; line-height: 1.25; letter-spacing: -.01em; color: var(--band-ink); }
-.svc__no { font-family: var(--mono); font-size: 10px; letter-spacing: .18em;
-  color: var(--red-on-paper); }
-.svc__list { list-style: none; margin: 0; padding: 0; }
-/* A rule per row rather than bullets: the items are short, and a 24-item page
-   of dots reads as a form. The last row's rule is dropped so the card does not
-   end on a line. */
-.svc__list li { padding: 9px 0; border-bottom: 1px solid var(--paper-line);
-  font-size: 14px; line-height: 1.45; color: var(--paper-muted); }
-.svc__list li:last-child { border-bottom: 0; padding-bottom: 0; }
-.svc__foot { margin: 30px 0 0; max-width: 70ch; font-size: 14px; line-height: 1.6;
-  color: var(--paper-muted); }
-/* The handles were bold text claiming an audience nobody could check. Each is
-   now the profile it names, so the 400K+ is verifiable in one tap. */
-.svc__handle { color: var(--band-ink); font-weight: 600; text-decoration: none;
-  border-bottom: 1px solid rgba(10,3,4,.32); white-space: nowrap; }
-.svc__handle:hover, .svc__handle:focus-visible { border-bottom-color: var(--band-ink);
-  color: var(--red-on-paper); }
 
 /* ---------- contact routes ---------- */
 /* The row owns the top margin, not the buttons. .cta carries margin-top: 28px

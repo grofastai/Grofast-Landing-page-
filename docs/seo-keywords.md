@@ -1,7 +1,7 @@
 # Keyword, geo and GEO research — landing page
 
 Derived from the landing page as it stands (`index.html`), the roster in
-`tools/brands.mjs`, and the service list in the `act-services` section.
+`tools/brands.mjs`, and the service range the business sells.
 Everything here is either implemented on the page or listed as a next step —
 nothing is aspirational filler.
 
@@ -48,7 +48,7 @@ The money terms. Competition here is other local agencies, not national ones.
 | social media marketing agency Krishnagiri | commercial | core service, exact match |
 | digital marketing company Hosur | commercial | biggest commercial town in the district |
 | social media marketing Hosur | commercial | several existing clients are Hosur dealerships |
-| Meta ads agency Tamil Nadu | commercial | named service, `act-services` 01 |
+| Meta ads agency Tamil Nadu | commercial | named service |
 | Facebook ads agency Hosur / Krishnagiri | commercial | named service |
 | Google Ads agency Krishnagiri | commercial | named service |
 | Instagram marketing agency Tamil Nadu | commercial | the actual product |
@@ -96,7 +96,7 @@ removed at the client's request, along with the `knowsAbout` entry that went
 with it. Recording the reversal rather than deleting the recommendation: the
 keyword opportunity is real and unclaimed, but it is not one the business wants
 to lead with, so do not propose it again without asking. What remains is the
-single line inside `act-services`, which is where it started.
+single line in the offer catalog, and nothing visible on the page.
 
 ### Cluster D — brand and proof intent (what this page ranks for today)
 
@@ -195,7 +195,9 @@ The JSON-LD on the page declares one `ProfessionalService` with:
 
 - exact name, postal address, geo coordinates, both phones, email
 - `areaServed` — every Tier 1 and Tier 2 town, named individually
-- `hasOfferCatalog` — the services from `act-services`, as named offers
+- `hasOfferCatalog` — the 24 services as named offers. Since the services
+  section was removed this is the only machine-readable statement of the
+  range left, which makes it more load-bearing than when it was written
 - `sameAs` — the main site and the four owned channels
 - `knowsAbout` — the vertical list from Cluster B
 
@@ -302,3 +304,23 @@ loses its indexing, so the sequence is the point.
 
 Do not deploy between steps 3 and 2 — a canonical naming a host that does not
 answer reads as "do not index this page".
+
+## What was removed, and why it is not coming back by accident
+
+Two sections were built and then removed at the client's request:
+
+- **The RJ voiceover section** — the Cluster C keyword play. Removed 2026-08-26.
+- **"What we do", the 24-service list** (`act-services`) — removed 2026-08-26.
+  The channels row had been living inside it and was kept, now standing on its
+  own as `act-channels`.
+
+Both are recorded rather than quietly deleted. The keyword logic that argued
+for them is still sound, so without this note the next pass over this document
+would propose them again. It is not that they did not work — they were not
+wanted. Ask before rebuilding either.
+
+What survives of the services is `hasOfferCatalog` in the structured data. That
+is deliberate: schema.org does not require offers to be visible the way it
+requires FAQ answers to be, the services are genuinely sold, and it is now the
+only machine-readable statement of the range. If the intent was that the
+service list should not exist anywhere, that block needs removing too — say so.

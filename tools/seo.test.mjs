@@ -107,20 +107,44 @@ test('every served area is also named in body copy', () => {
   }
 });
 
-test('the offer catalog matches the services the page actually lists', () => {
-  const section = html.match(/id="act-services"[\s\S]*?<\/section>/)[0];
-  const listed = [...section.matchAll(/<li>([^<]+)<\/li>/g)]
-    .map((m) => m[1].replace(/&amp;/g, '&').replace(/&mdash;/g, '—').trim());
-  assert.ok(listed.length > 10, `only found ${listed.length} services in the section`);
+test('the offer catalog still describes a real business, not an empty shell', () => {
+  // This used to compare the catalog against the visible services list. That
+  // section was removed at the client's request, so there is nothing on the
+  // page left to compare against.
+  //
+  // The catalog itself is kept on purpose. hasOfferCatalog describes what the
+  // business sells, not what this page displays — unlike FAQPage, schema.org
+  // does not require it to be visible — and it is the only machine-readable
+  // statement of the service range left anywhere on the site. Dropping it
+  // would cost the answer-engine work in §3 for nothing.
+  //
+  // What is guarded now is that it stays populated and well-formed, since
+  // nothing visual would reveal it rotting.
+  const cat = node('ProfessionalService').hasOfferCatalog;
+  assert.ok(cat, 'the business node has no hasOfferCatalog');
+  const groups = cat.itemListElement;
+  assert.ok(Array.isArray(groups) && groups.length >= 3,
+    'the catalog should keep its service groups');
 
-  const offered = node('ProfessionalService').hasOfferCatalog.itemListElement
-    .flatMap((c) => c.itemListElement.map((o) => o.itemOffered.name));
-  for (const name of listed) {
-    // The voiceover line carries its languages inline on the page and is
-    // shortened in the markup; everything else must match word for word.
-    if (name.startsWith('Professional RJ voiceover') || name.startsWith('Influencer marketing')) continue;
-    assert.ok(offered.includes(name),
-      `"${name}" is offered on the page but missing from hasOfferCatalog`);
+  const names = [];
+  for (const g of groups) {
+    assert.ok(g.name, 'a catalog group has no name');
+    assert.ok(Array.isArray(g.itemListElement) && g.itemListElement.length,
+      `catalog group "${g.name}" is empty`);
+    for (const offer of g.itemListElement) {
+      const svc = offer.itemOffered;
+      assert.equal(offer['@type'], 'Offer', `a member of "${g.name}" is not an Offer`);
+      assert.equal(svc?.['@type'], 'Service', `an offer in "${g.name}" wraps no Service`);
+      assert.ok(svc.name && svc.name.trim(), `a Service in "${g.name}" has no name`);
+      names.push(svc.name);
+    }
+  }
+  assert.ok(names.length >= 20, `only ${names.length} services declared`);
+  assert.equal(new Set(names).size, names.length, 'a service is declared twice');
+
+  // The page quotes no prices, so neither should the thing describing it.
+  for (const n of names) {
+    assert.doesNotMatch(n, /₹|Rs\.?\s*\d/, `"${n}" carries a price`);
   }
 });
 
