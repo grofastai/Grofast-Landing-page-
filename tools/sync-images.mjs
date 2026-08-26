@@ -34,12 +34,16 @@ const IMAGE = /\.(png|jpe?g|webp)$/i;
 // three times the pixels a retina screen can use, 38 times over.
 const DEFAULT_MAX_W = 400;
 
-const normalise = (name) => {
-  const ext = name.slice(name.lastIndexOf('.')).toLowerCase();
-  return name.slice(0, name.lastIndexOf('.'))
+// Always .png, whatever the source was called: everything below is encoded as
+// PNG regardless of what came in, so carrying the source extension through
+// produced files named .jpeg holding PNG bytes — served with the wrong
+// Content-Type and readable only because browsers sniff. It also meant
+// replacing a logo with the same artwork in a different format silently moved
+// its URL, which is how a .png-only filter elsewhere came to drop one.
+const normalise = (name) =>
+  name.slice(0, name.lastIndexOf('.'))
     .trim().replace(/&/g, 'and').replace(/\s+/g, '-')
-    .replace(/[^A-Za-z0-9-]/g, '').toLowerCase() + ext;
-};
+    .replace(/[^A-Za-z0-9-]/g, '').toLowerCase() + '.png';
 
 let written = 0;
 const lightened = [];

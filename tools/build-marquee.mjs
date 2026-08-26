@@ -2,8 +2,11 @@
 // carousel. Run: node tools/build-marquee.mjs
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 
+// Same set of extensions sync-images accepts. This filter was .png only, so a
+// logo replaced with a .jpeg was dropped from the strip without a word — the
+// count just went down by one.
 const files = readdirSync('assets/img/all')
-  .filter((f) => f.endsWith('.png'))
+  .filter((f) => /\.(png|jpe?g|webp)$/i.test(f))
   .sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
 
 const logo = (f) =>
