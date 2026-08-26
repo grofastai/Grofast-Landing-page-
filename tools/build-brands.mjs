@@ -50,7 +50,21 @@ const cards = brands.map((b) => {
   // have not, the card says so — an empty pair of figures on a results card is
   // exactly the place an invented number would go unnoticed.
   const { startFollowers: was, nowFollowers: now } = b.metrics;
-  const growth = was && now
+  // A client running more than one account gets a row per account instead. The
+  // counts are current and no starting figure exists for either, so there is no
+  // growth to draw — listing them is the honest shape.
+  const growth = (b.accounts && b.accounts.length)
+    ? [
+        '              <span class="accounts">',
+        ...b.accounts.flatMap((a) => [
+          '                <span class="accounts__row">',
+          '                  <span class="accounts__at">@' + esc(a.handle) + '</span>',
+          '                  <span class="accounts__n">' + esc(a.followers) + '</span>',
+          '                </span>',
+        ]),
+        '              </span>',
+      ]
+    : was && now
     ? [
         '              <span class="growth">',
         '                <span class="growth__col"><span class="growth__k">Before</span><span class="growth__v">' + esc(was) + '</span></span>',

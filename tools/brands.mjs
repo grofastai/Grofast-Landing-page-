@@ -24,7 +24,14 @@ const roster = [
     metrics: { startFollowers: '0', nowFollowers: '424', highestViews: null, totalViews: null, revenue: null } },
   { slug: 'tiny-hearts-preschool', about: "Preschool and early years education.", name: 'Tiny Hearts Preschool', industry: 'Early education', aliases: ['Tiny Hearts Preschool', 'tiny hearts'], profile: 'https://www.instagram.com/tiny_hearts_preschool',
     metrics: { startFollowers: '0', nowFollowers: '81', highestViews: null, totalViews: null, revenue: null } },
-  { slug: 'pn-construction', about: "Construction and building contractor.",    name: 'PN Construction Builders', industry: 'Construction',    aliases: ['PN Construction Builders', 'pn construction'], profile: 'https://www.instagram.com/pn_construction_builders' },
+  { slug: 'pn-construction', about: "Construction and building contractor.",    name: 'PN Construction Builders', industry: 'Construction',    aliases: ['PN Construction Builders', 'pn construction'], profile: 'https://www.instagram.com/pn_construction_builders',
+    // Two accounts, both the client's. Current counts only — no starting
+    // figure was supplied for either, so the card lists them rather than
+    // drawing a before-and-after it cannot evidence.
+    accounts: [
+      { handle: 'pn_construction_builders',   followers: '19.4K' },
+      { handle: 'pn_construction_krishnagiri', followers: '1,849' },
+    ] },
   { slug: 'skb-silks', about: "Silk sarees and readymade clothing retailer.",          name: 'SKB Silks & Readymades', industry: 'Silks & readymade', aliases: ['SKB Silks & Readymades', 'skb'], profile: 'https://www.instagram.com/skb_silks_readymades',
     metrics: { startFollowers: '0', nowFollowers: '4,169', highestViews: null, totalViews: null, revenue: null } },
   { slug: 'adam-details', about: "Car detailing studio in Pochampalli.",       name: 'Adam Details',           industry: 'Car detailing',     aliases: ['Adam Details'], profile: 'https://www.instagram.com/adamdetails_5k_pochampalli',

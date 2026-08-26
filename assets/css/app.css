@@ -546,6 +546,16 @@ h1, h2, h3, h4 { font-weight: 600; }
 .growth__asof { display: block; font-family: var(--mono); font-size: 8px;
   letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
   text-align: center; margin: -2px 0 2px; }
+/* One row per account, for a client who runs more than one. Deliberately not
+   the before-and-after treatment: these are current counts with no starting
+   figure behind them, and borrowing the growth layout would imply one. */
+.accounts { display: grid; gap: 5px; margin: 4px 0 2px; width: 100%; }
+.accounts__row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.accounts__at { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: var(--mono); font-size: 8px; letter-spacing: .08em; color: var(--muted); }
+.accounts__n { flex: none; font-size: 15px; font-weight: 600; letter-spacing: -.02em;
+  line-height: 1; color: var(--red-on-ink); font-variant-numeric: tabular-nums; }
+
 .growth--none { display: block; font-family: var(--mono); font-size: 9px;
   letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
   line-height: 1.5; max-width: 22ch; margin-inline: auto; }
