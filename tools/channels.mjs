@@ -10,5 +10,5 @@ export const channels = [
   { handle: 'kuttykarthi_vlog', image: 'kutty-karthi-vlog.png' },
   { handle: 'masala_unlimit',   image: 'masala-unlimit.png' },
   { handle: 'a2z_automobile',   image: 'atoz.png' },
-  { handle: 'experiment_god3',  image: null },
+  { handle: 'grofast_ai',       image: 'grofast-ai.png' },
 ];

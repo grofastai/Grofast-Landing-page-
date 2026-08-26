@@ -70,6 +70,7 @@ const SHOTS = [
   ['home-videos', { page: 'index.html', width: 1280, height: 900, scrollTo: 'act-videos-wall' }],
   ['home-phone-videos', { page: 'index.html', width: 390, height: 1200, scrollTo: 'act-videos-wall' }],
   ['home-channels', { page: 'index.html', width: 1280, height: 900, scrollTo: 'act-channels' }],
+  ['home-phone-channels', { page: 'index.html', width: 390, height: 1000, scrollTo: 'act-channels' }],
   ['home-areas', { page: 'index.html', width: 1280, height: 900, scrollTo: 'act-areas' }],
   ['home-faq', { page: 'index.html', width: 1280, height: 1000, scrollTo: 'act-faq' }],
   ['home-phone-faq', { page: 'index.html', width: 390, height: 1200, scrollTo: 'act-areas' }],
