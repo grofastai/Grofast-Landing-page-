@@ -57,7 +57,7 @@ const brandFiles = servedHtmlFiles.filter((f) => relative(ROOT, f).startsWith('b
 
 test('the approved hero still opens the index', () => {
   assert.ok(indexHtml.includes('gf-hero-frame'), 'hero frame missing');
-  assert.ok(indexHtml.includes('gf-band'), 'hero logo band missing');
+  assert.ok(indexHtml.includes('gf-wall'), 'hero logo wall missing');
   assert.ok(indexHtml.indexOf('gf-hero-frame') < indexHtml.indexOf('id="act-brands"'),
     'the hero must come before the brand grid');
 });
@@ -264,17 +264,6 @@ test('every image on every page resolves to a file that exists', () => {
       assert.ok(existsSync(resolved),
         `${relative(ROOT, file)} references a missing image: ${src}`);
     }
-  }
-});
-
-test('every hero column opens with a ghost card', () => {
-  // The column margin subtracts a ghost's height, so a missing ghost lifts the
-  // column and flattens the stagger. This regressed once when the hero became
-  // generated and the ghost was left out of the template.
-  const cols = [...indexHtml.matchAll(/<div class="gf-col"[^>]*>([\s\S]*?)<\/div>\s*(?=<div class="gf-col"|<!-- HEROBAND:END)/g)];
-  assert.ok(cols.length >= 8, `expected the hero columns, found ${cols.length}`);
-  for (const [i, c] of cols.entries()) {
-    assert.ok(c[1].includes('gf-ghost'), `hero column ${i + 1} has no ghost card`);
   }
 });
 

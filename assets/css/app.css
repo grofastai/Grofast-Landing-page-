@@ -240,49 +240,59 @@
   @keyframes gfReveal { from { opacity: .001; transform: translateY(20px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; } }
 
-  /* ---------- hero band (class-driven so breakpoints can retune it) ---------- */
-  .gf-row { position:relative; display:flex; justify-content:center; align-items:flex-start; flex-wrap:nowrap; gap:var(--gf-gap); }
-  .gf-col { display:flex; flex-direction:column; gap:var(--gf-gap); width:var(--gf-w); flex:none;
-            margin-top:calc(var(--t) * var(--gf-k) * 1px - var(--gf-h) - var(--gf-gap)); }
-  .gf-card, .gf-ghost { height:var(--gf-h); border-radius:var(--gf-r); overflow:hidden; }
-  .gf-card { background:#FFFFFF; box-shadow:0 16px 34px rgba(0,0,0,.3); }
-  .gf-card img { width:100%; height:100%; object-fit:contain; display:block; }
-  .gf-ghost { background:rgba(255,255,255,.045); flex:none; }
-  /* Cards are landscape: wide enough to fill the band, short enough that the
-     zigzag still leaves room for the copy inside one viewport. */
-  .gf-band { --gf-w:clamp(74px,8.3vw,158px); --gf-h:clamp(54px,5.4vw,104px);
-             --gf-gap:clamp(7px,.7vw,13px); --gf-r:14px; --gf-k:.36; }
+  /* ---------- hero wall (class-driven so breakpoints can retune it) ---------- */
+  /* Three rows of client logos drifting behind the headline, tilted off the
+     horizontal so the wall reads as a surface rather than three strips. The
+     scrim over it carries the red glow, which is why the rows can sit at full
+     strength here and still leave the type clean. */
+  .gf-wall { position:absolute; inset:-8% -6%; z-index:0; pointer-events:none;
+             display:flex; flex-direction:column; justify-content:center; gap:var(--gf-gap);
+             transform:rotate(-4deg); opacity:.72;
+             --gf-w:clamp(74px,8.3vw,158px); --gf-h:clamp(54px,5.4vw,104px);
+             --gf-gap:clamp(7px,.7vw,13px); --gf-r:14px; }
+  /* One gap value drives both the spacing inside a set and the trailing gap
+     after it, exactly as the marquee further down the page does: each set is
+     its cards plus one trailing gap, so translating the row by half its width
+     lands the second set where the first began. */
+  .gf-wall__row { display:flex; width:max-content; }
+  .gf-wall__set { display:flex; gap:var(--gf-gap); padding-right:var(--gf-gap); }
+  .gf-card { width:var(--gf-w); height:var(--gf-h); border-radius:var(--gf-r); flex:none;
+             background:#FFFFFF; overflow:hidden; display:grid; place-items:center;
+             padding:calc(var(--gf-gap) * .6); box-shadow:0 16px 34px rgba(0,0,0,.3); }
+  .gf-card img { max-width:100%; max-height:100%; object-fit:contain; display:block; }
+  .gf-hero-sec { z-index:3; }
+  .gf-wall__row--l { animation:gfWallL 34s linear infinite; }
+  .gf-wall__row--r { animation:gfWallR 30s linear infinite; }
+  .gf-wall__row--slow { animation-duration:46s; }
+  .gf-wall__row--fast { animation-duration:26s; }
+  @keyframes gfWallL { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+  @keyframes gfWallR { from { transform:translateX(-50%); } to { transform:translateX(0); } }
+  /* The glow, now sitting over the wall rather than under it. Radii are
+     percentages, not a fixed px radius, so it scales with the hero instead of
+     rendering differently per screen size. */
+  .gf-scrim { position:absolute; inset:0; z-index:1; pointer-events:none;
+    background:radial-gradient(ellipse 78% 88% at 50% 50%,
+      rgba(196,0,4,.93) 0%, rgba(150,3,10,.9) 32%, rgba(74,3,12,.86) 66%, rgba(28,2,7,.88) 92%); }
 
   /* ---------- breakpoints ---------- */
   @media (max-width: 1100px) {
-    .gf-band { --gf-w:clamp(68px,8.6vw,126px); --gf-h:clamp(48px,5.6vw,82px); --gf-r:12px; --gf-k:.34; }
+    .gf-wall { --gf-w:clamp(68px,8.6vw,126px); --gf-h:clamp(48px,5.6vw,82px); --gf-r:12px; }
   }
-  /* Below this width ten columns cannot sit in one row without hiding logos off
-     both edges. The band becomes an even grid instead: `display:contents` on the
-     columns promotes every card to a direct flex item, so the two-card columns
-     stop forming their own short rows, and the cards flow uniformly. The hero
-     also drops its forced full-screen height here, otherwise the leftover space
-     collects as dead area under the buttons. */
+  /* The wall needs no grid fallback the way the old staggered band did — a
+     marquee is already one row of fixed cards at any width. It only wants to
+     be smaller, and the hero drops its forced full-screen height so the
+     leftover space stops collecting as dead area under the buttons. */
   @media (max-width: 820px) {
-    .gf-band { width:100% !important; margin-left:0 !important; --gf-r:12px; }
-    .gf-row { flex-wrap:wrap !important; justify-content:center !important; gap:8px !important; }
-    .gf-col { display:contents !important; }
-    .gf-ghost { display:none !important; }
-    .gf-lines { display:none !important; }
-    .gf-card { width:calc(14.2857% - 7px) !important; height:auto !important; aspect-ratio:5/4; flex:none; }
+    .gf-wall { --gf-w:62px; --gf-h:46px; --gf-r:11px; opacity:.5; inset:-14% -6%; }
     .gf-hero-sec { padding:18px 18px 18px !important; }
-    .gf-hero-frame { min-height:auto !important; }
-    .gf-hero-copy { margin:0 !important; padding:26px 0 14px !important; }
+    .gf-hero-frame { min-height:62vh !important; }
+    .gf-hero-copy { padding:26px 0 !important; }
     .gf-stack, .gf-stack-sm { grid-template-columns:minmax(0,1fr) !important; }
     .gf-pad { padding-left:18px !important; padding-right:18px !important; }
   }
-  @media (max-width: 640px) {
-    .gf-card { width:calc(20% - 7px) !important; }
-  }
   @media (max-width: 380px) {
-    .gf-card { width:calc(25% - 6px) !important; }
+    .gf-wall { --gf-w:54px; --gf-h:40px; }
     .gf-hero-sec { padding:14px 14px 14px !important; }
-    .gf-hero-copy { padding:22px 0 12px !important; }
     .gf-pad { padding-left:14px !important; padding-right:14px !important; }
   }
 
@@ -314,7 +324,7 @@ body {
 /* The band's ghost cards hang above its own top edge on negative margins, so
    they ride up behind this header. They are 4.5% white and the header sits on
    its own stacking level, which keeps the lockup readable over them. */
-.site-header { position: relative; z-index: 2; max-width: 1440px; margin: 0 auto; padding: 18px 40px 0; }
+.site-header { position: relative; z-index: 3; max-width: 1440px; margin: 0 auto; padding: 18px 40px 0; }
 .site-header__inner { display: flex; align-items: center; gap: 24px; min-height: 46px; }
 /* Ranged left and sized to sit in the corner rather than announce itself: the
    hero headline is the thing that should carry the page. The proportions of
@@ -881,24 +891,9 @@ h1, h2, h3, h4 { font-weight: 600; }
 .contact-detail { margin: 18px 0 0; color: var(--muted); font-size: 14px; }
 .contact-detail a { color: var(--paper); }
 
-/* Hero band columns are generated, so they share one rule instead of inline styles. */
-.gf-col { display: flex; flex-direction: column; gap: var(--gf-gap); width: var(--gf-w);
-  flex: none; margin-top: calc(var(--t) * var(--gf-k) * 1px - var(--gf-h) - var(--gf-gap)); }
-.gf-card { height: var(--gf-h); border-radius: var(--gf-r); background: #FFFFFF;
-  overflow: hidden; box-shadow: 0 16px 34px rgba(0,0,0,.3); }
-.gf-card img { width: 100%; height: 100%; object-fit: contain; display: block; }
-@media (max-width: 820px) {
-  .site-header { padding: 14px 18px 0; }
-  .gf-col { display: contents !important; }
-  .gf-card { width: calc(14.2857% - 7px); height: auto !important; aspect-ratio: 5/4; flex: none; }
-}
-@media (max-width: 640px) { .gf-card { width: calc(20% - 7px) !important; } }
-@media (max-width: 380px) { .gf-card { width: calc(25% - 6px) !important; } }
-
-/* Ghost card: the clipped card at the top of each hero column. Carries no image
-   and is hidden from assistive tech. */
-.gf-card.gf-ghost { background: rgba(255,255,255,.045); box-shadow: none; }
-@media (max-width: 820px) { .gf-card.gf-ghost { display: none; } }
+/* The wall is generated, so its cards are styled once above rather than with
+   inline styles per card. Nothing is needed here any more — the old rules for
+   the staggered columns and their ghost cards went with the zigzag. */
 
 /* ---------- contact routes ---------- */
 /* The row owns the top margin, not the buttons. .cta carries margin-top: 28px
@@ -944,22 +939,118 @@ a.reach__value:hover, a.reach__value:focus-visible { border-bottom-color: var(--
 @media (max-width: 380px) { .hero-pill { letter-spacing: .16em; padding: 8px 14px; } }
 
 /* ---------- service area ---------- */
-/* Two blocks, not a bulleted list of twenty-one towns: the split is the useful
-   distinction — the ones we are already in, and the ones we drive to. */
+/* This was a two-column list of twenty-one town names, which is the one shape
+   that hides the only interesting thing about them: where they are. The
+   district outlines are the real OpenStreetMap boundaries and every pin is the
+   town's real coordinate, so the distances on the page are the distances we
+   actually drive. Two consequences: the projection is fixed (see the aspect
+   ratio on .map, which has to match the SVG viewBox), and a pin cannot be
+   nudged to make a label fit — only the label moves. */
 .act--areas { padding-top: clamp(48px, 8vh, 96px); padding-bottom: clamp(32px, 5vh, 56px); }
-.areas { list-style: none; margin: 36px 0 0; padding: 0;
-  display: grid; gap: 18px; grid-template-columns: 1fr; }
-@media (min-width: 820px) { .areas { grid-template-columns: repeat(2, 1fr); gap: 22px; } }
-.areas__group { padding: 24px 26px; border: 1px solid var(--line); border-radius: 18px;
+.areas { display: grid; gap: clamp(28px, 4vw, 56px); grid-template-columns: 1fr;
+  align-items: center; }
+/* The map wants to be roughly square — the towns run about 190km across and
+   175km down — so it takes the wider column and the argument sits beside it
+   rather than above it. */
+@media (min-width: 1180px) {
+  .areas { grid-template-columns: minmax(0, 0.66fr) minmax(0, 1fr); }
+}
+.areas__say .note { margin: 0; }
+
+/* The legend is the only place the counts are stated, so it carries them. */
+.legend { list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 12px; }
+.legend li { display: flex; align-items: center; gap: 12px;
+  font-family: var(--mono); font-size: 10px; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--muted); }
+.legend b { font-weight: 400; color: var(--paper); }
+.legend i { flex: none; width: 11px; height: 11px; border-radius: 50%; }
+.legend .is-home { background: var(--red-on-ink); box-shadow: 0 0 0 4px rgba(255,45,45,.18); }
+.legend .is-patch { background: var(--paper); }
+.legend .is-travel { border: 1px solid rgba(255,255,255,.5); }
+
+/* ---- the map ---- */
+/* The box holds the viewBox aspect exactly, so the pins and labels — which are
+   HTML, positioned in per cent — land on the same spot as the SVG geometry
+   underneath them. Change the viewBox and this ratio changes with it. */
+/* Labels are sized off the map's own width, not the viewport's, so the gap
+   between two names stays the same fraction of the map at every size. Sized
+   against the viewport they collided in the band just above the breakpoint,
+   where the map is at its narrowest but the viewport is not. */
+.map { position: relative; width: 100%; aspect-ratio: 1000 / 839;
+  container-type: inline-size; font-size: clamp(9px, 1.1vw, 12px); }
+@supports (font-size: 1cqw) {
+  .map { font-size: clamp(8.5px, 1.55cqw, 12.5px); }
+}
+.map__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+
+.map__grat path { fill: none; stroke: rgba(255,255,255,.055); stroke-width: 1; }
+/* Dashed, because it is a state line and not a district one: it is the reason
+   Hosur, Thally and Denkanikottai sit where they do. */
+.map__state { fill: none; stroke: rgba(255,255,255,.16); stroke-width: 1.4;
+  stroke-dasharray: 7 6; stroke-linecap: round; }
+.map__near path { fill: rgba(255,255,255,.022); stroke: rgba(255,255,255,.19);
+  stroke-width: 1.4; stroke-linejoin: round; }
+/* Filled and outlined in red: the one shape on the page that is ours. */
+.map__home { fill: rgba(255,255,255,.07); stroke: var(--red-on-ink); stroke-width: 2;
+  stroke-linejoin: round; }
+/* The rays are the sentence "this is the map we drive", drawn. Kept faint on
+   purpose: they are the reason the far districts are on the page at all, not a
+   thing to look at. */
+.map__rays path { fill: none; stroke: rgba(255,45,45,.30); stroke-width: 1.1;
+  stroke-dasharray: 2 7; stroke-linecap: round; }
+.map__leaders path { fill: none; stroke: rgba(255,255,255,.34); stroke-width: 1.3; }
+.map__scale path { fill: none; stroke: rgba(255,255,255,.32); stroke-width: 1.4; }
+.map__scale text { fill: rgba(255,255,255,.55); font-family: var(--mono);
+  font-size: 20px; letter-spacing: .16em; }
+
+.map__pin { position: absolute; left: var(--x); top: var(--y);
+  width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; }
+.map__pin--patch { background: var(--paper); }
+.map__pin--travel { background: var(--ink); border: 1px solid rgba(255,255,255,.55); }
+.map__pin--home { width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px;
+  background: var(--red-on-ink); box-shadow: 0 0 0 5px rgba(255,45,45,.16); }
+
+/* Labels are HTML rather than SVG <text> so they keep a readable size while the
+   map scales, and so they stay selectable. */
+.map__name { position: absolute; left: var(--x); top: var(--y);
+  transform: translate(6px, -50%); white-space: nowrap;
+  font-size: 1em; font-weight: 500; line-height: 1; letter-spacing: -.005em; }
+.map__name--e { transform: translate(calc(-100% - 12px), -50%); }
+.map__name--c { transform: translate(-50%, -50%); }
+.map__name--patch { color: var(--paper); }
+.map__name--travel { color: rgba(255,255,255,.58); font-weight: 400; }
+.map__name--home { color: var(--red-on-ink); font-weight: 600;
+  transform: translate(14px, -50%); }
+.map__name--home b { margin-left: .5em; font-family: var(--mono); font-size: .78em;
+  font-weight: 400; letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(255,255,255,.5); }
+
+/* The written lists are the map's caption. They are the only form the towns
+   take for a screen reader — the map itself is a single role="img" — so above
+   the breakpoint they are taken out of the layout without being taken out of
+   the page. */
+.areas__lists { margin: 0; padding: 0; list-style: none; display: grid; gap: 16px; }
+@media (min-width: 761px) {
+  .areas__lists { position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap; }
+}
+.areas__group { padding: 20px 22px; border: 1px solid var(--line); border-radius: 18px;
   background: rgba(255,255,255,.03); }
 .areas__title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px;
-  margin: 0 0 12px; font-size: 17px; font-weight: 600; letter-spacing: -.02em; }
+  margin: 0 0 10px; font-size: 16px; font-weight: 600; letter-spacing: -.02em; }
 .areas__tag { font-family: var(--mono); font-size: 9px; letter-spacing: .2em;
   text-transform: uppercase; color: var(--red-on-ink); }
 /* The separator is written as &nbsp;&middot; so the dot is glued to the town
    before it. With an ordinary space on both sides the wrap fell between town
    and dot, and the second line opened with a stray middot. */
-.areas__list { margin: 0; font-size: 15px; line-height: 1.75; color: var(--muted); }
+.areas__list { margin: 0; font-size: 14px; line-height: 1.75; color: var(--muted); }
+
+/* Below this the labels are smaller than they are legible, so the map falls
+   back to a silhouette with pins and the names are read from the lists. */
+@media (max-width: 760px) {
+  .map__name, .map__leaders, .map__scale { display: none; }
+  .areas__lists { margin-top: 4px; }
+}
 
 /* ---------- faq ---------- */
 /* <details> rather than a JS accordion: the answers are the part search and
