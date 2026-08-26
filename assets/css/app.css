@@ -552,47 +552,84 @@ h1, h2, h3, h4 { font-weight: 600; }
 
 /* ---------- our own channels ----------
    Profile pictures rather than a sentence of handles. These are Grofast's own
-   accounts, so they are shown the way a person recognises an account: the
-   picture first, the handle under it on a red tag. The circle is the shape
-   Instagram uses for a profile, which is what makes the row read as accounts
-   rather than as more client logos. */
-/* The channels row used to sit at the foot of the services section and took
-   its padding from it. That section is gone, so the band carries its own —
-   tighter than a full .act, because this is one row of five avatars and a
-   sentence, not a section that needs to breathe like a chapter. */
+   accounts, so they are shown the way a person recognises an account: a round
+   picture and an @handle. The circle is the shape Instagram uses for a
+   profile, which is what keeps the list reading as accounts rather than as
+   more client logos. */
+/* The channels band carries its own padding — tighter than a full .act, because
+   this is one plate and a kicker, not a chapter. */
 .act--channels { padding-top: clamp(44px, 7vh, 84px); padding-bottom: clamp(44px, 7vh, 84px); }
-/* No heading above it now, so the row should not start with a section's worth
-   of gap under the kicker. */
-.act--channels .channels { margin-top: clamp(18px, 2.5vw, 28px); }
-.channels { margin-top: clamp(30px, 4.5vw, 52px); }
-.channels__lead { max-width: 62ch; margin: 0 0 clamp(20px, 3vw, 30px);
-  font-size: 14px; line-height: 1.6; color: var(--paper-muted); }
-.chanrow { list-style: none; margin: 0; padding: 0;
-  display: flex; flex-wrap: wrap; gap: clamp(18px, 2.6vw, 34px); }
-.chan__link { display: flex; flex-direction: column; align-items: center; gap: 10px;
-  text-decoration: none; color: inherit; }
+.act--channels .channels { margin-top: clamp(16px, 2.2vw, 26px); }
+
+/* The plate. Same material as the brand cards — black on the paper band — but
+   one slab rather than a grid of them, because the claim beside it is that
+   these five accounts add up to a single audience. Five loose avatars on the
+   paper read as a footer widget; a slab reads as evidence. */
+.channels {
+  display: grid; gap: clamp(24px, 3.6vw, 52px);
+  padding: clamp(24px, 3.2vw, 42px);
+  border-radius: 22px;
+  background: #101010; color: var(--band-paper);
+  box-shadow: 0 18px 40px rgba(10,3,4,.18);
+}
+/* Two columns only once the handles have room to sit on one line beside the
+   sentence. Below that the plate stacks and nothing has to shrink. */
+@media (min-width: 880px) {
+  .channels { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(28px, 3vw, 48px); align-items: center; }
+}
+/* No max-width: the column is the measure. Capping it as well left a corridor
+   of dead plate between the sentence and the accounts it is talking about. */
+.channels__lead { margin: 0 0 16px; text-wrap: balance;
+  font-size: clamp(20px, 2vw, 28px); line-height: 1.35; letter-spacing: -.015em;
+  color: var(--band-paper); }
+/* The figure is the persuasive part of the sentence, so it is the part that
+   takes the accent. Emphasised in place rather than pulled out as a display
+   number: the sentence is what makes 400K+ mean anything. */
+.channels__lead strong { font-weight: 600; color: var(--red-on-ink); }
+.channels__claim { max-width: 34ch; margin: 0; text-wrap: balance;
+  font-size: clamp(14px, 1.15vw, 16px); line-height: 1.6; color: var(--muted); }
+
+/* The red rule down the left binds the five rows into one holding — the same
+   thing the lead says in words. */
+.chanlist { list-style: none; margin: 0; padding: 0 0 0 clamp(14px, 1.6vw, 22px);
+  border-left: 2px solid var(--red-on-ink); }
+.chan + .chan { border-top: 1px solid rgba(255,255,255,.10); }
+.chan__link { display: flex; align-items: center; gap: 13px;
+  padding: 11px 0; text-decoration: none; color: inherit; }
 .chan__art {
-  display: grid; place-items: center; overflow: hidden;
-  width: clamp(64px, 7vw, 88px); aspect-ratio: 1; border-radius: 50%;
-  background: #FFFFFF; border: 1px solid var(--paper-line);
-  box-shadow: 0 4px 14px rgba(10,3,4,.10);
+  flex: none; display: grid; place-items: center; overflow: hidden;
+  width: clamp(42px, 4vw, 56px); aspect-ratio: 1; border-radius: 50%;
+  background: #FFFFFF;
 }
 .chan__art img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.chan__letter { font-size: 28px; font-weight: 600; color: var(--paper-muted); }
-.chan__handle {
-  display: block; padding: 5px 11px; border-radius: 99px;
-  background: var(--red); color: #FFFFFF;
-  font-family: var(--mono); font-size: 10px; letter-spacing: .04em;
-  white-space: nowrap;
-}
+.chan__letter { font-size: 20px; font-weight: 600; color: var(--paper-muted); }
+.chan__handle { font-family: var(--mono); font-size: clamp(12px, 1.15vw, 15px);
+  letter-spacing: .01em; white-space: nowrap; }
+/* Written by CSS so the gap on the flex row cannot open up between the @ and
+   the name it belongs to. */
+.chan__handle::before { content: "@"; color: var(--red-on-ink); }
+/* Grows to fill whatever the handle leaves, so the arrows line up down the
+   right edge however long the handles are. */
+.chan__rule { flex: 1 1 auto; min-width: 10px; height: 1px; background: rgba(255,255,255,.20); }
+.chan__go { flex: none; font-size: 15px; line-height: 1; color: var(--muted); }
+
 @media (hover: hover) {
-  .chan__art, .chan__handle { transition: transform .25s ease, background .25s ease; }
-  .chan__link:hover .chan__art { transform: translateY(-3px); }
-  .chan__link:hover .chan__handle { background: #A80000; }
+  .chan__art, .chan__rule, .chan__go {
+    transition: transform .25s ease, background .25s ease, color .25s ease; }
+  .chan__link:hover .chan__art, .chan__link:focus-visible .chan__art { transform: scale(1.07); }
+  .chan__link:hover .chan__rule, .chan__link:focus-visible .chan__rule { background: var(--red-on-ink); }
+  .chan__link:hover .chan__go, .chan__link:focus-visible .chan__go {
+    color: var(--red-on-ink); transform: translate(3px, -3px); }
 }
-@media (max-width: 520px) {
-  .chanrow { gap: 16px; }
-  .chan__handle { font-size: 9px; padding: 4px 9px; }
+
+@media (max-width: 420px) {
+  /* The picture and the arrow survive; the rule is the first thing to go when
+     the handle needs the width. */
+  .chan__rule { display: none; }
+  .chan__link { gap: 10px; }
+  .chan__handle { white-space: normal; word-break: break-all; }
+  .chan__go { margin-left: auto; }
 }
 
 /* ---------- platform marks ----------
