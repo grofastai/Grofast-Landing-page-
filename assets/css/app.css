@@ -240,6 +240,16 @@
   @keyframes gfReveal { from { opacity: .001; transform: translateY(20px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; } }
 
+  /* The one word the whole page turns on, set as a stamp rather than a colour
+     change: white plate, black type, upper case. Padding is asymmetric because
+     the cap-height sits high in the box — even top and bottom padding left the
+     word looking like it had slipped. Inline-block on a 1.08 line-height would
+     grow the line box, so the vertical padding is carried by a negative margin
+     of the same size and the two headline lines stay where they were. */
+  .hero-mark { display:inline-block; padding:.06em .26em .1em; margin:-.06em -.02em -.1em;
+               border-radius:.1em; background:#FFFFFF; color:#0A0304;
+               text-transform:uppercase; letter-spacing:-.015em; }
+
   /* ---------- hero wall (class-driven so breakpoints can retune it) ---------- */
   /* Three rows of client logos drifting behind the headline, tilted off the
      horizontal so the wall reads as a surface rather than three strips. The

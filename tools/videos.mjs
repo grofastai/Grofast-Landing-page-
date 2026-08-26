@@ -11,21 +11,25 @@
 //   posterAt  seconds into the master to grab the still from
 //   published the date it first went on this page, for the VideoObject markup
 //
+// The order of this list is the order the videos appear on the page, and it is
+// set by the client rather than by date. Adding one puts it wherever you place
+// it here.
+//
 // posterAt is per-video because these open on an animated title card and
 // several close on a fade to black, so any fixed fraction picks a dead frame
 // for someone. Check the poster after a run and nudge the number if it caught
 // a blink or a caption mid-wipe.
 export const videos = [
-  { source: '1.BGAUSS FEEDBACK ABOUT GROFAST.mov', slug: 'bgauss',
-    client: 'BGauss Dealership', posterAt: 20, published: '2026-08-24' },
-  { source: 'Tvs Chinnasamy 1.mp4', slug: 'tvs-chinnasammy',
-    client: 'TVS Chinnasammy', posterAt: 12, published: '2026-08-24' },
+  { source: 'Nisha & Bala.mp4', slug: 'nisha-and-bala',
+    client: 'Nisha & Bala', posterAt: 12, published: '2026-08-24' },
   { source: 'C -1  Daksha Bridal .mp4', slug: 'daksha-bridal',
     client: 'Daksha Bridal', posterAt: 23, published: '2026-08-24' },
   { source: 'MAYIL ACADEMY 2.mp4', slug: 'mayil-academy',
     client: 'Mayil Academy', posterAt: 18, published: '2026-08-24' },
-  { source: 'Nisha & Bala.mp4', slug: 'nisha-and-bala',
-    client: 'Nisha & Bala', posterAt: 12, published: '2026-08-24' },
+  { source: '1.BGAUSS FEEDBACK ABOUT GROFAST.mov', slug: 'bgauss',
+    client: 'BGauss Dealership', posterAt: 20, published: '2026-08-24' },
+  { source: 'Tvs Chinnasamy 1.mp4', slug: 'tvs-chinnasammy',
+    client: 'TVS Chinnasammy', posterAt: 12, published: '2026-08-24' },
 ];
 
 /** How many placeholder tiles to show while the list is empty. */
