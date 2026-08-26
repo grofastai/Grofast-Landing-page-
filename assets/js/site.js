@@ -51,3 +51,23 @@ if (track) {
   window.addEventListener('resize', syncArrows, { passive: true });
   syncArrows();
 }
+
+/* The contact form has nowhere to post — the site is static — so it composes a
+   WhatsApp message out of the answers and opens it. Delete this block when a
+   real form replaces the one between FORM:START and FORM:END in index.html. */
+const askform = document.querySelector('.askform');
+if (askform) {
+  askform.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = (n) => askform.elements[n]?.value.trim() || '';
+    const picked = (n) => askform.querySelector(`input[name="${n}"]:checked`)?.value || 'not said';
+    const text = [
+      `Hi Grofast — this is ${val('name') || 'someone'}.`,
+      `Business: ${val('biz') || 'not said'}`,
+      `Place: ${val('place') || 'not said'}`,
+      `Done digital marketing before: ${picked('done')}`,
+      `Immediate requirement: ${picked('now')}`,
+    ].join('\n');
+    window.open(`https://wa.me/919159124541?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+  });
+}
