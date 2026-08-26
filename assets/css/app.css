@@ -1160,11 +1160,36 @@ a.way:hover .way__go, a.way:focus-visible .way__go {
    and dot, and the second line opened with a stray middot. */
 .areas__list { margin: 0; font-size: 14px; line-height: 1.75; color: var(--muted); }
 
-/* Below this the labels are smaller than they are legible, so the map falls
-   back to a silhouette with pins and the names are read from the lists. */
+.map__cap { display: none; }
+
+/* Below this, twenty-one labels cannot be set at a legible size in the width
+   available, so the map keeps six of them — one per part of the frame, each
+   already sitting against its own pin so no leader is needed to say which dot
+   it names — and the lists carry the other fifteen. Everything else also comes
+   up in contrast: at a third of the size, the strokes that read as a map on a
+   desktop read as a smudge on a phone. */
 @media (max-width: 760px) {
   .map__name, .map__leaders, .map__scale { display: none; }
-  .areas__lists { margin-top: 4px; }
+  .map__name--key { display: block; font-size: 10.5px; }
+  /* The base pin carries a 6px glow at this size, so the 14px desktop offset
+     put the name on top of its own dot. */
+  .map__name--home { transform: translate(22px, -50%); }
+  .map__name--home b { display: none; }
+
+  .map__grat path { stroke: rgba(255,255,255,.075); }
+  .map__state { stroke: rgba(255,255,255,.24); stroke-width: 2; }
+  .map__near path { fill: rgba(255,255,255,.05); stroke: rgba(255,255,255,.32); stroke-width: 2.4; }
+  .map__home { fill: rgba(255,255,255,.115); stroke-width: 3.4; }
+  .map__rays path { stroke: rgba(255,45,45,.4); stroke-width: 2; }
+
+  .map__pin { width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; }
+  .map__pin--travel { border-width: 1.5px; }
+  .map__pin--home { width: 14px; height: 14px; margin: -7px 0 0 -7px;
+    box-shadow: 0 0 0 6px rgba(255,45,45,.2); }
+
+  .map__cap { display: block; margin: 14px 0 0; font-size: 12.5px;
+    line-height: 1.5; color: var(--muted); }
+  .areas__lists { margin-top: 20px; }
 }
 
 /* ---------- faq ---------- */
