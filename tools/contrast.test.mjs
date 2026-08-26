@@ -88,18 +88,28 @@ test('band tokens do not collide with the page palette', () => {
   }
 });
 
-test('the hero accent word reads against the hero gradient', () => {
-  // It did not. "business." was set in the brand red on a red ground and
+test('the hero accent word reads against whatever is behind it', () => {
+  // It once did not. "business." was set in the brand red on a red ground and
   // measured 1.11:1 — the key word of the headline was invisible, and stayed
   // that way through every screenshot until the page was rendered and sampled.
+  //
+  // The word now sits on its own white plate rather than taking a colour from
+  // the gradient, so the pair to measure is the mark's own background and
+  // foreground. The guarantee is unchanged: the word the headline turns on has
+  // to be readable against the thing directly behind it.
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  const accent = html.match(/easier to <span style="color:(#[0-9A-Fa-f]{6})">/);
-  assert.ok(accent, 'the hero accent span is missing');
-  // The gradient behind the word runs about #BE0002 to #E40000.
-  for (const ground of ['#BE0002', '#D20001', '#E40000']) {
-    const ratio = contrast(accent[1], ground);
-    assert.ok(ratio >= 3, `accent ${accent[1]} on ${ground} is ${ratio.toFixed(2)}, needs 3 for large text`);
-  }
+  assert.match(html, /easier to <span class="hero-mark">/,
+    'the hero accent span is missing');
+
+  const mark = css.match(/\.hero-mark \{[^}]*\}/);
+  assert.ok(mark, '.hero-mark rule is missing');
+  const bg = mark[0].match(/background:\s*(#[0-9A-Fa-f]{6})/);
+  const fg = mark[0].match(/color:\s*(#[0-9A-Fa-f]{6})/);
+  assert.ok(bg && fg, '.hero-mark must set both its background and its colour');
+
+  const ratio = contrast(fg[1], bg[1]);
+  assert.ok(ratio >= 3,
+    `hero mark ${fg[1]} on ${bg[1]} is ${ratio.toFixed(2)}, needs 3 for large text`);
 });
 
 test('the videos band keeps its text legible against the red', () => {

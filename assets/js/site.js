@@ -68,7 +68,7 @@ if (askform) {
       `Done digital marketing before: ${picked('done')}`,
       `Immediate requirement: ${picked('now')}`,
     ].join('\n');
-    window.open(`https://wa.me/919159124541?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    window.open(`https://wa.me/916382905922?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   });
 }
 

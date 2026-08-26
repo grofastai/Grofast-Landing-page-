@@ -102,9 +102,9 @@ test('every contact route from the brochure is reachable from the page', () => {
   // whose customers are local shop owners, a missing phone number is the whole
   // funnel: they will not open an email client to ask a question.
   const routes = [
-    ['WhatsApp', 'https://wa.me/919159124541'],
-    ['first phone', 'tel:+919159124541'],
-    ['second phone', 'tel:+916382905922'],
+    ['WhatsApp', 'https://wa.me/916382905922'],
+    ['first phone', 'tel:+916382905922'],
+    ['second phone', 'tel:+919159124541'],
     ['email', 'mailto:grofastdigital@gmail.com'],
   ];
   for (const [what, href] of routes) {

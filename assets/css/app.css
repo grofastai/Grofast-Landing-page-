@@ -992,9 +992,17 @@ a.way:hover .way__ico, a.way:focus-visible .way__ico { color: var(--red-on-ink);
 a.way:hover .way__go, a.way:focus-visible .way__go {
   background: var(--red); border-color: var(--red); color: #FFFFFF; transform: translate(2px, -2px);
 }
-/* The office is not a link, so its arrow is a placeholder that holds the row
-   on the same grid rather than something that looks pressable. */
+/* The office has nothing to open and the call row holds two numbers, so
+   neither row is itself a link; the arrow stays as a placeholder that holds
+   them on the same grid rather than something that looks pressable. */
 .way__go--off { opacity: .22; }
+/* Both numbers on the call row are dialable. They were one <a> around the
+   whole row before, which made the second number decoration on a phone. */
+.way__val a { color: inherit; text-decoration: none;
+  border-bottom: 1px solid rgba(255,255,255,.25);
+  transition: color .2s ease, border-color .2s ease; }
+.way__val a:hover, .way__val a:focus-visible { color: var(--red-on-ink); border-bottom-color: var(--red-on-ink); }
+.way__val i { font-style: normal; color: rgba(255,255,255,.34); }
 
 /* ---- the platforms ---- */
 .soc__label { margin: clamp(26px, 3vw, 36px) 0 12px; font-family: var(--mono);
