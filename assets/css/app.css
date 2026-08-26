@@ -1057,8 +1057,33 @@ a.reach__value:hover, a.reach__value:focus-visible { border-bottom-color: var(--
    answer engines lift, and they must be in the DOM whether or not the script
    ran. */
 .act--faq { padding-top: clamp(32px, 5vh, 56px); padding-bottom: clamp(48px, 8vh, 96px); }
-.faq { list-style: none; margin: 34px 0 0; padding: 0; max-width: 78ch;
+/* The heading and the ask card take a column of their own, so the band stops
+   running out of content halfway across. The pairing is the point: the section
+   that answers questions now also carries the route for the one it did not
+   answer, which used to be a whole section further down the page. */
+.faq-grid { display: grid; grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr);
+  gap: clamp(28px, 5vw, 64px); align-items: start; }
+/* The rail is shorter than the list beside it, so it rides down rather than
+   leaving the corner empty on the way past. */
+.faq-rail { position: sticky; top: clamp(24px, 6vh, 56px); }
+.faq-rail .h2 { margin-bottom: 0; }
+.faq-ask { margin-top: 28px; padding: 20px 22px; border: 1px solid var(--line);
+  border-radius: 16px; background: rgba(255,255,255,.03); }
+.faq-ask__t { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+.faq-ask__d { margin: 9px 0 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
+.faq-ask__cta { display: inline-flex; align-items: center; margin-top: 16px;
+  padding: 12px 22px; border-radius: 99px; background: var(--paper); color: var(--red);
+  font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  text-decoration: none; }
+.faq-ask__cta:hover, .faq-ask__cta:focus-visible { background: #F3E9E9; }
+/* The measure is the column now, not a character count. */
+.faq { list-style: none; margin: 0; padding: 0;
   border-top: 1px solid var(--line); }
+@media (max-width: 900px) {
+  .faq-grid { grid-template-columns: minmax(0,1fr); gap: 30px; }
+  .faq-rail { position: static; }
+  .faq-ask { margin-top: 22px; }
+}
 .faq > li { border-bottom: 1px solid var(--line); }
 .faq__item { padding: 4px 0; }
 .faq__q { display: flex; align-items: flex-start; gap: 14px; padding: 20px 2px;
@@ -1074,7 +1099,7 @@ a.reach__value:hover, a.reach__value:focus-visible { border-bottom-color: var(--
 .faq__item[open] .faq__q::after { content: '\2212'; border-color: var(--red-on-ink); }
 .faq__q:hover, .faq__q:focus-visible { color: #FFFFFF; }
 .faq__q:hover::after { border-color: var(--red-on-ink); }
-.faq__a { margin: 0 0 22px; padding-right: 40px; max-width: 68ch;
+.faq__a { margin: 0 0 22px; padding-right: 34px;
   font-size: 15px; line-height: 1.7; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .faq__q::after { transition: none; } }
 
