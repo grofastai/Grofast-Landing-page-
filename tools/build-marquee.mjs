@@ -16,7 +16,7 @@ const strip = files.map(logo).join('\n');
 const section = [
   '<!-- MARQUEE:START -->',
   '  <section class="marquee-sec" aria-label="Clients we have worked with">',
-  '    <p class="marquee__label">' + files.length + ' of the 400+ brands we have worked with — ads, personal branding and promotion</p>',
+  '    <p class="marquee__label">Brands we work with</p>',
   '    <div class="marquee">',
   '      <div class="marquee__row">',
   '        <ul class="marquee__set">',
