@@ -1091,11 +1091,14 @@ a.way:hover .way__go, a.way:focus-visible .way__go {
    between two names stays the same fraction of the map at every size. Sized
    against the viewport they collided in the band just above the breakpoint,
    where the map is at its narrowest but the viewport is not. */
-.map { position: relative; width: 100%; aspect-ratio: 1000 / 839;
+.map { position: relative; width: 100%; aspect-ratio: 1000 / 839; overflow: hidden;
   container-type: inline-size; font-size: clamp(9px, 1.1vw, 12px); }
 @supports (font-size: 1cqw) {
   .map { font-size: clamp(8.5px, 1.55cqw, 12.5px); }
 }
+/* Pins and labels are positioned in per cent of this frame, so it — not .map
+   — is what a mobile zoom below transforms; .map just crops the overflow. */
+.map__frame { position: relative; width: 100%; height: 100%; }
 .map__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
 
 .map__grat path { fill: none; stroke: rgba(255,255,255,.055); stroke-width: 1; }
@@ -1165,6 +1168,15 @@ a.way:hover .way__go, a.way:focus-visible .way__go {
 @media (max-width: 760px) {
   .map__name, .map__leaders, .map__scale { display: none; }
   .areas__lists { margin-top: 4px; }
+  /* At phone width the box is square-ish and the full viewBox is on screen,
+     but the twelve-town patch sits in the left half of it — the drive-to
+     towns spread further east and south to reach their real coordinates.
+     Uncropped, that reads as a map with its subject pushed into one corner
+     and the rest left dark. Zooming into the patch and its nearest travel
+     pins (a uniform scale, so nothing distorts into an ellipse) trades the
+     one or two farthest travel dots for a frame the base and its own
+     district actually fill; every town is still named in the list below. */
+  .map__frame { transform: scale(1.6) translate(21%, 12%); }
 }
 
 /* ---------- faq ---------- */
