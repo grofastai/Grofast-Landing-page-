@@ -317,26 +317,22 @@ body {
 .site-header { position: relative; z-index: 2; max-width: 1440px; margin: 0 auto; padding: 18px 40px 0; }
 .site-header__inner { display: flex; align-items: center; gap: 24px;
   min-height: 52px; border-bottom: 1px solid var(--line); }
-/* The mark plus a two-line lockup: the group name on top, the companies under
-   it. The logo carries its own white outline, so it needs no plate on the red
-   hero. */
-.site-brand { display: inline-flex; align-items: center; gap: 13px;
+/* The lockup follows the printed one on the hoodie: GROFAST set large in caps,
+   with the two companies centred underneath it, as they are on the print. The
+   logo carries its own white outline, so it needs no plate on the red hero. */
+.site-brand { display: inline-flex; align-items: center; gap: 14px;
   color: var(--paper); text-decoration: none; }
-.site-brand__mark { display: block; width: 44px; height: 44px; object-fit: contain; flex: none; }
+.site-brand__mark { display: block; width: 46px; height: 46px; object-fit: contain; flex: none; }
 .site-brand__words { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
-.site-brand__name { font-family: var(--sans); font-size: 19px; font-weight: 600;
-  letter-spacing: -.01em; line-height: 1; }
-.site-brand__group { margin-left: 9px; font-family: var(--mono); font-size: 10px; font-weight: 400;
-  letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.74); }
-.site-brand__units { display: inline-flex; gap: 12px; font-family: var(--mono); font-size: 10px;
-  letter-spacing: .2em; line-height: 1; text-transform: uppercase; color: rgba(255,255,255,.6); }
+.site-brand__name { font-family: var(--sans); font-size: 27px; font-weight: 700;
+  letter-spacing: .005em; line-height: 1; text-transform: uppercase; }
+.site-brand__units { display: flex; justify-content: center; gap: 14px; width: 100%;
+  font-family: var(--sans); font-size: 10px; font-weight: 600; letter-spacing: .07em;
+  line-height: 1; text-transform: uppercase; color: rgba(255,255,255,.82); }
 @media (max-width: 520px) {
-  .site-brand__mark { width: 36px; height: 36px; }
-  .site-brand__name { font-size: 17px; }
-  /* The group line drops under the name rather than trailing it, so a narrow
-     phone does not wrap it mid-phrase. */
-  .site-brand__group { display: block; margin-left: 0; margin-top: 5px; letter-spacing: .12em; }
-  .site-brand__units { gap: 10px; letter-spacing: .14em; }
+  .site-brand__mark { width: 38px; height: 38px; }
+  .site-brand__name { font-size: 22px; }
+  .site-brand__units { font-size: 9px; gap: 11px; }
 }
 
 .hero-cta { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 15px 26px;
