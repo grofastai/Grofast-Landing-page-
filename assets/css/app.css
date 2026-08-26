@@ -830,13 +830,12 @@ h1, h2, h3, h4 { font-weight: 600; }
   .marquee { overflow: visible; }
 }
 
-/* ---------- cloud-edged light band ---------- */
-/* A straight edge with a red keyline, in place of the cloud. The band simply
-   begins; the rule marks the change of ground and picks up the brand colour
-   where the two sections meet. Nothing overhangs, so the band no longer needs
-   to reserve height above itself for a shape to rise into. */
-.band--light { position: relative; background: var(--band-paper); color: var(--band-ink);
-  border-top: 3px solid var(--red); }
+/* ---------- light band ---------- */
+/* A straight edge and nothing else. This carried a 3px red keyline across the
+   top; it was removed on request. The change of ground from near-black to
+   paper is already the strongest edge on the page, and the rule was drawing a
+   second one on top of it. */
+.band--light { position: relative; background: var(--band-paper); color: var(--band-ink); }
 .band--light .act { position: relative; z-index: 2; }
 
 .band--light .h2, .band--light .kicker { color: var(--band-ink); }
