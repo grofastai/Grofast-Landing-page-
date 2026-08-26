@@ -283,7 +283,31 @@
      be smaller, and the hero drops its forced full-screen height so the
      leftover space stops collecting as dead area under the buttons. */
   @media (max-width: 820px) {
-    .gf-wall { --gf-w:62px; --gf-h:46px; --gf-r:11px; opacity:.5; inset:-14% -6%; }
+    /* The wall was dimmed to .5 here and then covered by a scrim that is ~90%
+       opaque everywhere, which left the logos as faint rectangles with nothing
+       readable inside them. On a phone the wall is the only thing saying "390
+       clients" above the fold, so it comes back up — and the cards grow,
+       because a 62px card holds a logo no one can identify. */
+    /* Four rows of 60px cards are a 260px band through the middle of a 508px
+       hero — which is exactly where the copy sits, so shrinking the cards had
+       been hiding them behind the text rather than around it. Bigger cards make
+       the band taller than the copy block, so logos read above and below it. */
+    .gf-wall { --gf-w:124px; --gf-h:92px; --gf-r:14px; opacity:.74; inset:-16% -8%; }
+    /* On desktop one near-solid scrim can cover the whole hero and the logos
+       still read, because a 158px card survives a 90% veil. An 82px card does
+       not. So the full-bleed scrim drops to roughly half strength — enough to
+       hold the red — and the job of protecting the type moves to a plate that
+       sits behind the copy alone. Logos read everywhere the text is not. */
+    .gf-scrim { background:linear-gradient(180deg,
+      rgba(34,2,8,.66) 0%,
+      rgba(120,2,8,.58) 26%,
+      rgba(140,2,8,.56) 50%,
+      rgba(120,2,8,.58) 74%,
+      rgba(34,2,8,.62) 100%); }
+    .gf-hero-copy::before {
+      content:""; position:absolute; z-index:-1; inset:-3% -7%; pointer-events:none;
+      background:radial-gradient(ellipse 76% 72% at 50% 50%,
+        rgba(122,0,7,.92) 0%, rgba(116,0,7,.86) 40%, rgba(102,0,6,.60) 70%, rgba(84,0,6,0) 100%); }
     .gf-hero-sec { padding:18px 18px 18px !important; }
     .gf-hero-frame { min-height:62vh !important; }
     .gf-hero-copy { padding:26px 0 !important; }
@@ -291,7 +315,7 @@
     .gf-pad { padding-left:18px !important; padding-right:18px !important; }
   }
   @media (max-width: 380px) {
-    .gf-wall { --gf-w:54px; --gf-h:40px; }
+    .gf-wall { --gf-w:112px; --gf-h:82px; }
     .gf-hero-sec { padding:14px 14px 14px !important; }
     .gf-pad { padding-left:14px !important; padding-right:14px !important; }
   }
