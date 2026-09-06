@@ -241,18 +241,10 @@ test('every absolute url on the page names one origin', () => {
   const absolute = [...html.matchAll(/https:\/\/([a-z0-9.-]*grofast[a-z0-9.-]*)/gi)]
     .map((m) => m[1]);
   assert.ok(absolute.length > 5, 'expected the canonical, OG and JSON-LD urls');
-  // Two hosts are allowed alongside the canonical one, and neither is an
-  // identity url — they are a link out and a resource load, so a host move
-  // does not have to take them with it:
-  //   www.grofastdigital.com   the brand's own site, linked to on purpose
-  //   saasai.grofastdigital.com  serves the chat widget script
-  const ALLOWED = new Set([
-    new URL(ORIGIN).host,
-    'www.grofastdigital.com',
-    'saasai.grofastdigital.com',
-  ]);
   for (const host of new Set(absolute)) {
-    assert.ok(ALLOWED.has(host), `index.html points at an unexpected host: ${host}`);
+    // www.grofastdigital.com is the brand's own site, linked to on purpose.
+    assert.ok(host === new URL(ORIGIN).host || host === 'www.grofastdigital.com',
+      `index.html points at an unexpected host: ${host}`);
   }
   for (const f of ['robots.txt', 'sitemap.xml']) {
     const content = readFileSync(join(ROOT, f), 'utf8');
