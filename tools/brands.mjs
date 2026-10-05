@@ -29,7 +29,7 @@ const roster = [
     // figure was supplied for either, so the card lists them rather than
     // drawing a before-and-after it cannot evidence.
     accounts: [
-      { handle: 'pn_construction_builders',   followers: '19.4K' },
+      { handle: 'pn_construction_builders',   followers: '16.6K' },
       { handle: 'pn_construction_krishnagiri', followers: '3,675' },
     ] },
   { slug: 'skb-silks', about: "Silk sarees and readymade clothing retailer.",          name: 'SKB Silks & Readymades', industry: 'Silks & readymade', aliases: ['SKB Silks & Readymades', 'skb'], profile: 'https://www.instagram.com/skb_silks_readymades',
