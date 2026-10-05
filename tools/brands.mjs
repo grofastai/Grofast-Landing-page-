@@ -2,8 +2,8 @@ import { logoFor } from './logos.mjs';
 
 // Single source of truth for the brand list and every brand page.
 //
-// Order is newest client first — the list was supplied oldest-first, so it is
-// reversed here rather than in the template.
+// Order is highest current follower count first (see `ordered` below); the
+// order written here does not matter for clients that have a follower figure.
 //
 // `logo: null` means we hold no logo file for that client yet; the card renders
 // a monogram instead of borrowing another brand's mark.
@@ -11,15 +11,15 @@ import { logoFor } from './logos.mjs';
 // visible SAMPLE band. Replace `story` and flip the flag — no layout work.
 const roster = [
   { slug: 'crave-house', about: "Food and beverage brand.",        name: 'Crave House',            industry: 'Food & beverage',   aliases: ['Crave House'], profile: 'https://www.instagram.com/crave_house24',
-    metrics: { startFollowers: '0', nowFollowers: '1,131', highestViews: null, totalViews: null, revenue: null } },
+    metrics: { startFollowers: '0', nowFollowers: '1,278', highestViews: null, totalViews: null, revenue: null } },
   { slug: 'manohar-electricals', about: "Electrical goods retailer.", name: 'Manohar & Co',          industry: 'Electrical retail', aliases: ['Manohar & Co'], profile: 'https://www.instagram.com/manohar_electricals_shop',
     sample: false, counter: true,
     story: 'A local electrical retailer with a dormant profile. Seven scripted videos later the page became the shop’s busiest salesperson — and the walk-ins arrived quoting the reels.',
-    metrics: { startFollowers: '1,600', nowFollowers: '66.8K', highestViews: null, totalViews: '2.6M', revenue: '₹5L+' } },
+    metrics: { startFollowers: '1,600', nowFollowers: '76.7K', highestViews: null, totalViews: '2.6M', revenue: '₹5L+' } },
   { slug: 'evan-styles', about: "Salon offering styling and makeover services.",        name: 'Evan Styles & Makeover', industry: 'Salon & makeover',  aliases: ['Evan Styles & Makeover'], profile: 'https://www.instagram.com/evan_styles_makeover',
     metrics: { startFollowers: '15,000', nowFollowers: '17.9K', highestViews: null, totalViews: null, revenue: null } },
   { slug: 'aasife-biriyani', about: "Biriyani restaurant in Krishnagiri.",    name: 'Aasife Biriyani',        industry: 'Restaurant',        aliases: ['Aasife Biriyani', 'aasife'], profile: 'https://www.instagram.com/aasifebiriyanikrishnagiri',
-    metrics: { startFollowers: '100', nowFollowers: '6,671', highestViews: null, totalViews: null, revenue: null } },
+    metrics: { startFollowers: '100', nowFollowers: '7,455', highestViews: null, totalViews: null, revenue: null } },
   { slug: 'netra-eye-care', about: "Eye care clinic and opticals.",     name: 'Sri Netra Eye Care',     industry: 'Eye care & opticals', aliases: ['Sri Netra Eye Care', 'netra eye care'], profile: 'https://www.instagram.com/sri_netra_eyecare_opticals',
     metrics: { startFollowers: '0', nowFollowers: '424', highestViews: null, totalViews: null, revenue: null } },
   { slug: 'tiny-hearts-preschool', about: "Preschool and early years education.", name: 'Tiny Hearts Preschool', industry: 'Early education', aliases: ['Tiny Hearts Preschool', 'tiny hearts'], profile: 'https://www.instagram.com/tiny_hearts_preschool',
@@ -30,10 +30,10 @@ const roster = [
     // drawing a before-and-after it cannot evidence.
     accounts: [
       { handle: 'pn_construction_builders',   followers: '19.4K' },
-      { handle: 'pn_construction_krishnagiri', followers: '2,797' },
+      { handle: 'pn_construction_krishnagiri', followers: '3,675' },
     ] },
   { slug: 'skb-silks', about: "Silk sarees and readymade clothing retailer.",          name: 'SKB Silks & Readymades', industry: 'Silks & readymade', aliases: ['SKB Silks & Readymades', 'skb'], profile: 'https://www.instagram.com/skb_silks_readymades',
-    metrics: { startFollowers: '0', nowFollowers: '6,268', highestViews: null, totalViews: null, revenue: null } },
+    metrics: { startFollowers: '0', nowFollowers: '7,338', highestViews: null, totalViews: null, revenue: null } },
   { slug: 'adam-details', about: "Car detailing studio in Pochampalli.",       name: 'Adam Details',           industry: 'Car detailing',     aliases: ['Adam Details'], profile: 'https://www.instagram.com/adamdetails_5k_pochampalli',
     metrics: { startFollowers: '0', nowFollowers: '343', highestViews: null, totalViews: null, revenue: null } },
   { slug: 'grandslam-school', about: "Preschool in Krishnagiri.",   name: 'Grandslam School',       industry: 'Education',         aliases: ['Grandslam School', 'grand slam'], profile: 'https://www.instagram.com/grandslam_krishnagiri',
@@ -64,7 +64,22 @@ function monogram(name) {
     .slice(0, 2).map((w) => w[0].toUpperCase()).join('');
 }
 
-export const brands = roster.map((b) => ({
+/** Current follower count as a number, for ordering. "66.8K" -> 66800; no figure -> -1. */
+function followersNow(b) {
+  const parse = (s) => {
+    const m = String(s ?? '').replace(/,/g, '').match(/^([\d.]+)\s*([KM])?$/i);
+    if (!m) return -1;
+    return Number(m[1]) * ({ K: 1e3, M: 1e6 }[(m[2] || '').toUpperCase()] || 1);
+  };
+  if (b.accounts) return b.accounts.reduce((sum, a) => sum + Math.max(parse(a.followers), 0), 0);
+  return parse(b.metrics?.nowFollowers);
+}
+
+// Highest current followers first. Clients with no figure keep their listed
+// order at the end (Array.sort is stable).
+const ordered = [...roster].sort((a, b) => followersNow(b) - followersNow(a));
+
+export const brands = ordered.map((b) => ({
   sample: true,
   counter: false,
   about: '',

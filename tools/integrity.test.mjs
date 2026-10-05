@@ -184,13 +184,12 @@ test('every card links to the client it names, and only to a real profile', () =
   }
 });
 
-test('newest client is listed first', () => {
-  // The supplied list ran oldest-first and is reversed here. Clients added from
-  // logo files alone have no known date, so they sit after the dated ones.
-  assert.equal(brands[0].slug, 'crave-house', 'the newest client must lead');
-  const dated = brands.filter((b) => b.profile).map((b) => b.slug);
-  assert.equal(dated[dated.length - 1], 'akashkrish-toyota',
-    'the oldest client with a known link must close the dated run');
+test('clients are listed by followers, highest first', () => {
+  // Clients added from logo files alone have no follower figure, so they sit last.
+  assert.equal(brands[0].slug, 'manohar-electricals', 'the biggest account must lead');
+  const withProfile = brands.filter((b) => b.profile).map((b) => b.slug);
+  assert.equal(brands.slice(0, withProfile.length).map((b) => b.slug).join(),
+    withProfile.join(), 'clients with a profile must come before logo-only ones');
 });
 
 test('no client is captioned as a bare manufacturer name', () => {
