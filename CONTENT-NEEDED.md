@@ -12,8 +12,8 @@ was derived from the account name and handle; correct any that are wrong.
 | 3 | Akashkrish Bajaj | Bajaj two-wheeler dealership in Hosur. | what we did (1-2 sentences), highest video views, total views, revenue generated |
 | 4 | PN Construction Builders | Construction and building contractor. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
 | 5 | Evan Styles & Makeover | Salon offering styling and makeover services. | what we did (1-2 sentences), highest video views, total views, revenue generated |
-| 6 | Akashkrish KTM | KTM motorcycle dealership. | what we did (1-2 sentences), highest video views, total views, revenue generated |
-| 7 | SKB Silks & Readymades | Silk sarees and readymade clothing retailer. | what we did (1-2 sentences), highest video views, total views, revenue generated |
+| 6 | SKB Silks & Readymades | Silk sarees and readymade clothing retailer. | what we did (1-2 sentences), highest video views, total views, revenue generated |
+| 7 | Akashkrish KTM | KTM motorcycle dealership. | what we did (1-2 sentences), highest video views, total views, revenue generated |
 | 8 | Aasife Biriyani | Biriyani restaurant in Krishnagiri. | what we did (1-2 sentences), highest video views, total views, revenue generated |
 | 9 | Renault Prabha Cars | Renault car dealership. | what we did (1-2 sentences), highest video views, total views, revenue generated |
 | 10 | Grandslam School | Preschool in Krishnagiri. | what we did (1-2 sentences), highest video views, total views, revenue generated |
