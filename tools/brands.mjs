@@ -30,7 +30,7 @@ const roster = [
     // drawing a before-and-after it cannot evidence.
     accounts: [
       { handle: 'pn_construction_builders',   followers: '16.6K' },
-      { handle: 'pn_construction_krishnagiri', followers: '4,981' },
+      { handle: 'pn_construction_krishnagiri', followers: '5,000' },
     ] },
   { slug: 'skb-silks', about: "Silk sarees and readymade clothing retailer.",          name: 'SKB Silks & Readymades', industry: 'Silks & readymade', aliases: ['SKB Silks & Readymades', 'skb'], profile: 'https://www.instagram.com/skb_silks_readymades',
     metrics: { startFollowers: '0', nowFollowers: '8,458', highestViews: null, totalViews: null, revenue: null } },
