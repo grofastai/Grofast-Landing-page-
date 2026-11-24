@@ -468,7 +468,7 @@ test('every page offers a social preview image that exists', () => {
   // A link to this site used to share with no picture at all, which is a poor
   // look for an agency whose business is social media. The URL is absolute
   // because a relative one is not resolvable by the crawler that reads it.
-  const expected = 'https://grofasttestimonials.vercel.app/assets/img/og.jpg';
+  const expected = 'https://testimonials.grofastdigital.com/assets/img/og.jpg';
   assert.ok(existsSync(join(ROOT, 'assets', 'img', 'og.jpg')),
     'assets/img/og.jpg is missing — run node tools/build-og.mjs');
   for (const file of servedHtmlFiles) {

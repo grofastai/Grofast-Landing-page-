@@ -7,7 +7,7 @@
 //
 // Moving to proof.grofastdigital.com is a change to this line plus the
 // literals — see §6 of docs/seo-keywords.md for the order to do it in.
-export const ORIGIN = 'https://grofasttestimonials.vercel.app';
+export const ORIGIN = 'https://testimonials.grofastdigital.com';
 
 /** An absolute URL for a repo-relative path, for structured data. */
 export const abs = (path) => ORIGIN + '/' + String(path).replace(/^\/+/, '');

@@ -62,4 +62,4 @@ Allow: /
 User-agent: meta-externalagent
 Allow: /
 
-Sitemap: https://grofasttestimonials.vercel.app/sitemap.xml
+Sitemap: https://testimonials.grofastdigital.com/sitemap.xml

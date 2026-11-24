@@ -7,7 +7,7 @@ import { brands } from './brands.mjs';
 import { videos } from './videos.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const ORIGIN = 'https://grofasttestimonials.vercel.app';
+const ORIGIN = 'https://testimonials.grofastdigital.com';
 const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
 
 /** Every JSON-LD node on the page, from all blocks, flattened. */
