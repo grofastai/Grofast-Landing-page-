@@ -2,19 +2,5 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "node tools/build.mjs",
   "outputDirectory": ".",
-  "framework": null,
-  "redirects": [
-    {
-      "source": "/",
-      "has": [{ "type": "host", "value": "grofast-testimonials.vercel.app" }],
-      "destination": "https://testimonials.grofastdigital.com/",
-      "permanent": true
-    },
-    {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "grofast-testimonials.vercel.app" }],
-      "destination": "https://testimonials.grofastdigital.com/:path*",
-      "permanent": true
-    }
-  ]
+  "framework": null
 }

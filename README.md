@@ -216,7 +216,9 @@ one place the generated files read it from.
 It is served by the Vercel project `grofast-testimonials` (team `grofast-ai`).
 DNS is at Hostinger: a `CNAME` on `testimonials` plus the `_vercel` TXT
 verification record. The project's own `grofast-testimonials.vercel.app`
-address 301s to the real domain (see `vercel.json`).
+address serves the same page directly and is the fallback if the custom domain
+ever stops answering. It does not redirect on purpose, and the canonical URL
+tells search engines the custom domain is the real one.
 
 The site used to be on `grofasttestimonials.vercel.app`, which belonged to an
 earlier Vercel team and no longer serves. Do not point links, listings or the
