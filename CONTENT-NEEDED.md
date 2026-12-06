@@ -17,14 +17,15 @@ was derived from the account name and handle; correct any that are wrong.
 | 8 | Akashkrish KTM | KTM motorcycle dealership. | what we did (1-2 sentences), highest video views, total views, revenue generated |
 | 9 | Renault Prabha Cars | Renault car dealership. | what we did (1-2 sentences), highest video views, total views, revenue generated |
 | 10 | Grandslam School | Preschool in Krishnagiri. | what we did (1-2 sentences), highest video views, total views, revenue generated |
-| 11 | Sri Netra Eye Care | Eye care clinic and opticals. | what we did (1-2 sentences), highest video views, total views, revenue generated |
-| 12 | Adam Details | Car detailing studio in Pochampalli. | what we did (1-2 sentences), highest video views, total views, revenue generated |
-| 13 | Tiny Hearts Preschool | Preschool and early years education. | what we did (1-2 sentences), highest video views, total views, revenue generated |
-| 14 | TVS Chinnasammy | Two-wheeler dealership. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated, instagram link |
-| 15 | BGauss Dealership | Electric two-wheeler dealership. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated, instagram link |
-| 16 | Mahindra Dealership | Mahindra vehicle dealership. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated, instagram link |
-| 17 | Swegass | Makeup and beauty parlour. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated, instagram link |
-| 18 | Mugil Foundation | Charitable foundation. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated, instagram link |
+| 11 | Chandra Jewellers | Jewellery shop in Kaveripattinam and Pochampalli. | logo file, what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
+| 12 | Sri Netra Eye Care | Eye care clinic and opticals. | what we did (1-2 sentences), highest video views, total views, revenue generated |
+| 13 | Adam Details | Car detailing studio in Pochampalli. | what we did (1-2 sentences), highest video views, total views, revenue generated |
+| 14 | Tiny Hearts Preschool | Preschool and early years education. | what we did (1-2 sentences), highest video views, total views, revenue generated |
+| 15 | TVS Chinnasammy | Two-wheeler dealership. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated, instagram link |
+| 16 | BGauss Dealership | Electric two-wheeler dealership. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated, instagram link |
+| 17 | Mahindra Dealership | Mahindra vehicle dealership. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated, instagram link |
+| 18 | Swegass | Makeup and beauty parlour. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated, instagram link |
+| 19 | Mugil Foundation | Charitable foundation. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated, instagram link |
 
 ## Fastest way to fill this in
 
@@ -38,7 +39,7 @@ Then it is an edit to `tools/brands.mjs` plus `node tools/build-brands.mjs`.
 
 ## Totals
 
-- Brands: 18
+- Brands: 19
 - Complete: 0
-- Missing a logo: 0
-- Missing results story: 17
+- Missing a logo: 1
+- Missing results story: 18
