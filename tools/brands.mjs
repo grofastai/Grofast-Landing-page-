@@ -19,7 +19,7 @@ import { instagramHandle } from './followers-lib.mjs';
 // `sample: true` means the story text is placeholder and the card carries a
 // visible SAMPLE band. Replace `story` and flip the flag — no layout work.
 const roster = [
-  { slug: 'chandra-jewellers', about: "Jewellery shop in Kaveripattinam and Pochampalli.", name: 'Chandra Jewellers', industry: 'Jewellery', aliases: ['Chandra Jewellers'], profile: 'https://www.instagram.com/chandrajewellers_kmn',
+  { slug: 'chandra-jewellers', about: "Jewellery shop in Kaveripattinam and Pochampalli.", name: 'Chandra Jewellers', industry: 'Jewellery', aliases: ['Chandra Jewellers'], profile: 'https://www.instagram.com/chandrajewellers_kmn', youtube: '@ChandraJewellers_KMN',
     // Current count only: no starting figure was supplied, so the card lists
     // the account rather than drawing a before-and-after it cannot evidence.
     accounts: [
