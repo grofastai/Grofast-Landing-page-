@@ -19,7 +19,7 @@ import { instagramHandle } from './followers-lib.mjs';
 // `sample: true` means the story text is placeholder and the card carries a
 // visible SAMPLE band. Replace `story` and flip the flag — no layout work.
 const roster = [
-  { slug: 'manohar-electricals', about: "Electrical goods retailer.", name: 'Manohar & Co',          industry: 'Electrical retail', aliases: ['Manohar & Co'], profile: 'https://www.instagram.com/manohar_electricals_shop',
+  { slug: 'manohar-electricals', about: "Electrical goods retailer.", name: 'Manohar & Co',          industry: 'Electrical retail', aliases: ['Manohar & Co'], profile: 'https://www.instagram.com/manohar_electricals_shop', youtube: '@manoharcoelectricalshop',
     sample: false, counter: true,
     story: 'A local electrical retailer with a dormant profile. Seven scripted videos later the page became the shop’s busiest salesperson — and the walk-ins arrived quoting the reels.',
     metrics: { startFollowers: '1,600', nowFollowers: '92.5K', highestViews: null, totalViews: '2.6M', revenue: '₹5L+' } },
@@ -31,7 +31,7 @@ const roster = [
     metrics: { startFollowers: '0', nowFollowers: '424', highestViews: null, totalViews: null, revenue: null } },
   { slug: 'tiny-hearts-preschool', about: "Preschool and early years education.", name: 'Tiny Hearts Preschool', industry: 'Early education', aliases: ['Tiny Hearts Preschool', 'tiny hearts'], profile: 'https://www.instagram.com/tiny_hearts_preschool',
     metrics: { startFollowers: '0', nowFollowers: '90', highestViews: null, totalViews: null, revenue: null } },
-  { slug: 'pn-construction', about: "Construction and building contractor.",    name: 'PN Construction Builders', industry: 'Construction',    aliases: ['PN Construction Builders', 'pn construction'], profile: 'https://www.instagram.com/pn_construction_builders',
+  { slug: 'pn-construction', about: "Construction and building contractor.",    name: 'PN Construction Builders', industry: 'Construction',    aliases: ['PN Construction Builders', 'pn construction'], profile: 'https://www.instagram.com/pn_construction_builders', youtube: '@pnconstructionbuilders',
     // Two accounts, both the client's. Current counts only — no starting
     // figure was supplied for either, so the card lists them rather than
     // drawing a before-and-after it cannot evidence.
@@ -39,11 +39,11 @@ const roster = [
       { handle: 'pn_construction_builders',   followers: '18.3K' },
       { handle: 'pn_construction_krishnagiri', followers: '5,696' },
     ] },
-  { slug: 'skb-silks', about: "Silk sarees and readymade clothing retailer.",          name: 'SKB Silks & Readymades', industry: 'Silks & readymade', aliases: ['SKB Silks & Readymades', 'skb'], profile: 'https://www.instagram.com/skb_silks_readymades',
+  { slug: 'skb-silks', about: "Silk sarees and readymade clothing retailer.",          name: 'SKB Silks & Readymades', industry: 'Silks & readymade', aliases: ['SKB Silks & Readymades', 'skb'], profile: 'https://www.instagram.com/skb_silks_readymades', youtube: '@SKBSilksReadymades',
     metrics: { startFollowers: '0', nowFollowers: '8,645', highestViews: null, totalViews: null, revenue: null } },
   { slug: 'adam-details', about: "Car detailing studio in Pochampalli.",       name: 'Adam Details',           industry: 'Car detailing',     aliases: ['Adam Details'], profile: 'https://www.instagram.com/adamdetails_5k_pochampalli',
     metrics: { startFollowers: '0', nowFollowers: '343', highestViews: null, totalViews: null, revenue: null } },
-  { slug: 'grandslam-school', about: "Preschool in Krishnagiri.",   name: 'Grandslam School',       industry: 'Education',         aliases: ['Grandslam School', 'grand slam'], profile: 'https://www.instagram.com/grandslam_krishnagiri',
+  { slug: 'grandslam-school', about: "Preschool in Krishnagiri.",   name: 'Grandslam School',       industry: 'Education',         aliases: ['Grandslam School', 'grand slam'], profile: 'https://www.instagram.com/grandslam_krishnagiri', youtube: '@GrandSlamSchoolkrishnagiri',
     metrics: { startFollowers: '2,500', nowFollowers: '5,905', highestViews: null, totalViews: null, revenue: null } },
   { slug: 'akashkrish-ktm', about: "KTM motorcycle dealership.",     name: 'Akashkrish KTM',         industry: 'Motorcycle dealer', aliases: ['Akashkrish KTM', 'ktm'], profile: 'https://www.instagram.com/ktm_akashkrish',
     metrics: { startFollowers: '800', nowFollowers: '7,957', highestViews: null, totalViews: null, revenue: null } },
