@@ -68,7 +68,7 @@ maps to a client already on the page, so the proof is already written.
 | social media marketing for car dealerships India | Renault Prabha Cars, Akashkrish Toyota Hosur |
 | Instagram marketing for two-wheeler showroom | Akashkrish Bajaj, Akashkrish KTM, TVS Chinnasammy |
 | digital marketing for EV / electric scooter dealers | BGauss Dealership |
-| social media marketing for restaurants Tamil Nadu | Aasife Biriyani, Crave House |
+| social media marketing for restaurants Tamil Nadu | Aasife Biriyani |
 | digital marketing for silk saree shops | SKB Silks & Readymades |
 | social media marketing for preschools and admissions | Tiny Hearts Preschool, Grandslam School |
 | digital marketing for builders and construction companies | PN Construction Builders |

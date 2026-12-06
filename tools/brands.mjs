@@ -19,8 +19,6 @@ import { instagramHandle } from './followers-lib.mjs';
 // `sample: true` means the story text is placeholder and the card carries a
 // visible SAMPLE band. Replace `story` and flip the flag — no layout work.
 const roster = [
-  { slug: 'crave-house', about: "Food and beverage brand.",        name: 'Crave House',            industry: 'Food & beverage',   aliases: ['Crave House'], profile: 'https://www.instagram.com/crave_house24',
-    metrics: { startFollowers: '0', nowFollowers: '1,353', highestViews: null, totalViews: null, revenue: null } },
   { slug: 'manohar-electricals', about: "Electrical goods retailer.", name: 'Manohar & Co',          industry: 'Electrical retail', aliases: ['Manohar & Co'], profile: 'https://www.instagram.com/manohar_electricals_shop',
     sample: false, counter: true,
     story: 'A local electrical retailer with a dormant profile. Seven scripted videos later the page became the shop’s busiest salesperson — and the walk-ins arrived quoting the reels.',
