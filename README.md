@@ -144,6 +144,44 @@ a quotation mark.
 generated, so it can never disagree with the data.
 
 
+## Follower counts update themselves
+
+The "Now" figure on every client card, the PN Construction account rows, the
+YouTube rows and the "On YouTube" list under our own channels are read live
+from Instagram and YouTube by `tools/update-followers.mjs`, using Playwright
+and the Chrome on this PC. The readings go to `tools/followers.json`; never
+edit that file by hand. The FAQ's Manohar sentence follows the live figure too.
+
+```bash
+npm run followers               # read counts, rebuild, test; nothing published
+npm run followers -- --push     # ...then commit and push, so Vercel redeploys
+```
+
+A scheduled task runs the `--push` form every day:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\schedule-followers.ps1          # set up (daily 10:00)
+powershell -ExecutionPolicy Bypass -File tools\schedule-followers.ps1 -Remove  # stop
+```
+
+It runs on this PC rather than on GitHub or Vercel because Instagram shows a
+login wall to cloud servers, but answers a home connection.
+
+What it never does:
+
+- change a **Before** figure. Those are history and stay as typed in `brands.mjs`.
+- accept a reading more than 30% below the last good one. That is nearly always
+  a login wall or a half-loaded page; the old figure stays and the log says so.
+- publish when the tests fail.
+
+Every run is logged to `logs/update-followers.log`, including any account it
+could not read.
+
+**Adding a YouTube channel:** give the client `youtube: '@Handle'` in
+`tools/brands.mjs` (or the channel in `tools/channels.mjs`). Only add a channel
+the client has confirmed is theirs; a matching name is not proof. The row
+appears after the next run has read its count.
+
 ## Contact details
 
 They live in one place only: the `#act-ask` section of `index.html`. WhatsApp
@@ -160,7 +198,8 @@ package pricing that this one deliberately leaves out.
 ```bash
 npm install            # once, for the image resizer
 npm run build          # regenerate everything
-npm test               # 70 checks
+npm test               # 78 checks
+npm run followers      # refresh follower counts from Instagram and YouTube
 npm run shots          # render the site to shots/ and look at it
 npm run videos         # transcode VIDEOS/ masters into web files (needs ffmpeg)
 ```

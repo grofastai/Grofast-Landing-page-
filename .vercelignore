@@ -8,3 +8,4 @@ shots/
 
 # tools/ is NOT excluded: the build command runs node tools/build.mjs on Vercel,
 # so removing it fails the build rather than trimming the upload.
+logs/

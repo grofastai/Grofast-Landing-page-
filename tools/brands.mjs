@@ -1,4 +1,6 @@
 import { logoFor } from './logos.mjs';
+import { instagramCount, youtubeCount } from './live.mjs';
+import { instagramHandle } from './followers-lib.mjs';
 
 // Single source of truth for the brand list and every brand page.
 //
@@ -7,6 +9,13 @@ import { logoFor } from './logos.mjs';
 //
 // `logo: null` means we hold no logo file for that client yet; the card renders
 // a monogram instead of borrowing another brand's mark.
+// `youtube: '@Handle'` adds the client's YouTube channel to their card. Only
+// add one the client has confirmed is theirs: a name match is not proof.
+//
+// "Now" follower figures and YouTube subscribers are kept current by
+// tools/update-followers.mjs (see tools/live.mjs); what is typed here is the
+// fallback until the first successful read. "Before" figures are never
+// touched by it.
 // `sample: true` means the story text is placeholder and the card carries a
 // visible SAMPLE band. Replace `story` and flip the flag — no layout work.
 const roster = [
@@ -75,9 +84,22 @@ function followersNow(b) {
   return parse(b.metrics?.nowFollowers);
 }
 
+// Live counts replace the typed "now" figures wherever the updater has a
+// reading. The starting figure is history and stays as entered.
+const withLive = (b) => ({
+  ...b,
+  ...(b.metrics && {
+    metrics: { ...b.metrics, nowFollowers: instagramCount(instagramHandle(b.profile)) || b.metrics.nowFollowers },
+  }),
+  ...(b.accounts && {
+    accounts: b.accounts.map((a) => ({ ...a, followers: instagramCount(a.handle) || a.followers })),
+  }),
+  youtubeSubscribers: b.youtube ? youtubeCount(b.youtube) : null,
+});
+
 // Highest current followers first. Clients with no figure keep their listed
 // order at the end (Array.sort is stable).
-const ordered = [...roster].sort((a, b) => followersNow(b) - followersNow(a));
+const ordered = roster.map(withLive).sort((a, b) => followersNow(b) - followersNow(a));
 
 export const brands = ordered.map((b) => ({
   sample: true,

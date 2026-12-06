@@ -74,6 +74,20 @@ const cards = brands.map((b) => {
       ]
     : ['              <span class="growth growth--none">Follower numbers not published yet</span>'];
 
+  // YouTube, where the client has a channel and the updater has read it. It is
+  // a row, not a link: the whole card is already the link to their Instagram,
+  // and a link inside a link is invalid markup.
+  if (b.youtube && b.youtubeSubscribers) {
+    growth.push(
+      '              <span class="accounts accounts--yt">',
+      '                <span class="accounts__row">',
+      '                  <span class="accounts__at">YouTube ' + esc(b.youtube) + '</span>',
+      '                  <span class="accounts__n">' + esc(b.youtubeSubscribers) + '</span>',
+      '                </span>',
+      '              </span>',
+    );
+  }
+
   // Name, trade, link. The card used to carry a label row as well, but with the
   // description now showing the trade it said the same thing twice.
   const inner = [
@@ -101,7 +115,21 @@ const cards = brands.map((b) => {
   ].join(NL);
 }).join(NL);
 
-const idx = readFileSync('index.html', 'utf8');
+// The FAQ quotes a client's growth in prose ("Manohar & Co ... went from 1,600
+// to 92.5K followers"), once on the page and once in the structured data. The
+// "now" figure is live, so both copies are rewritten from the roster here —
+// otherwise every follower update would leave a stale, quotable claim behind.
+// seo.test.mjs checks the result.
+const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const syncFaqFigures = (html) => allBrands.reduce((out, b) => {
+  const { startFollowers: was, nowFollowers: now } = b.metrics;
+  if (!was || !now) return out;
+  const name = reEsc(b.name).replace(/&/g, '&(?:amp;)?');
+  const re = new RegExp('(' + name + '[^."]*?from ' + reEsc(was) + ' to )[\\d.,]+[KMB]?( followers)', 'g');
+  return out.replace(re, '$1' + now + '$2');
+}, html);
+
+const idx = syncFaqFigures(readFileSync('index.html', 'utf8'));
 const grid = [
   '$1',
   '      <div class="carousel">',

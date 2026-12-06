@@ -2,6 +2,7 @@
 // the claim beside it. Run via tools/build.mjs.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { channels } from './channels.mjs';
+import { youtubeCount } from './live.mjs';
 
 const NL = String.fromCharCode(10);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -41,6 +42,26 @@ const name = (c) => [
   '        </li>',
 ].join(NL);
 
+// The same channels on YouTube, each with its subscriber count once the
+// updater has read it. A channel with no reading yet is left out rather than
+// shown with a blank or a guessed number.
+const onYoutube = channels
+  .filter((c) => c.youtube && youtubeCount(c.youtube))
+  .map((c) => [
+    '          <li class="chanames__i">',
+    '            <a class="chanames__l chanames__l--yt" href="https://www.youtube.com/' + esc(c.youtube) + '"'
+      + ' target="_blank" rel="noopener noreferrer">' + esc(c.youtube.replace(/^@/, '')) + '</a>'
+      + ' <span class="chanames__n">' + esc(youtubeCount(c.youtube)) + '</span>',
+    '          </li>',
+  ].join(NL));
+
+const youtubeBlock = onYoutube.length ? [
+  '        <p class="chanames__k">On YouTube</p>',
+  '        <ul class="chanames chanames--yt">',
+  ...onYoutube,
+  '        </ul>',
+] : [];
+
 const block = [
   '<!-- CHANNELS:START -->',
   '    <div class="channels">',
@@ -53,6 +74,7 @@ const block = [
   '        <ul class="chanames">',
   channels.map(name).join(NL),
   '        </ul>',
+  ...youtubeBlock,
   '        <p class="channels__claim">We are not renting someone else&rsquo;s reach.</p>',
   '      </div>',
   '    </div>',
