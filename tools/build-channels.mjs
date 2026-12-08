@@ -45,19 +45,22 @@ const name = (c) => [
 // The same channels on YouTube, each with its subscriber count once the
 // updater has read it. A channel with no reading yet is left out rather than
 // shown with a blank or a guessed number.
+const YT_LOGO = '<svg class="ytlogo" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11.5 6l6.5 4-6.5 4z" fill="#FFFFFF"/></svg>';
+
 const onYoutube = channels
   .filter((c) => c.youtube && youtubeCount(c.youtube))
   .map((c) => [
-    '          <li class="chanames__i">',
-    '            <a class="chanames__l chanames__l--yt" href="https://www.youtube.com/' + esc(c.youtube) + '"'
-      + ' target="_blank" rel="noopener noreferrer">' + esc(c.youtube.replace(/^@/, '')) + '</a>'
-      + ' <span class="chanames__n">' + esc(youtubeCount(c.youtube)) + '</span>',
+    '          <li>',
+    '            <a class="ytchip" href="https://www.youtube.com/' + esc(c.youtube) + '" target="_blank" rel="noopener noreferrer">',
+    '              ' + YT_LOGO,
+    '              <span class="ytchip__txt"><span class="ytchip__name">' + esc(c.youtube.replace(/^@/, '')) + '</span>'
+      + '<span class="ytchip__n">' + esc(youtubeCount(c.youtube)) + ' subscribers</span></span>',
+    '            </a>',
     '          </li>',
   ].join(NL));
 
 const youtubeBlock = onYoutube.length ? [
-  '        <p class="chanames__k">On YouTube</p>',
-  '        <ul class="chanames chanames--yt">',
+  '        <ul class="ytchips" aria-label="Our YouTube channels">',
   ...onYoutube,
   '        </ul>',
 ] : [];

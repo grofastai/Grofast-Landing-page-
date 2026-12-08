@@ -16,6 +16,9 @@ import { tear } from './tear.mjs';
 const NL = '\n';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+// YouTube's mark, drawn inline so it stays sharp at any size and costs no request.
+const YT_LOGO = '<svg class="ytlogo" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11.5 6l6.5 4-6.5 4z" fill="#FFFFFF"/></svg>';
+
 const sampleBand = NL + '      <p class="sample-band">Results not published yet</p>';
 
 const beats = Array.from({ length: 7 }, (_, i) =>
@@ -79,11 +82,10 @@ const cards = brands.map((b) => {
   // and a link inside a link is invalid markup.
   if (b.youtube && b.youtubeSubscribers) {
     growth.push(
-      '              <span class="accounts accounts--yt">',
-      '                <span class="accounts__row">',
-      '                  <span class="accounts__at">YouTube ' + esc(b.youtube) + '</span>',
-      '                  <span class="accounts__n">' + esc(b.youtubeSubscribers) + '</span>',
-      '                </span>',
+      '              <span class="ytbadge" title="YouTube ' + esc(b.youtube) + '">',
+      '                ' + YT_LOGO,
+      '                <span class="ytbadge__n">' + esc(b.youtubeSubscribers) + '</span>',
+      '                <span class="ytbadge__k">YouTube<br>subscribers</span>',
       '              </span>',
     );
   }

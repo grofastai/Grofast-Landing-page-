@@ -71,10 +71,15 @@ test('followers.json is well formed and every count parses', () => {
   }
 });
 
-test('a YouTube row is only drawn with a real count beside it', () => {
+test('a YouTube badge is only drawn with a real count in it', () => {
   const html = readFileSync('index.html', 'utf8');
-  for (const row of html.match(/<span class="accounts accounts--yt">[\s\S]*?<\/span>\s*<\/span>\s*<\/span>/g) || []) {
-    const n = row.match(/accounts__n">([^<]*)</)?.[1];
-    assert.notEqual(toNumber(n), null, 'YouTube row without a count: ' + row);
+  const badges = html.match(/<span class="ytbadge"[\s\S]*?ytbadge__n">([^<]*)</g) || [];
+  assert.ok(badges.length > 0, 'expected at least one client YouTube badge');
+  for (const b of badges) {
+    const n = b.match(/ytbadge__n">([^<]*)</)[1];
+    assert.notEqual(toNumber(n), null, 'YouTube badge without a count: ' + n);
+  }
+  for (const n of html.match(/ytchip__n">[^<]*/g) || []) {
+    assert.notEqual(toNumber(n.replace(/^ytchip__n">/, '').replace(/ subscribers$/, '')), null, 'channel chip without a count: ' + n);
   }
 });

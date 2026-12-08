@@ -555,9 +555,16 @@ h1, h2, h3, h4 { font-weight: 600; }
   font-family: var(--mono); font-size: 8px; letter-spacing: .08em; color: var(--muted); }
 .accounts__n { flex: none; font-size: 15px; font-weight: 600; letter-spacing: -.02em;
   line-height: 1; color: var(--red-on-ink); font-variant-numeric: tabular-nums; }
-/* A client's YouTube row sits under their Instagram figures, ruled off so it
-   does not read as a third Instagram number. */
-.accounts--yt { margin-top: 8px; padding-top: 7px; border-top: 1px solid rgba(255,255,255,.1); }
+/* A client's YouTube audience: a badge with the platform's own mark, so it
+   reads as YouTube at a glance and never as a third Instagram number. */
+.ytlogo { flex: none; width: 26px; height: auto; display: block; }
+.ytbadge { display: inline-flex; align-items: center; gap: 10px; margin-top: 6px;
+  padding: 9px 14px 9px 12px; border-radius: 14px;
+  background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); }
+.ytbadge__n { font-size: 18px; font-weight: 600; letter-spacing: -.02em; line-height: 1;
+  color: #FFFFFF; font-variant-numeric: tabular-nums; }
+.ytbadge__k { font-family: var(--mono); font-size: 8px; line-height: 1.35; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--muted); text-align: left; }
 
 .growth--none { display: block; font-family: var(--mono); font-size: 9px;
   letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
@@ -674,12 +681,18 @@ h1, h2, h3, h4 { font-weight: 600; }
 .chanames__l:hover, .chanames__l:focus-visible {
   color: var(--red-on-paper); border-bottom-color: var(--red-on-paper); }
 
-/* Our channels on YouTube: same handle links, each followed by its count. */
-.chanames__k { margin: 0 0 6px; font-family: var(--mono); font-size: 9px;
-  letter-spacing: .18em; text-transform: uppercase; color: var(--paper-muted); }
-.chanames__l--yt::before { content: "▶ "; }
-.chanames__n { font-family: var(--mono); font-size: clamp(11px, 1vw, 12.5px);
-  font-weight: 600; color: var(--red-on-paper); font-variant-numeric: tabular-nums; }
+/* Our channels on YouTube: one chip each, mark + name + audience. */
+.ytchips { list-style: none; margin: 4px 0 18px; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 10px; }
+.ytchip { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px 10px 12px;
+  background: #FFFFFF; border: 1px solid var(--paper-line); border-radius: 14px;
+  box-shadow: 0 6px 18px -12px rgba(10,3,4,.35); text-decoration: none; color: var(--band-ink);
+  transition: transform .25s ease, border-color .25s ease; }
+.ytchip:hover, .ytchip:focus-visible { transform: translateY(-2px); border-color: var(--red-on-paper); }
+.ytchip__txt { display: flex; flex-direction: column; gap: 3px; }
+.ytchip__name { font-size: 13px; font-weight: 600; letter-spacing: -.01em; line-height: 1.1; }
+.ytchip__n { font-family: var(--mono); font-size: 10px; letter-spacing: .06em;
+  color: var(--red-on-paper); font-weight: 600; }
 
 .channels__claim { margin: 0; max-width: 40ch;
   font-size: clamp(14px, 1.15vw, 16px); line-height: 1.6; color: var(--paper-muted); }
