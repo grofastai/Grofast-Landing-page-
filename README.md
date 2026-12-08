@@ -147,26 +147,32 @@ generated, so it can never disagree with the data.
 ## Follower counts update themselves
 
 The "Now" figure on every client card, the PN Construction account rows, the
-YouTube rows and the "On YouTube" list under our own channels are read live
-from Instagram and YouTube by `tools/update-followers.mjs`, using Playwright
-and the Chrome on this PC. The readings go to `tools/followers.json`; never
+YouTube badges and the YouTube chips under our own channels are kept current by
+`tools/update-followers.mjs`. The readings go to `tools/followers.json`; never
 edit that file by hand. The FAQ's Manohar sentence follows the live figure too.
+
+It runs in two places:
+
+| Where | When | How it reads |
+|---|---|---|
+| GitHub Actions (`.github/workflows/followers.yml`) | 10:00 and 18:00 IST, PC on or off | Instagram Graph API + YouTube Data API |
+| This PC (Windows task) | 11:00 and 19:00, or when the PC is next on | the same APIs if `.env` has the keys, then Chrome via Playwright for anything left |
+
+Instagram blocks a browser on a cloud server, so the cloud run reads through
+the official APIs only. The API can only read Business or Creator accounts;
+a client on a personal account is filled in by the PC's run.
+
+**One-time setup of the API keys: [docs/cloud-followers-setup.md](docs/cloud-followers-setup.md).**
 
 ```bash
 npm run followers               # read counts, rebuild, test; nothing published
 npm run followers -- --push     # ...then commit and push, so Vercel redeploys
 ```
 
-A scheduled task runs the `--push` form twice a day (10:00 and 18:00), with no
-window, and catches up when the PC is next on if it was off:
-
 ```powershell
-powershell -ExecutionPolicy Bypass -File tools\schedule-followers.ps1          # set up (daily 10:00)
-powershell -ExecutionPolicy Bypass -File tools\schedule-followers.ps1 -Remove  # stop
+powershell -ExecutionPolicy Bypass -File tools\schedule-followers.ps1          # PC task (11:00 and 19:00)
+powershell -ExecutionPolicy Bypass -File tools\schedule-followers.ps1 -Remove  # stop it
 ```
-
-It runs on this PC rather than on GitHub or Vercel because Instagram shows a
-login wall to cloud servers, but answers a home connection.
 
 What it never does:
 
@@ -176,10 +182,8 @@ What it never does:
 - publish when the tests fail.
 
 If the browser is stopped part-way, the counts read before that are still
-saved and published.
-
-Every run is logged to `logs/update-followers.log`, including any account it
-could not read.
+saved and published. Every PC run is logged to `logs/update-followers.log`;
+cloud runs are under the repository's **Actions** tab.
 
 **Adding a YouTube channel:** give the client `youtube: '@Handle'` in
 `tools/brands.mjs` (or the channel in `tools/channels.mjs`). Only add a channel
@@ -202,7 +206,7 @@ package pricing that this one deliberately leaves out.
 ```bash
 npm install            # once, for the image resizer
 npm run build          # regenerate everything
-npm test               # 78 checks
+npm test               # 81 checks
 npm run followers      # refresh follower counts from Instagram and YouTube
 npm run shots          # render the site to shots/ and look at it
 npm run videos         # transcode VIDEOS/ masters into web files (needs ffmpeg)

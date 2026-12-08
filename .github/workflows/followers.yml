@@ -1,0 +1,57 @@
+# Refreshes the follower counts in the cloud, twice a day, whether or not the
+# office PC is on. It reads through the official APIs only: Instagram blocks a
+# browser on a cloud server, so accounts the API cannot read (personal, not
+# Business/Creator) are left to the PC's scheduled run.
+#
+# Needs three repository secrets (Settings → Secrets and variables → Actions):
+#   IG_USER_ID, IG_ACCESS_TOKEN, YT_API_KEY
+# docs/cloud-followers-setup.md explains how to get them.
+#
+# A push from here makes Vercel redeploy, the same as any other push.
+name: Follower counts
+
+on:
+  schedule:
+    - cron: '30 4 * * *'    # 10:00 IST
+    - cron: '30 12 * * *'   # 18:00 IST
+  workflow_dispatch:         # the "Run workflow" button, for a test or an update now
+
+permissions:
+  contents: write
+
+concurrency:
+  group: follower-counts
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Commit as the follower bot
+        run: |
+          git config user.name "grofast-follower-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Read counts, rebuild, test and push
+        # Until the keys are added there is nothing to read with; skip rather
+        # than fail (and email) twice a day.
+        run: |
+          if [ -z "$IG_ACCESS_TOKEN" ] && [ -z "$YT_API_KEY" ]; then
+            echo "::notice::No API keys yet. See docs/cloud-followers-setup.md."
+            exit 0
+          fi
+          node tools/update-followers.mjs --push --no-browser
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}

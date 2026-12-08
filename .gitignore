@@ -21,3 +21,4 @@ assets/img/channels/
 
 logs/
 .probe/
+!.env.example

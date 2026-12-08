@@ -83,3 +83,37 @@ test('a YouTube badge is only drawn with a real count in it', () => {
     assert.notEqual(toNumber(n.replace(/^ytchip__n">/, '').replace(/ subscribers$/, '')), null, 'channel chip without a count: ' + n);
   }
 });
+
+test('API counts are written the way Instagram and YouTube print them', async () => {
+  const { formatInstagram, formatYoutube } = await import('./followers-lib.mjs');
+  assert.equal(formatInstagram(5932), '5,932');
+  assert.equal(formatInstagram(90), '90');
+  assert.equal(formatInstagram(94213), '94.2K');
+  assert.equal(formatInstagram(94990), '94.9K');   // rounded down, never up
+  assert.equal(formatInstagram(76000), '76K');
+  assert.equal(formatInstagram(1234567), '1.2M');
+  assert.equal(formatYoutube(11), '11');
+  assert.equal(formatYoutube(549), '549');
+  assert.equal(formatYoutube(1260), '1.26K');
+  assert.equal(formatYoutube(3880), '3.88K');
+  assert.equal(formatYoutube(46500), '46.5K');
+  assert.equal(formatYoutube(120000), '120K');
+  assert.equal(formatYoutube(2340000), '2.34M');
+});
+
+test('Graph API responses become a count or a clear reason', async () => {
+  const { instagramFromGraph } = await import('./api-readers.mjs');
+  assert.equal(instagramFromGraph({ business_discovery: { followers_count: 5932, id: '1' }, id: '2' }, 'x'), '5,932');
+  assert.throws(() => instagramFromGraph({ error: { code: 190, message: 'expired' } }, 'x'), (e) => e.kind === 'auth');
+  assert.throws(() => instagramFromGraph({ error: { code: 110, error_subcode: 2207013, message: 'Invalid user id' } }, 'x'),
+    (e) => e.kind === 'not-business');
+  assert.throws(() => instagramFromGraph({}, 'x'), (e) => e.kind === 'other');
+});
+
+test('YouTube API responses become a count or a clear reason', async () => {
+  const { youtubeFromApi } = await import('./api-readers.mjs');
+  assert.equal(youtubeFromApi({ items: [{ statistics: { subscriberCount: '46500', hiddenSubscriberCount: false } }] }, '@a'), '46.5K');
+  assert.throws(() => youtubeFromApi({ items: [] }, '@a'));
+  assert.throws(() => youtubeFromApi({ items: [{ statistics: { hiddenSubscriberCount: true } }] }, '@a'));
+  assert.throws(() => youtubeFromApi({ error: { code: 400, message: 'API key not valid' } }, '@a'), (e) => e.kind === 'auth');
+});

@@ -70,6 +70,33 @@ export function believable(previous, next) {
   return now >= was * (1 - MAX_DROP);
 }
 
+/**
+ * An exact follower count in the style Instagram itself prints it, so a figure
+ * read through the API looks the same as one read off the page:
+ * 5932 -> "5,932", 94213 -> "94.2K", 76000 -> "76K", 1234567 -> "1.2M".
+ * Rounded down, never up: the site should not claim an audience not yet there.
+ */
+export function formatInstagram(n) {
+  if (!Number.isFinite(n) || n < 0) return null;
+  const short = (v, unit) => (Math.floor(v * 10) / 10).toFixed(1).replace(/\.0$/, '') + unit;
+  if (n < 10000) return Math.floor(n).toLocaleString('en-US');
+  if (n < 1e6) return short(n / 1e3, 'K');
+  return short(n / 1e6, 'M');
+}
+
+/**
+ * A subscriber count in YouTube's own style: three significant figures.
+ * 549 -> "549", 3880 -> "3.88K", 46500 -> "46.5K", 120000 -> "120K".
+ * The API already rounds public counts to three figures, so this only
+ * chooses the unit.
+ */
+export function formatYoutube(n) {
+  if (!Number.isFinite(n) || n < 0) return null;
+  if (n < 1000) return String(Math.floor(n));
+  if (n < 999500) return String(Number((n / 1e3).toPrecision(3))) + 'K';
+  return String(Number((n / 1e6).toPrecision(3))) + 'M';
+}
+
 /** The Instagram handle in a profile URL, lower-cased; null for anything else. */
 export function instagramHandle(url) {
   const m = String(url ?? '').match(/instagram\.com\/([A-Za-z0-9_.]+)/i);

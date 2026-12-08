@@ -1,7 +1,9 @@
 # Registers a Windows scheduled task that refreshes the follower counts twice
-# a day and pushes them, which makes Vercel redeploy the site.
+# a day and pushes them, which makes Vercel redeploy the site. It runs an hour
+# after the cloud run (.github/workflows/followers.yml, 10:00 and 18:00) and
+# mostly fills in what the cloud cannot read: personal Instagram accounts.
 #
-#   powershell -ExecutionPolicy Bypass -File tools\schedule-followers.ps1                    # 10:00 and 18:00
+#   powershell -ExecutionPolicy Bypass -File tools\schedule-followers.ps1                    # 11:00 and 19:00
 #   powershell -ExecutionPolicy Bypass -File tools\schedule-followers.ps1 -At 09:00,21:30    # other times
 #   powershell -ExecutionPolicy Bypass -File tools\schedule-followers.ps1 -Remove            # stop it
 #
@@ -11,7 +13,7 @@
 # closed by hand part-way through, which killed the run.
 # Output goes to logs\update-followers.log.
 param(
-  [string[]]$At = @('10:00', '18:00'),
+  [string[]]$At = @('11:00', '19:00'),
   [switch]$Remove
 )
 
