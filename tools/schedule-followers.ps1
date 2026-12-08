@@ -24,11 +24,11 @@ if ($Remove) {
 }
 
 $Repo = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
-$Node = (Get-Command node -ErrorAction Stop).Source
+Get-Command node -ErrorAction Stop | Out-Null
 
-# conhost --headless gives the run a console that is never shown.
-$Action = New-ScheduledTaskAction -Execute 'conhost.exe' `
-  -Argument "--headless cmd.exe /c `"`"$Node`" tools\update-followers.mjs --push >> logs\task-output.log 2>&1`"" `
+# tools\run-hidden.vbs starts the update with its window hidden and waits for it.
+$Action = New-ScheduledTaskAction -Execute 'wscript.exe' `
+  -Argument "//B //NoLogo `"$Repo\tools\run-hidden.vbs`"" `
   -WorkingDirectory $Repo
 $Triggers = $At | ForEach-Object { New-ScheduledTaskTrigger -Daily -At $_ }
 $Settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -RunOnlyIfNetworkAvailable `

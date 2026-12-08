@@ -21,7 +21,7 @@ import { chromium } from 'playwright-core';
 import { brands } from './brands.mjs';
 import { channels } from './channels.mjs';
 import { readLive, FOLLOWERS_FILE } from './live.mjs';
-import { parseInstagram, parseYoutubeChannel, believable, instagramHandle } from './followers-lib.mjs';
+import { parseInstagram, parseYoutube, parseYoutubeChannel, believable, instagramHandle } from './followers-lib.mjs';
 
 const PUSH = process.argv.includes('--push');
 const today = new Date().toISOString();
@@ -110,7 +110,14 @@ try {
   for (const h of ytHandles) {
     await read('youtube', h, async () => {
       await page.goto('https://www.youtube.com/' + h, { waitUntil: 'domcontentloaded', timeout: 45000 });
-      return parseYoutubeChannel(await page.content(), h);
+      const fromData = parseYoutubeChannel(await page.content(), h);
+      if (fromData) return fromData;
+      // Now and then YouTube serves a variant without the count in the page
+      // data. The rendered channel header ("@handle • 3.88K subscribers •
+      // 48 videos") shows only this channel's own figures, so read it there.
+      const header = page.locator('#page-header, yt-page-header-renderer').first();
+      await header.waitFor({ timeout: 15000 }).catch(() => {});
+      return parseYoutube(await header.innerText().catch(() => ''));
     });
   }
 } catch (e) {
@@ -146,7 +153,7 @@ if (PUSH) {
   try {
     run('git add tools/followers.json index.html sitemap.xml CONTENT-NEEDED.md');
     run('git commit -m "Update follower counts (' + changed + ' changed)"');
-    run('git pull --rebase');
+    run('git pull --rebase --autostash');
     run('git push');
     log('pushed; Vercel will redeploy');
   } catch {
