@@ -113,8 +113,13 @@ try {
       return parseYoutubeChannel(await page.content(), h);
     });
   }
+} catch (e) {
+  // The browser died part-way (window closed, PC going to sleep). Every count
+  // read before that is still good, so carry on and publish those rather than
+  // throwing the whole run away.
+  problems.push('browser stopped early, published what was read before it: ' + e.message.split('\n')[0]);
 } finally {
-  await browser.close();
+  await browser.close().catch(() => {});
 }
 
 log('read ' + igHandles.size + ' Instagram and ' + ytHandles.size + ' YouTube account(s); ' + changed + ' changed');

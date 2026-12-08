@@ -157,7 +157,8 @@ npm run followers               # read counts, rebuild, test; nothing published
 npm run followers -- --push     # ...then commit and push, so Vercel redeploys
 ```
 
-A scheduled task runs the `--push` form every day:
+A scheduled task runs the `--push` form twice a day (10:00 and 18:00), with no
+window, and catches up when the PC is next on if it was off:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools\schedule-followers.ps1          # set up (daily 10:00)
@@ -173,6 +174,9 @@ What it never does:
 - accept a reading more than 30% below the last good one. That is nearly always
   a login wall or a half-loaded page; the old figure stays and the log says so.
 - publish when the tests fail.
+
+If the browser is stopped part-way, the counts read before that are still
+saved and published.
 
 Every run is logged to `logs/update-followers.log`, including any account it
 could not read.
