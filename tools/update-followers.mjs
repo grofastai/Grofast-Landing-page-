@@ -26,6 +26,18 @@ import { execSync } from 'node:child_process';
 // Keys for the APIs, on the PC. In the cloud they come from GitHub secrets.
 if (existsSync('.env')) process.loadEnvFile('.env');
 
+// The cloud and the PC both publish counts. Start from the latest published
+// copy, or this run's edits land on stale lines and the push conflicts — which
+// is exactly what happened when the PC caught up on a missed run after the
+// cloud had already published.
+if (process.argv.includes('--push')) {
+  try {
+    execSync('git pull --rebase --autostash', { stdio: 'inherit' });
+  } catch {
+    console.error('could not update from GitHub first; carrying on with the local copy');
+  }
+}
+
 const { brands } = await import('./brands.mjs');
 const { channels } = await import('./channels.mjs');
 const { readLive, FOLLOWERS_FILE } = await import('./live.mjs');
@@ -202,7 +214,10 @@ if (PUSH) {
   try {
     run('git add tools/followers.json index.html sitemap.xml CONTENT-NEEDED.md');
     run('git commit -m "Update follower counts (' + changed + ' changed)"');
-    run('git pull --rebase --autostash');
+    // If the other runner published while this one was reading, its commit
+    // touches the same generated lines. This run's readings are the newer
+    // ones, so on a conflict they win ("theirs" is the commit being replayed).
+    run('git pull --rebase --autostash -X theirs');
     run('git push');
     log('pushed; Vercel will redeploy');
   } catch {
