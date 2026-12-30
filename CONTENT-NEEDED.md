@@ -17,8 +17,8 @@ was derived from the account name and handle; correct any that are wrong.
 | 8 | Akashkrish KTM | KTM motorcycle dealership. | what we did (1-2 sentences), highest video views, total views, revenue generated |
 | 9 | Renault Prabha Cars | Renault car dealership. | what we did (1-2 sentences), highest video views, total views, revenue generated |
 | 10 | Grandslam School | Preschool in Krishnagiri. | what we did (1-2 sentences), highest video views, total views, revenue generated |
-| 11 | Anuradha Silver Zone | Silver jewellery showroom in Krishnagiri. | logo file, what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
-| 12 | Chandra Jewellers | Jewellery shop in Kaveripattinam and Pochampalli. | logo file, what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
+| 11 | Anuradha Silver Zone | Silver jewellery showroom in Krishnagiri. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
+| 12 | Chandra Jewellers | Jewellery shop in Kaveripattinam and Pochampalli. | what we did (1-2 sentences), followers at start, followers now, highest video views, total views, revenue generated |
 | 13 | Sri Netra Eye Care | Eye care clinic and opticals. | what we did (1-2 sentences), highest video views, total views, revenue generated |
 | 14 | Adam Details | Car detailing studio in Pochampalli. | what we did (1-2 sentences), highest video views, total views, revenue generated |
 | 15 | Tiny Hearts Preschool | Preschool and early years education. | what we did (1-2 sentences), highest video views, total views, revenue generated |
@@ -42,5 +42,5 @@ Then it is an edit to `tools/brands.mjs` plus `node tools/build-brands.mjs`.
 
 - Brands: 20
 - Complete: 0
-- Missing a logo: 2
+- Missing a logo: 0
 - Missing results story: 19
