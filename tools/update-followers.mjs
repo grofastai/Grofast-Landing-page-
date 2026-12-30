@@ -20,7 +20,7 @@
 //   one (followers-lib.mjs, MAX_DROP). That is almost always a login wall or a
 //   half-loaded page. The old figure stays and the run says so.
 // - push when the tests fail. The page is left as it was on GitHub.
-import { writeFileSync, mkdirSync, appendFileSync, existsSync } from 'node:fs';
+import { writeFileSync, mkdirSync, appendFileSync, existsSync, readdirSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 
 // Keys for the APIs, on the PC. In the cloud they come from GitHub secrets.
@@ -204,7 +204,10 @@ writeFileSync(FOLLOWERS_FILE, JSON.stringify(next, null, 2) + '\n', 'utf8');
 const run = (cmd) => execSync(cmd, { stdio: 'inherit' });
 try {
   run('node tools/build.mjs');
-  run('node --test "tools/*.test.mjs"');
+  // Name the files rather than pass a glob: Node 20 does not expand one, so
+  // "tools/*.test.mjs" failed every run on a PC still on Node 20.
+  const tests = readdirSync('tools').filter((f) => f.endsWith('.test.mjs')).map((f) => '"tools/' + f + '"');
+  run('node --test ' + tests.join(' '));
 } catch {
   log('build or tests failed; nothing pushed');
   process.exit(1);
